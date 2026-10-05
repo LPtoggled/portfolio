@@ -1,0 +1,58 @@
+j=replace(j,'  /* Scoreboard numbers','  /* Copy email','')
+j=j.replaceAll('#0F1216','#191a19').replace('#E6E9ED','#f8f7f2').replaceAll('https://math-path-saitu-live.netlify.app/','https://math-path-saitu-live.netlify.app/#map').replace("icon: 'discord', label: 'Discord', run: visit('https://discord.com/users/lptoggled'), k: 'chat'","icon: 'twitter', label: 'X (Twitter)', run: visit('https://x.com/j444wong'), k: 'social j444wong twitter'").replace("label: 'Open Saitu competition map'", "label: 'Explore Saitu competition map'").replace("k: 'scoreboard 323'", "k: 'FTC 323'").replace("label: 'Record match', run: go('match')","label: 'FTC DECODE', run: go('match')")
+j=j.replace("card.matches('.project') ? card : card.querySelector('div')","card.querySelector('.project-text') || (card.matches('.project') ? card : card.querySelector('div'))")
+j=j.replace("    (card.querySelector('.project-text') || (card.matches('.project') ? card : card.querySelector('div'))).appendChild(btn);",`    var host = card.querySelector('.project-text') || (card.matches('.project') ? card : card.querySelector('div'));
+    (host.querySelector('.links') || host).appendChild(btn);`)
+j=j.replace("card.matches('.project') ? card : card.querySelector('div');","card.querySelector('.project-text') || (card.matches('.project') ? card : card.querySelector('div'));")
+j=j.replace("      dBody.appendChild(copyEl);","      copyEl.querySelectorAll('.more').forEach(function (btn) { btn.remove(); });\n      dBody.appendChild(copyEl);")
+j=j.replace('  var IN_PER_UNIT = 144 / 600; // 12 ft field drawn 600 units wide','  var IN_PER_UNIT = 144 / 660;').replace('var pose = { x: 90, y: 510, h: 0 }; // h in degrees, 0 = facing the far wall',`var home = { x: 333, y: 349, h: 225 };
+  var pose = Object.assign({}, home);
+  var bearing = document.getElementById('bearing');
+  function driving() { svg.classList.add('driving'); }`)
+j=j.replace(/    robot.setAttribute\('transform'.*/, `    robot.setAttribute('transform', 'translate(' + pose.x + ' ' + pose.y + ')');
+    bearing.setAttribute('transform', 'rotate(' + pose.h + ')');`).replace('(pose.x - 300)','(pose.x - home.x)').replace('(300 - pose.y)','(home.y - pose.y)').replace("Math.round(deg) + '°'","Math.round(deg) % 360 + '°'")
+j=j.replace('    if (anim) cancelAnimationFrame(anim);','    driving();\n    if (anim) cancelAnimationFrame(anim);').replace('Math.max(40, Math.min(560, tx))','Math.max(75, Math.min(580, tx))').replace('Math.max(40, Math.min(560, ty))','Math.max(96, Math.min(462, ty))')
+j=j.replace('    driveTo(p.x, p.y);',`    if (teleop) cancelAnimationFrame(teleop);
+    teleop = null;
+    keys = {};
+    driveTo(p.x, p.y);`)
+j=j.replace('  function drive() {',`  var previous;
+  function drive(now) {
+    var dt = previous ? Math.min(2, (now - previous) * .06) : 1;
+    previous = now;`).replace('    pose.h += w;', '    pose.h += w * dt;\n    v *= dt;').replace('Math.max(30, Math.min(570, pose.x','Math.max(75, Math.min(580, pose.x').replace('Math.max(30, Math.min(570, pose.y','Math.max(96, Math.min(462, pose.y')
+j=j.replace('  function startTeleop() {','  function startTeleop() {\n    driving();').replace("    trail.style.strokeDasharray = 'none';","    previous = 0;\n    trail.style.strokeDasharray = 'none';").replace("    joyId = e.pointerId;", "    if (joyId !== null) return;\n    joyId = e.pointerId;").replace("  joyEl.addEventListener('pointerup', joyEnd);","  joyEl.addEventListener('lostpointercapture', joyEnd);\n  joyEl.addEventListener('pointerup', joyEnd);")
+j=replace(j,'  // Opening autonomous:', '  /* ---------- Project pages',`  document.querySelector('.reset').addEventListener('click', function () {
+    cancelAnimationFrame(anim);
+    cancelAnimationFrame(teleop);
+    anim = teleop = null;
+    keys = {};
+    if (joyId !== null) joyEnd({pointerId: joyId});
+    pose = Object.assign({}, home);
+    svg.classList.remove('driving');
+    trail.setAttribute('d', '');
+    target.setAttribute('cx', -50);
+    render();
+  });
+  window.addEventListener('blur', function () {
+    keys = {};
+    if (joyId !== null) joyEnd({pointerId: joyId});
+  });
+
+`)
+j=j.replace("    if (detail.open) {\n      detail.close();",`    if (busy) return;
+    var log = document.getElementById('log-ftc');
+    if (log.open) log.close();
+    if (detail.open) {
+      detail.close();`)
+j=j.replace("if (busy || !detail.open) return;", "if (!detail.open) return;\n    if (busy) { closeQueued = true; return; }").replace('  function openDetail(i) {','  var closeQueued = false;\n  function openDetail(i) {').replace("      if (after) after();\n    }\n    var cap","      if (after) after();\n      if (closeQueued) { closeQueued = false; closeDetail(); }\n    }\n    var cap")
+save('script.js',j)
+h=h.replace('transform="translate(333 349) scale(.94)">','transform="translate(333 349)">\n          <g class="machine">').replace('href="image/rover.svg"/>','href="image/rover.svg"/>\n          </g>\n          <path id="bearing" d="M-8 -87L0 -104 8 -87Z" fill="var(--accent)"/>')
+h=h.replace('<span class="hint-key">Click to drive</span>', '<span class="hint-key" title="Click the field, then use WASD or the arrow keys">Click to drive</span>')
+save('index.html',h)
+// Retain the focus, motion and native dialog styles shared with the previous release.
+const part=(a,b)=>c.substring(c.indexOf(a),c.indexOf(b,c.indexOf(a)))
+const base=c.slice(0,c.indexOf('/* Palette'))+readOutside('new.css')
+const shared=part('/* Build log dialog */','/* Scoreboard,')+part('.auto {\n  position: fixed','/* ---------- Background:')+part('/* ---------- Project pages ---------- */','/* ---------- Availability,')+part('/* ---------- Touch joystick','/* Responsive */')
+function readOutside(p){return fs.readFileSync(p,'utf8')}
+save('styles.css',base+shared+readOutside('end.css'))
+

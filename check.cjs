@@ -1,0 +1,51 @@
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
+;(async()=>{
+const b=await chromium.launch({channel:'chrome'}), errors=[]
+try{
+await Promise.all([1366,375].map(async width=>{
+const p=await b.newPage({viewport:{width,height:width>500?860:825},deviceScaleFactor:width>500?.65:1,hasTouch:width<500,reducedMotion:width>500?'no-preference':'reduce'});
+p.setDefaultTimeout(5000)
+p.on('pageerror',e=>errors.push(e.message))
+await p.route('http://localhost:8774/**',route=>route.fulfill({path:'p/'+new URL(route.request().url()).pathname.slice(1)}))
+await p.goto('http://localhost:8774/index.html')
+await p.evaluate(async()=>{document.documentElement.style.scrollBehavior="auto";await document.fonts.ready;for(const img of document.images) if(img.src)img.loading='eager'})
+await p.waitForTimeout(300)
+assert.equal(await p.locator('a[href="https://x.com/j444wong"]').count(),2)
+assert.equal(await p.locator('a[href*=discord]').count(),0)
+assert.ok(await p.evaluate(()=>Array.from(document.images).filter(e=>e.src).every(e=>e.naturalWidth>0)))
+for (const id of ['#saitu','.builds','#about','#contact']){
+ await p.locator(id).evaluate(e=>e.scrollIntoView())
+ await p.evaluate(()=>Promise.all(Array.from(document.images).filter(i=>i.src).map(i=>i.decode())))
+ await p.waitForTimeout(300)
+ await p.screenshot({path:id.slice(1)+width+'.png'})
+}
+await p.evaluate(()=>scrollTo(0,0))
+await p.focus('#field')
+await p.keyboard.down("w");await p.waitForTimeout(280);await p.keyboard.up('w')
+assert.notEqual(await p.locator('#rx').textContent(),'0.0 in')
+await p.click('.reset')
+assert.equal(await p.locator('#rx').textContent(),'0.0 in')
+if(width<500){
+ const joy=await p.locator('.joy').boundingBox()
+ await p.mouse.move(joy.x+52,joy.y+14);await p.mouse.down();await p.waitForTimeout(300);await p.mouse.up()
+ assert.notEqual(await p.locator('#rx').textContent(),'0.0 in')
+}
+await p.click('#cmdk-open')
+await p.fill('#cmdk-input','saitu')
+await p.keyboard.press("Enter")
+await p.waitForSelector('#detail[open]')
+assert.equal(await p.locator('#detail a[href$="#map"]').count(),1)
+await p.keyboard.press("Escape")
+await p.waitForSelector('#detail',{state:'hidden'})
+await p.waitForTimeout(700)
+await p.click('[data-v="v1"]')
+await p.waitForTimeout(300);assert.ok((await p.locator('#ftc-img').getAttribute('src')).includes('v1'))
+await p.click('[data-open]')
+await p.waitForSelector('#log-ftc[open]')
+await p.click('[data-close]')
+await p.waitForSelector('#log-ftc',{state:'hidden'})
+await p.click('summary:first-of-type')
+console.log('passed',width)
+}))
+assert.deepEqual(errors,[])
+}finally{await b.close()}})()

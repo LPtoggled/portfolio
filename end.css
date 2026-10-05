@@ -1,0 +1,127 @@
+
+/* Native dialogs and controls */
+.close{background:var(--surface);z-index:3}
+.close svg{width:18px;height:18px}
+.log[open],.cmdk[open]{animation:pop .3s var(--out)}
+.log.closing,.cmdk.closing{animation:shrink .16s ease-in both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes shrink{to{opacity:0;transform:scale(.98)}}
+@keyframes fade{from{opacity:0}}
+.detail-img{object-fit:contain;background:var(--mount)}
+.detail .detail-body{max-width:none}
+.detail-body p{margin-top:1rem}
+.detail-body .role{margin:0 0 1rem}
+.detail-body .role:not(:first-child){margin-top:1rem}
+.detail-body .links{margin-top:1.6rem}
+.detail.no-img .detail-body{padding-top:4rem}
+.detail-body .more{display:none}
+.more,.project .more,.builds .more{gap:.45rem;font-size:.94rem;font-weight:570;line-height:1.4;margin:0;border:0;border-radius:0;padding:.4rem 0}
+.pair .project>.more{margin-top:1.65rem}
+.more:hover{background:transparent;color:var(--blue)}
+.top .cmdk-btn{border-radius:0;padding:0 0 0 1.4rem;height:22px;border:none;border-left:1px solid var(--line);color:var(--ink);background:none}
+.cmdk-key,.cmdk-btn-t{display:none}
+.top .cmdk-btn .ic{width:20px;height:20px}
+.top .cmdk-btn:hover{color:var(--blue)}
+.cmdk{max-height:85dvh}
+.cmdk-list{max-height:min(52dvh,420px)}
+.auto{left:5px;width:40px}
+.auto-svg{width:36px}
+.auto-done{stroke:var(--accent)}
+.auto-stops a span{position:absolute;left:22px;padding:.3rem;background:var(--bg)}
+.auto-stops a.on span{opacity:0}
+.auto-stops a:focus-visible span,.auto-stops a:hover span{opacity:1;clip-path:none;width:auto;height:auto}
+.auto-bot{width:12px;height:12px;margin:-6px 0 0 -6px}
+.auto-stops a:before{width:8px;height:8px}
+.auto-stops li{padding-left:1px}
+@media (pointer:coarse){
+  .joy{flex-basis:104px;margin:0 auto}
+  .field-wrap figcaption:before{content:"";flex-basis:100%;order:1}
+  .joy{order:2}
+}
+@media(max-width:1060px){
+  :root{--gutter:5vw}
+  .hero{grid-template-columns:45% 55%}
+  .field-wrap figcaption{gap:.55rem}
+  .hint,.readout{font-size:.74rem}
+  .readout{gap:.65rem}
+  .saitu,.feature,.about{grid-template-columns:1fr 1fr;gap:2.25rem}
+  .saitu h3,.feature h3{margin:.65rem 0}
+  .feature .links{gap:.65rem}
+}
+@media(max-width:840px){
+  .hero{grid-template-columns:1fr;padding-block:3.4rem 2.5rem}
+  .hero-text{width:100%}
+  .name{font-size:14vw;line-height:.87}
+  .name br{display:none}
+  .lede{max-width:32em}
+  .field-wrap{width:100%;max-width:600px;margin:1rem auto 0}
+  .saitu,.feature,.about{grid-template-columns:1fr;gap:1.7rem}
+  .about-photo{position:static}
+  .about-photo img{max-height:450px;width:100%;object-fit:cover}
+  .feature-media img{aspect-ratio:16/9}
+  .work,.about{padding-bottom:3rem}
+  .top nav{gap:1.65rem}
+  .theme{margin-left:-1rem}
+  .project p,.feature p,.about-text>p{max-width:62ch}
+  .builds>li{gap:1.3rem}
+  .builds>li>div{display:block}
+  .builds img{width:22%}
+  .builds .more{margin-top:.5rem}
+}
+@media(max-width:640px){
+  :root{--gutter:6vw}
+  body{font-size:1rem}
+  .top{height:65px}
+  .mark svg{width:46px}
+  .top nav{font-size:.88rem;gap:clamp(.7rem,3.8vw,1.4rem)}
+  .theme{width:32px;margin-left:-.35rem;margin-right:-.4rem}
+  .top .cmdk-btn{padding:0;border:none;width:26px;height:40px}
+  .hero{padding-top:2.75rem}
+  .name{font-size:clamp(5.4rem,23vw,7.4rem);margin:.32em 0 .32em -.04em}
+  .name br{display:block}
+  .status{font-size:.76rem}
+  .lede{font-size:1.16rem;max-width:23em}
+  .actions{margin-top:1.45rem;gap:6px}
+  .profile{width:37px}
+  .btn.solid{gap:1rem;font-size:.91rem;margin-right:.7rem;padding:.82rem 1rem}
+  .field-wrap{margin-top:1.3rem}
+  .field-wrap figcaption{margin-top:0;justify-content:space-between;gap:.25rem}
+  .readout,.hint{font-size:.69rem;gap:.35rem}
+  .readout div{gap:.2rem}
+  .reset{width:28px}
+  .joy{margin-top:.7rem;width:94px;height:94px;flex-basis:94px}
+  .pair{grid-template-columns:1fr}
+  .builds>li{align-items:start;gap:1rem}
+  .builds img{width:20%;aspect-ratio:1}
+  .builds h3{font-size:1.23rem}
+  .builds p{font-size:.96rem}
+  .about{padding-top:2rem}
+  .mail-row{gap:1rem}
+  .mail{font-size:8vw}
+  .socials{gap:1.4rem}
+  .foot{font-size:.73rem;flex-wrap:wrap;gap:.65rem}
+  .detail-body h2{font-size:1.78rem}
+  .feature .links{gap:1rem}
+  .feature .btn{font-size:.86rem}
+}
+@media(max-width:380px){
+  .top nav{gap:.68rem}
+  .top .cmdk-btn{width:20px}
+  .mark svg{width:39px}
+  .readout>div:last-child{display:none}
+  .btn.solid{margin-right:0}
+  .actions{gap:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+/* Off the field */
+.lost .tile{fill:var(--mount)}
+.lost .seam,.lost .wall{fill:none;stroke:var(--muted)}
+.lost .goal{fill:var(--accent)}
+.lost .blue{fill:#5276cf}
+.lost .robot{fill:var(--ink)}
+.lost .robot text{fill:var(--bg)}
+.lost .nose{fill:var(--accent)}
+
