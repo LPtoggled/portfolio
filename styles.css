@@ -21,6 +21,9 @@
   --robot: #14171C;
   --robot-text: #F7F8FA;
   --grid: rgba(20, 23, 28, 0.045);
+  --glow-blue: rgba(35, 70, 214, 0.13);
+  --glow-red: rgba(215, 53, 42, 0.10);
+  --grain: 0.05;
   --board: #14171C;
   --board-ink: #F7F8FA;
 
@@ -45,7 +48,10 @@
   --seam: #2A313B;
   --robot: #E9ECF0;
   --robot-text: #0F1216;
-  --grid: rgba(233, 236, 240, 0.035);
+  --grid: rgba(233, 236, 240, 0.045);
+  --glow-blue: rgba(96, 124, 255, 0.24);
+  --glow-red: rgba(255, 92, 78, 0.18);
+  --grain: 0.07;
   --board: #1C222B;
   --board-ink: #E9ECF0;
   color-scheme: dark;
@@ -64,6 +70,12 @@
     --seam: #2A313B;
     --robot: #E9ECF0;
     --robot-text: #0F1216;
+    --grid: rgba(233, 236, 240, 0.045);
+    --board: #1C222B;
+    --board-ink: #E9ECF0;
+    --glow-blue: rgba(96, 124, 255, 0.24);
+    --glow-red: rgba(255, 92, 78, 0.18);
+    --grain: 0.07;
     color-scheme: dark;
   }
 }
@@ -522,6 +534,36 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
   transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, fill 0.45s ease, stroke 0.45s ease, box-shadow 0.45s ease !important;
 }
 
+
+/* ---------- Background: arena lights in alliance colours, plus film grain ---------- */
+body::before, body::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+}
+body::before {
+  inset: -20vh -10vw;
+  background:
+    radial-gradient(42vmax 36vmax at 12% 18%, var(--glow-blue), transparent 70%),
+    radial-gradient(38vmax 34vmax at 92% 62%, var(--glow-red), transparent 70%),
+    radial-gradient(30vmax 26vmax at 30% 110%, var(--glow-blue), transparent 70%);
+}
+body::after {
+  inset: 0;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.6 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+:root[data-theme="dark"] body::after { mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) body::after { mix-blend-mode: screen; } }
+/* The lights drift slowly as you scroll */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    body::before { animation: lights linear both; animation-timeline: scroll(root); }
+    @keyframes lights {
+      50% { transform: translate(4vw, -6vh) scale(1.08); }
+      to { transform: translate(-3vw, -14vh) scale(1); }
+    }
+  }
+}
 
 /* ---------- Motion and icons ---------- */
 .ic { width: 1.1em; height: 1.1em; flex: none; display: block; }
