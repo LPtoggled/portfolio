@@ -474,6 +474,8 @@
     { g: 'Links', icon: 'github', label: 'Robot code on GitHub', run: visit('https://github.com/LPtoggled/FTC-19498-DECODE'), k: 'ftc java' },
     { g: 'Links', icon: 'linkedin', label: 'LinkedIn', run: visit('https://www.linkedin.com/in/jerry-wong-251589347/'), k: 'resume' },
     { g: 'Links', icon: 'out', label: 'Open WeekFare', run: visit('https://weekfare.vercel.app/'), k: 'meal planner app' },
+    { g: 'Links', icon: 'out', label: 'Open Saitu competition map', run: visit('https://math-path-saitu-live.netlify.app/'), k: 'math path competitions universities' },
+    { g: 'Links', icon: 'pad', label: 'ARISE simulator on itch.io', run: visit('https://iabai.itch.io/arise-sim'), k: 'fll lego unity' },
     { g: 'Links', icon: 'pad', label: 'itch.io games', run: visit('https://lptoggled.itch.io/'), k: 'unity game jam' },
     { g: 'Links', icon: 'discord', label: 'Discord', run: visit('https://discord.com/users/lptoggled'), k: 'chat' }
   );
