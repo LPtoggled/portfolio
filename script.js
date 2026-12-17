@@ -116,9 +116,10 @@
   var copy = document.getElementById('copy');
   copy.addEventListener('click', function () {
     navigator.clipboard.writeText(copy.dataset.email).then(function () {
-      copy.textContent = 'Copied';
+      var t = copy.querySelector('.copy-t');
+      t.textContent = 'Copied';
       copy.setAttribute('data-done', '');
-      setTimeout(function () { copy.textContent = 'Copy email'; copy.removeAttribute('data-done'); }, 2000);
+      setTimeout(function () { t.textContent = 'Copy email'; copy.removeAttribute('data-done'); }, 2000);
     }, function () { location.href = 'mailto:' + copy.dataset.email; });
   });
 
@@ -138,7 +139,11 @@
   document.querySelectorAll('.versions button').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var v = versions[btn.dataset.v];
-      ftcImg.src = v.src; ftcImg.alt = v.alt; ftcImg.width = v.w; ftcImg.height = v.h;
+      if (btn.parentNode.dataset.v === btn.dataset.v) return;
+      btn.parentNode.dataset.v = btn.dataset.v;
+      function swap() { ftcImg.src = v.src; ftcImg.alt = v.alt; ftcImg.width = v.w; ftcImg.height = v.h; ftcImg.classList.remove('swap'); }
+      if (reduce) swap();
+      else { ftcImg.classList.add('swap'); setTimeout(swap, 220); }
       document.querySelectorAll('.versions button').forEach(function (b) {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
@@ -150,7 +155,14 @@
   document.querySelectorAll('[data-open]').forEach(function (btn) {
     var dlg = document.getElementById(btn.dataset.open);
     btn.addEventListener('click', function () { dlg.showModal(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    function shut() {
+      if (reduce) { dlg.close(); return; }
+      dlg.classList.add('closing');
+      setTimeout(function () { dlg.classList.remove('closing'); dlg.close(); }, 190);
+    }
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });
+    dlg.querySelector('[data-close]').addEventListener('click', shut);
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
   });
 
   /* Field: drive the robot along a smooth path to wherever you click */
