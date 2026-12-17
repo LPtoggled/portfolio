@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off the field: Jerry Wong</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/portfolio/image/favicon.png">
+<link rel="stylesheet" href="/portfolio/styles.css?v=9">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  .lost { min-height: 100svh; display: grid; place-items: center; padding: 2rem var(--gut); text-align: center; }
+  .lost svg { width: min(340px, 80vw); height: auto; margin: 0 auto 2rem; display: block; overflow: visible; }
+  .lost h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); margin-bottom: 1rem; }
+  .lost p { color: var(--muted); max-width: 38ch; margin: 0 auto 2rem; }
+  .lost .robot { animation: wander 6s ease-in-out infinite; transform-origin: 0 0; }
+  @keyframes wander {
+    0%, 100% { transform: translate(470px, 120px) rotate(20deg); }
+    50% { transform: translate(500px, 175px) rotate(65deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .lost .robot { animation: none; transform: translate(480px, 140px) rotate(35deg); } }
+</style>
+</head>
+<body>
+<main class="lost">
+  <div>
+    <svg viewBox="0 0 560 300" role="img" aria-label="An FTC field with the robot parked outside it">
+      <defs>
+        <pattern id="tile" width="50" height="50" patternUnits="userSpaceOnUse">
+          <rect width="50" height="50" class="tile"/>
+          <path d="M0 0H50V50" class="seam"/>
+        </pattern>
+      </defs>
+      <rect x="20" y="20" width="300" height="260" fill="url(#tile)" rx="6"/>
+      <rect x="20" y="20" width="300" height="260" class="wall" rx="6"/>
+      <path d="M20 20H95L20 95Z" class="goal blue"/>
+      <path d="M320 20H245L320 95Z" class="goal red"/>
+      <path d="M170 220 C 260 230, 330 190, 440 150" class="trail" stroke-dasharray="6 10"/>
+      <g class="robot">
+        <rect x="-27" y="-27" width="54" height="54" rx="5"/>
+        <path d="M0 -27 L9 -15 H-9Z" class="nose"/>
+        <text y="7" text-anchor="middle">19498</text>
+      </g>
+    </svg>
+    <h1>Off the field</h1>
+    <p>This page doesn't exist. The robot took a wrong turn somewhere, but the rest of the site is still here.</p>
+    <a class="btn solid" href="/portfolio/">Back to the start</a>
+  </div>
+</main>
+</body>
+</html>

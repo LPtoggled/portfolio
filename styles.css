@@ -21,8 +21,8 @@
   --robot: #14171C;
   --robot-text: #F7F8FA;
   --grid: rgba(20, 23, 28, 0.045);
-  --glow-blue: rgba(35, 70, 214, 0.13);
-  --glow-red: rgba(215, 53, 42, 0.10);
+  --glow-blue: rgba(35, 70, 214, 0.07);
+  --glow-red: rgba(215, 53, 42, 0.05);
   --grain: 0.05;
   --board: #14171C;
   --board-ink: #F7F8FA;
@@ -49,8 +49,8 @@
   --robot: #E9ECF0;
   --robot-text: #0F1216;
   --grid: rgba(233, 236, 240, 0.045);
-  --glow-blue: rgba(96, 124, 255, 0.24);
-  --glow-red: rgba(255, 92, 78, 0.18);
+  --glow-blue: rgba(96, 124, 255, 0.12);
+  --glow-red: rgba(255, 92, 78, 0.09);
   --grain: 0.07;
   --board: #1C222B;
   --board-ink: #E9ECF0;
@@ -73,8 +73,8 @@
     --grid: rgba(233, 236, 240, 0.045);
     --board: #1C222B;
     --board-ink: #E9ECF0;
-    --glow-blue: rgba(96, 124, 255, 0.24);
-    --glow-red: rgba(255, 92, 78, 0.18);
+    --glow-blue: rgba(96, 124, 255, 0.12);
+    --glow-red: rgba(255, 92, 78, 0.09);
     --grain: 0.07;
     color-scheme: dark;
   }
@@ -415,22 +415,19 @@ kbd {
 }
 .board-score {
   grid-row: span 2;
-  background: #D7352A; color: #fff;
+  background: rgba(255, 255, 255, 0.035); color: var(--board-ink);
+  box-shadow: inset 4px 0 0 #D7352A;
   padding: clamp(1.5rem, 4vw, 2.75rem);
   display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
   position: relative; overflow: hidden;
 }
-.board-score::after {
-  content: ""; position: absolute; right: -15%; top: -30%; width: 70%; aspect-ratio: 1;
-  background: linear-gradient(135deg, transparent 49.5%, rgba(255,255,255,0.12) 50%);
-}
-.board-team { font-weight: 700; font-variation-settings: var(--wide); font-size: 1rem; }
+.board-team { color: #FF6B5E; font-weight: 700; font-variation-settings: var(--wide); font-size: 1rem; }
 .board-num {
   font-variation-settings: var(--narrow); font-weight: 900;
   font-size: clamp(6rem, 16vw, 12rem); line-height: 0.8; letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
 }
-.board-cap { max-width: 26ch; font-weight: 500; opacity: 0.92; }
+.board-cap { max-width: 26ch; font-weight: 500; opacity: 0.75; }
 .board-stats { display: grid; grid-template-columns: 1fr 1fr; }
 .board-stats div {
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -464,7 +461,7 @@ kbd {
 .builds > li:hover img { transform: rotate(-2deg) scale(1.03); }
 
 /* Toolbox */
-.toolbox { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.toolbox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .toolbox div { background: var(--surface); padding: 1rem; }
 .toolbox h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; }
 .toolbox p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
@@ -524,6 +521,14 @@ kbd {
 .auto-stops a.passed::before { background: var(--blue); border-color: var(--blue); }
 .auto-stops a.on { color: var(--ink); }
 @media (min-width: 1380px) { .auto { display: block; } }
+/* Narrower laptops: a slimmer path, labels kept for screen readers only */
+@media (min-width: 1240px) and (max-width: 1379px) {
+  .auto { display: block; left: 6px; width: 34px; }
+  .auto-svg { width: 30px; }
+  .auto-bot { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+  .auto-bot::after { border-width: 3px; border-bottom-width: 4px; margin-left: -3px; }
+  .auto-stops a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
 /* Theme change: circular reveal from the toggle where supported, cross-fade elsewhere */
 html.vt-theme::view-transition-old(root), html.vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -548,8 +553,8 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
 }
 
 
-/* ---------- Background: arena lights in alliance colours, plus film grain ---------- */
-body::before, body::after {
+/* ---------- Background: soft arena lights in alliance colours ---------- */
+body::before {
   content: ""; position: fixed; z-index: -1; pointer-events: none;
 }
 body::before {
@@ -558,11 +563,6 @@ body::before {
     radial-gradient(42vmax 36vmax at 12% 18%, var(--glow-blue), transparent 70%),
     radial-gradient(38vmax 34vmax at 92% 62%, var(--glow-red), transparent 70%),
     radial-gradient(30vmax 26vmax at 30% 110%, var(--glow-blue), transparent 70%);
-}
-body::after {
-  inset: 0;
-  opacity: var(--grain);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.6 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 /* The lights drift slowly as you scroll */
 @media (prefers-reduced-motion: no-preference) {
@@ -803,7 +803,65 @@ img.zoomable { cursor: zoom-in; }
 }
 @media (max-width: 900px) and (min-width: 681px) { .cmdk-btn-t { display: none; } }
 
+/* ---------- Availability, outcomes, résumé details ---------- */
+.status {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  margin: 0 0 1.5rem; padding: 0.4rem 0.9rem 0.4rem 0.75rem; border-radius: 999px;
+  font-size: 0.9rem; font-weight: 600;
+  background: color-mix(in srgb, #1F9D55 12%, transparent);
+  border: 1px solid color-mix(in srgb, #1F9D55 30%, transparent);
+}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #1F9D55; box-shadow: 0 0 0 3px color-mix(in srgb, #1F9D55 25%, transparent); }
+.outcome {
+  margin-top: 0.85rem; padding-left: 0.85rem; border-left: 3px solid var(--blue);
+  font-weight: 600; color: var(--ink); line-height: 1.45;
+}
+.builds .outcome { color: var(--ink); }
+.muted-line { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- One mount for every thumbnail ---------- */
+.project img, .builds img, .browser {
+  border-radius: 10px; border: 1px solid var(--line);
+  background-color: var(--tile);
+  background-image: linear-gradient(var(--seam) 1px, transparent 1px), linear-gradient(90deg, var(--seam) 1px, transparent 1px);
+  background-size: 25% 33.333%;
+}
+.builds img.contain { object-fit: contain; padding: 14%; }
+.project img.contain { background: #F3EEE3; }
+.browser { overflow: hidden; margin-bottom: 1.25rem; background: var(--surface); }
+.browser-bar {
+  display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px;
+  border-bottom: 1px solid var(--line); font-size: 0.72rem; color: var(--muted);
+}
+.browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.browser-bar span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project .browser img { margin: 0; border: 0; border-radius: 0; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.pair.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3.5vw, 3rem); }
+.earlier h3 { color: var(--muted); }
+
+/* ---------- Touch joystick under the field ---------- */
+.hint-touch, .joy { display: none; }
+@media (pointer: coarse) {
+  .hint-key { display: none; }
+  .hint-touch { display: block; }
+  .joy { display: block; }
+}
+.joy {
+  position: relative; width: 104px; height: 104px; margin-top: 1rem; border-radius: 50%;
+  border: 1px solid var(--line); touch-action: none;
+  background: radial-gradient(circle, var(--surface) 0 38%, color-mix(in srgb, var(--ink) 5%, var(--surface)) 39%);
+}
+.joy-knob {
+  position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 50%; background: var(--ink); box-shadow: 0 6px 16px -6px rgba(0,0,0,0.5);
+  transition: transform 0.45s var(--spring);
+}
+.joy.active .joy-knob { transition: none; }
+
 /* Responsive */
+@media (max-width: 1100px) {
+  .pair.trio { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 900px) {
   .hero, .feature, .about { grid-template-columns: 1fr; }
   .hero { min-height: 0; }
@@ -811,7 +869,7 @@ img.zoomable { cursor: zoom-in; }
   .about-photo, .feature-media { position: relative; top: 0; }
 }
 @media (max-width: 680px) {
-  .pair { grid-template-columns: 1fr; }
+  .pair, .pair.trio { grid-template-columns: 1fr; }
   .builds > li { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; }
   .mark span { display: none; }
   .top nav { gap: 0.9rem; }

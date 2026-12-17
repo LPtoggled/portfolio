@@ -46,8 +46,9 @@
 </script>
 <meta name="theme-color" content="#E6E9ED">
 <link rel="icon" type="image/png" href="image/favicon.png">
+<link rel="apple-touch-icon" href="image/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -117,6 +118,7 @@
       <h1 class="name"><span>Jerry</span><span>Wong</span></h1>
       <p class="lede">I build robots and the software that drives them.</p>
       <p class="hero-sub">Math co-op student at the University of Waterloo. Software and engineering lead of FTC&nbsp;19498, which set the Canadian scoring record in the DECODE season.</p>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Available for a Summer 2027 co-op, May to August</p>
       <div class="actions">
         <a class="btn solid" href="#work"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-down"/></svg>See my work</a>
         <a class="btn" href="mailto:j444wong@gmail.com"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
@@ -149,7 +151,9 @@
           <div><dt>y</dt><dd id="ry">0.0 in</dd></div>
           <div><dt>heading</dt><dd id="rh">0°</dd></div>
         </dl>
-        <p class="hint">Click the field to send the robot there, or click it once and drive with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.</p>
+        <p class="hint hint-key">Click the field to send the robot there, or click it once and drive with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.</p>
+        <p class="hint hint-touch">Tap the field to send the robot there, or drive it with the joystick.</p>
+        <div class="joy" id="joy" aria-hidden="true"><span class="joy-knob"></span></div>
       </figcaption>
     </figure>
   </section>
@@ -208,11 +212,11 @@
       </div>
     </article>
 
-    <div class="pair">
+    <div class="pair trio">
       <article class="project">
         <img src="image/swerve.webp" width="1400" height="788" alt="Render of the coaxial swerve drive module" loading="lazy" decoding="async">
         <h3>Coaxial swerve drive</h3>
-        <p class="role">Mechanical design and control code, summer 2025</p>
+        <p class="role">Mechanical design and C++ control code, summer 2025</p>
         <p>An FTC-legal swerve module where drive and steering share one axis, so each wheel turns a full 360°. An absolute encoder on the steering axis means the robot knows its wheel angles at boot with no homing routine.</p>
         <p>The steering controller uses inverse kinematics, shortest-path angle wrapping, cosine compensation and tuned PID loops running at 50&nbsp;Hz.</p>
         <table class="specs">
@@ -220,34 +224,45 @@
           <tr><th scope="row">Top speed</th><td>3.5 m/s</td></tr>
           <tr><th scope="row">Hardware</th><td>goBILDA motors, REV Control Hub</td></tr>
         </table>
+        <p class="outcome">Held stable step-response tracking in a 20&nbsp;ms control loop through rapid direction reversals and load changes.</p>
       </article>
 
       <article class="project">
-        <img src="image/weekfare.webp" width="900" height="900" alt="WeekFare logo" loading="lazy" class="contain">
+        <img src="image/weekfare.webp" width="900" height="900" alt="WeekFare logo" loading="lazy" decoding="async" class="contain">
         <h3>WeekFare</h3>
         <p class="role">Full-stack web app, JavaScript, Supabase, Vercel</p>
         <p>A meal planner with a 5,000+ recipe library, typo-tolerant ingredient search, drag-and-drop weekly planning and a grocery list that rescales with servings. Used by 40+ students.</p>
-        <p>Normalized Postgres schema in Supabase with row-level security and auth. Phone-first, with a cook mode that has step timers.</p>
+        <p>Normalized Postgres schema in Supabase with row-level security, auth and REST APIs. Phone-first, with a cook mode that has step timers.</p>
+        <p class="outcome">40+ students use it to plan their week, with grocery lists syncing in under 120&nbsp;ms.</p>
         <div class="links">
           <a class="btn" href="https://weekfare.vercel.app/" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg>Open WeekFare</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>math-path-saitu-live.netlify.app</span></div>
+          <img src="image/saitu.webp" width="1280" height="720" alt="Saitu's dashboard: 544 competitions, 14 categories, 30 qualification routes and 298 universities, with upcoming contests listed" loading="lazy" decoding="async">
+        </div>
+        <h3>Saitu competition map <span class="tag">In development</span></h3>
+        <p class="role">Web app, JavaScript, Supabase, Python build pipeline, Netlify</p>
+        <p>A Chinese-language guide for students planning academic competitions: 544 competitions in 14 categories, 30 qualification routes you unlock step by step, and admissions data for 298 universities with a source for every figure.</p>
+        <p>An adaptive level test estimates where a student stands, and the planner builds three competition plans from their goals.</p>
+        <p class="outcome">Already live to try while in development; the question bank and university data are still growing.</p>
+        <div class="links">
+          <a class="btn" href="https://math-path-saitu-live.netlify.app/" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg>Open Saitu</a>
         </div>
       </article>
     </div>
 
     <h2 class="section-h small">More builds</h2>
     <ul class="builds">
-      <li class="no-img">
-        <div>
-          <h3><a href="https://math-path-saitu-live.netlify.app/" target="_blank" rel="noopener">Saitu competition map</a></h3>
-          <p>A Chinese-language guide for students planning academic competitions: 544 competitions in 14 categories, 30 qualification routes you can unlock step by step, and admissions data for 298 universities with a source for every figure. An adaptive level test estimates where a student stands, and the planner builds three competition plans from their goals.</p>
-          <ul class="chips"><li>JavaScript</li><li>Supabase</li><li>Python build pipeline</li><li>KaTeX</li><li>Netlify</li></ul>
-        </div>
-      </li>
       <li>
         <img src="image/drift-apart.webp" width="630" height="500" alt="" loading="lazy" decoding="async">
         <div>
           <h3><a href="https://lptoggled.itch.io/drift-away-or-dont" target="_blank" rel="noopener">Drift Apart (Or Don't)</a></h3>
           <p>A two-player co-op space game built in 72 hours at the UWaterloo Game Jam with a team of four. Tether physics, oxygen and fuel as resources, one shared keyboard. Unity and C#.</p>
+          <p class="outcome">Shipped a complete, playable game inside the 72 hours, published on itch.io.</p>
           <ul class="chips"><li>Unity</li><li>C#</li><li>72-hour jam</li></ul>
         </div>
       </li>
@@ -256,38 +271,25 @@
         <div>
           <h3><a href="https://iabai.itch.io/arise-sim" target="_blank" rel="noopener">ARISE FLL simulator</a></h3>
           <p>A Unity simulator for FIRST LEGO League teams: build a robot from virtual parts, program it and run autonomous routines on a virtual field before touching hardware.</p>
+          <p class="outcome">Published on itch.io, so teams can practise routines before their robot is built.</p>
           <ul class="chips"><li>Unity</li><li>C#</li><li>Simulation</li></ul>
         </div>
       </li>
       <li>
-        <img src="image/onshape.webp" width="600" height="600" alt="" loading="lazy" decoding="async">
+        <img src="image/onshape.webp" width="600" height="600" alt="" loading="lazy" decoding="async" class="contain">
         <div>
           <h3>Open-source parametric FTC CAD</h3>
-          <p>Configurable Onshape parts that every FTC team ends up remodelling each season: team number plates, battery stations and driver station setups. Free for any team.</p>
+          <p>Configurable Onshape parts that every FTC team ends up remodelling each season: team number plates, battery stations and driver station setups.</p>
+          <p class="outcome">Free for any team to configure in minutes instead of remodelling from scratch each season.</p>
           <ul class="chips"><li>Onshape</li><li>Configurable parts</li></ul>
-        </div>
-      </li>
-      <li>
-        <img src="image/rc-car.webp" width="1000" height="562" alt="" loading="lazy" decoding="async">
-        <div>
-          <h3>RC race car</h3>
-          <p>Custom suspension, Ackermann steering geometry, a differential and aero bodywork, built for handling rather than straight-line speed.</p>
-          <ul class="chips"><li>Suspension</li><li>Steering geometry</li></ul>
-        </div>
-      </li>
-      <li>
-        <img src="image/microbit.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
-        <div>
-          <h3>Wireless micro:bit car</h3>
-          <p>Two micro:bits talking over radio, one as the controller and one on a 3D-printed chassis I designed.</p>
-          <ul class="chips"><li>micro:bit radio</li><li>3D printing</li></ul>
         </div>
       </li>
       <li class="no-img">
         <div>
           <h3>Treasury yield curve backtester</h3>
-          <p>Nelson-Siegel curve fits on 16 years of daily US Treasury yields, used to test 2s10s steepener and flattener signals around FOMC decisions. Python, pandas, SciPy, statsmodels.</p>
-          <ul class="chips"><li>Python</li><li>pandas</li><li>SciPy</li></ul>
+          <p>Nelson-Siegel curve fits on daily US Treasury yields from 2 to 30 years, over 4,000+ trading days from 2010 to 2026, used to test 2s10s steepener and flattener signals around FOMC decisions.</p>
+          <p class="outcome">The mean-reversion strategy reached a 1.45 Sharpe ratio with an 8.2% maximum drawdown across rate cycles.</p>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>SciPy</li><li>statsmodels</li><li>FRED API</li></ul>
         </div>
       </li>
       <li class="no-img">
@@ -295,6 +297,12 @@
           <h3>5-DOF autonomous arm <span class="tag">In progress</span></h3>
           <p>A vision-guided pick-and-place arm on hobby servos. Reach, repeatability and cycle time are still being measured.</p>
           <ul class="chips"><li>Computer vision</li><li>Servos</li></ul>
+        </div>
+      </li>
+      <li class="no-img earlier">
+        <div>
+          <h3>Earlier builds</h3>
+          <p>An RC race car with custom suspension, Ackermann steering, a differential and aero bodywork, tuned for handling. A wireless micro:bit car, with one board as the radio controller and one on a 3D-printed chassis I designed.</p>
         </div>
       </li>
     </ul>
@@ -307,21 +315,24 @@
     </figure>
     <div class="about-text">
       <h2 class="section-h">About</h2>
-      <p>I study math at the University of Waterloo, class of 2031, on co-op. I spent high school writing robot code, designing parts in Onshape and leading a team of 13, and I now mentor three FTC teams.</p>
-      <p>Robotics taught me what I like most: software that has to work on real hardware, on a clock, with people depending on it. I'm looking for co-op roles in software, robotics and quantitative work.</p>
+      <p>I'm in Honours Mathematics at the University of Waterloo, co-op sequence 3, graduating in 2031. I spent high school writing robot code, designing parts in Onshape and leading a team of 13, and I now mentor three FTC teams.</p>
+      <p>Robotics taught me what I like most: software that has to work on real hardware, on a clock, with people depending on it. I'm looking for a Summer 2027 co-op in software, robotics or quantitative work.</p>
+      <p class="muted-line">Coursework so far: Designing Functional Programs (CS 135), Advanced Algebra (MATH 145), Honours Calculus (MATH 137).</p>
 
       <h3 class="list-h">Toolbox</h3>
       <div class="toolbox">
-        <div><h4>Robot software</h4><p>Java, Android Studio, Road Runner, OpenCV, Limelight, PID and odometry</p></div>
-        <div><h4>Web and data</h4><p>JavaScript, Supabase and Postgres, Vercel, Python, pandas, SciPy</p></div>
-        <div><h4>Design and build</h4><p>Onshape, FEA, CNC routing, 3D printing, laser cutting, Unity</p></div>
+        <div><h4>Languages</h4><p>Python, C++, Java, C#, SQL, JavaScript, TypeScript, HTML and CSS, Racket</p></div>
+        <div><h4>Robotics and controls</h4><p>OpenCV, Limelight, Road Runner, PID, odometry, real-time control loops</p></div>
+        <div><h4>Web, data and quant</h4><p>PostgreSQL, Supabase, Node.js, REST APIs, NumPy, pandas, SciPy, statsmodels, time-series analysis</p></div>
+        <div><h4>Tools and making</h4><p>Git, Linux, CI/CD, Vercel, Unity, Onshape, FEA, CNC routing, 3D printing</p></div>
       </div>
 
       <h3 class="list-h">Record</h3>
       <ol class="record">
-        <li><span>2026</span>Robotics software mentor for FTC teams 19498, 19532 and 25049. All three qualified for provincials.</li>
-        <li><span>2026</span>FIRST Technical Advisor at the Fall Fiesta scrimmage, fixing live software and network faults for 29 teams.</li>
-        <li><span>2026</span>AIME qualifier, Euclid and CSMC honour roll. Traquair Scholarship, University of Waterloo.</li>
+        <li><span>2026</span>Robotics software mentor for FTC teams 19498, 19532 and 25049, teaching 15+ students Java architecture, sensor debugging and Git. All three qualified for provincials.</li>
+        <li><span>2026</span>FIRST Technical Advisor at the Fall Fiesta scrimmage, fixing live software, network and hardware faults for 29 teams under the match clock.</li>
+        <li><span>2026</span>Private math instructor at LinkedKey and SuperV Education. Students' AMC scores rose about 20% on average.</li>
+        <li><span>2026</span>Traquair Scholarship ($50,000) and Math Faculty Entrance Scholarship ($18,000). AIME qualifier, Euclid and CSMC honour roll.</li>
         <li><span>2025–26</span>Canadian FTC scoring record and Ontario Provincial Champions. Won the Waterloo and Central Toronto qualifiers.</li>
         <li><span>2021–26</span>Founded and captained the πoneers math team across 20+ competitions.</li>
       </ol>
@@ -330,7 +341,7 @@
 
   <section id="contact" class="contact">
     <h2 class="section-h">Get in touch</h2>
-    <p class="contact-lede">I'm looking for co-op roles in software, robotics and quantitative work. The fastest way to reach me is email.</p>
+    <p class="contact-lede">I'm looking for a Summer 2027 co-op, May to August, in software, robotics or quantitative work. The fastest way to reach me is email.</p>
     <div class="mail-row">
       <a class="mail" href="mailto:j444wong@gmail.com">j444wong@gmail.com</a>
       <button class="btn copy" id="copy" type="button" data-email="j444wong@gmail.com"><span class="copy-ic"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span><span class="copy-t">Copy email</span></button>
@@ -410,6 +421,6 @@
   <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to choose</span></p>
 </dialog>
 
-<script src="script.js?v=8"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

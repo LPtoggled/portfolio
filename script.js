@@ -58,6 +58,9 @@
   var autoLen = autoPath.getTotalLength();
   autoDone.style.strokeDasharray = autoLen;
   var stops = [];
+  var autoSvg = document.querySelector('.auto-svg');
+  // The path is drawn 60 units wide; the compact layout squeezes it horizontally
+  function autoKx() { return (autoSvg.clientWidth || 60) / 60; }
 
   function scrollMax() { return Math.max(1, document.documentElement.scrollHeight - innerHeight); }
   function layoutStops() {
@@ -69,7 +72,7 @@
       var p = autoPath.getPointAtLength(f * autoLen);
       var li = a.parentNode;
       li.style.top = (p.y / 600 * h) + 'px';
-      li.style.left = (p.x - 7) + 'px';
+      li.style.left = (p.x * autoKx() - 7) + 'px';
       return { a: a, f: f };
     });
     updateAuto();
@@ -81,8 +84,9 @@
     var p = autoPath.getPointAtLength(s);
     var a = autoPath.getPointAtLength(Math.max(0, s - 2));
     var b = autoPath.getPointAtLength(Math.min(autoLen, s + 2));
-    var ang = Math.atan2(b.x - a.x, -((b.y - a.y) * k)) * 180 / Math.PI;
-    autoBot.style.transform = 'translate(' + p.x + 'px,' + (p.y * k) + 'px) rotate(' + ang + 'deg)';
+    var kx = autoKx();
+    var ang = Math.atan2((b.x - a.x) * kx, -((b.y - a.y) * k)) * 180 / Math.PI;
+    autoBot.style.transform = 'translate(' + (p.x * kx) + 'px,' + (p.y * k) + 'px) rotate(' + ang + 'deg)';
     autoDone.style.strokeDashoffset = autoLen - s;
     var current = 0;
     stops.forEach(function (st, i) { if (f + 0.002 >= st.f) current = i; });
@@ -260,11 +264,11 @@
   });
 
   /* Teleop: focus the field and drive with WASD or the arrow keys */
-  var keys = {}, teleop = null, trace = [];
+  var keys = {}, teleop = null, trace = [], joy = { v: 0, w: 0 };
   var KEYMAP = { w: 'f', arrowup: 'f', s: 'b', arrowdown: 'b', a: 'l', arrowleft: 'l', d: 'r', arrowright: 'r' };
   function drive() {
-    var v = (keys.f ? 4 : 0) - (keys.b ? 3 : 0);
-    var w = (keys.r ? 3.5 : 0) - (keys.l ? 3.5 : 0);
+    var v = (keys.f ? 4 : 0) - (keys.b ? 3 : 0) + joy.v * 4;
+    var w = (keys.r ? 3.5 : 0) - (keys.l ? 3.5 : 0) + joy.w * 3.5;
     if (!v && !w) { teleop = null; return; }
     pose.h += w;
     var hr = pose.h * Math.PI / 180;
@@ -280,16 +284,51 @@
     var k = KEYMAP[e.key.toLowerCase()];
     if (!k) return;
     e.preventDefault();
-    if (anim) { cancelAnimationFrame(anim); anim = null; }
-    if (!teleop) {
-      trail.style.strokeDasharray = 'none';
-      trail.style.strokeDashoffset = 0;
-      target.setAttribute('cx', -50);
-      trace = [pose.x.toFixed(1) + ' ' + pose.y.toFixed(1)];
-    }
     keys[k] = true;
-    if (!teleop) teleop = requestAnimationFrame(drive);
+    startTeleop();
   });
+  function startTeleop() {
+    if (anim) { cancelAnimationFrame(anim); anim = null; }
+    if (teleop) return;
+    trail.style.strokeDasharray = 'none';
+    trail.style.strokeDashoffset = 0;
+    target.setAttribute('cx', -50);
+    trace = [pose.x.toFixed(1) + ' ' + pose.y.toFixed(1)];
+    teleop = requestAnimationFrame(drive);
+  }
+
+  /* Touch joystick: push up to drive forward, sideways to turn */
+  var joyEl = document.getElementById('joy');
+  var knob = joyEl.querySelector('.joy-knob');
+  var joyId = null, R = 34;
+  function joyMove(e) {
+    var r = joyEl.getBoundingClientRect();
+    var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    var d = Math.hypot(dx, dy);
+    if (d > R) { dx = dx / d * R; dy = dy / d * R; }
+    knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    joy.v = -dy / R;
+    joy.w = dx / R;
+    if (Math.abs(joy.v) < 0.12) joy.v = 0;
+    if (Math.abs(joy.w) < 0.12) joy.w = 0;
+    if (joy.v || joy.w) startTeleop();
+  }
+  joyEl.addEventListener('pointerdown', function (e) {
+    joyId = e.pointerId;
+    joyEl.setPointerCapture(joyId);
+    joyEl.classList.add('active');
+    joyMove(e);
+  });
+  joyEl.addEventListener('pointermove', function (e) { if (e.pointerId === joyId) joyMove(e); });
+  function joyEnd(e) {
+    if (e.pointerId !== joyId) return;
+    joyId = null;
+    joy.v = joy.w = 0;
+    joyEl.classList.remove('active');
+    knob.style.transform = '';
+  }
+  joyEl.addEventListener('pointerup', joyEnd);
+  joyEl.addEventListener('pointercancel', joyEnd);
   svg.addEventListener('keyup', function (e) {
     var k = KEYMAP[e.key.toLowerCase()];
     if (k) keys[k] = false;
@@ -308,7 +347,7 @@
   var detail = document.getElementById('detail');
   var dImg = detail.querySelector('.detail-img');
   var dBody = detail.querySelector('.detail-body');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.project, .builds > li'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.project, .builds > li:not(.earlier)'));
   var openCard = null, busy = false;
 
   function cardTitle(card) {
@@ -337,7 +376,7 @@
     dBody.innerHTML = '';
     var src = card.matches('.project') ? card : card.querySelector('div');
     Array.prototype.forEach.call(src.children, function (el) {
-      if (el.matches('img, .more')) return;
+      if (el.matches('img, .more, .browser')) return;
       var copyEl = el.cloneNode(true);
       if (el.tagName === 'H3') {
         copyEl = document.createElement('h2');
