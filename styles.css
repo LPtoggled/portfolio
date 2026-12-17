@@ -600,7 +600,7 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
   text-decoration: none; color: var(--ink);
   transition: transform 0.4s var(--spring), box-shadow 0.4s var(--spring), background-color 0.2s, color 0.2s, border-color 0.2s;
 }
-.socials .ic { width: 1.25rem; height: 1.25rem; transition: transform 0.5s var(--spring); }
+.socials .ic { width: 1.1rem; height: 1.1rem; transition: transform 0.5s var(--spring); }
 @media (hover: hover) {
   .socials a:hover { transform: translateY(-3px); box-shadow: 0 14px 28px -16px rgba(20,23,28,0.55); color: #fff; border-color: transparent; }
   .socials a:hover .ic { transform: rotate(-8deg) scale(1.15); }
