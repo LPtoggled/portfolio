@@ -286,4 +286,258 @@
       setTimeout(function () { driveTo(160, 190); }, reduce ? 0 : 350);
     });
   }, reduce ? 0 : 500);
+  /* ---------- Project pages that grow out of their cards ---------- */
+  var SPRING = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  function icon(name) { return '<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+  var detail = document.getElementById('detail');
+  var dImg = detail.querySelector('.detail-img');
+  var dBody = detail.querySelector('.detail-body');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.project, .builds > li'));
+  var openCard = null, busy = false;
+
+  function cardTitle(card) {
+    var h = card.querySelector('h3').cloneNode(true);
+    h.querySelectorAll('.tag').forEach(function (t) { t.remove(); });
+    return h.textContent.trim();
+  }
+
+  cards.forEach(function (card, i) {
+    var title = cardTitle(card);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more';
+    btn.innerHTML = icon('expand') + '<span>Open project</span>';
+    btn.setAttribute('aria-label', 'Open project: ' + title);
+    btn.addEventListener('click', function () { openDetail(i); });
+    (card.matches('.project') ? card : card.querySelector('div')).appendChild(btn);
+    var img = card.querySelector('img');
+    if (img) {
+      img.classList.add('zoomable');
+      img.addEventListener('click', function () { openDetail(i); });
+    }
+  });
+
+  function fill(card) {
+    dBody.innerHTML = '';
+    var src = card.matches('.project') ? card : card.querySelector('div');
+    Array.prototype.forEach.call(src.children, function (el) {
+      if (el.matches('img, .more')) return;
+      var copyEl = el.cloneNode(true);
+      if (el.tagName === 'H3') {
+        copyEl = document.createElement('h2');
+        copyEl.id = 'detail-title';
+        copyEl.innerHTML = el.innerHTML;
+      }
+      dBody.appendChild(copyEl);
+    });
+  }
+
+  function rectTransform(from, to) {
+    return 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ',' + (from.height / to.height) + ')';
+  }
+  // Resolve when the animations finish, or after a cap so a stalled tab can't lock the dialog
+  function settle(anims) {
+    var all = Promise.all(anims.map(function (an) { return an.finished.catch(function () {}); }));
+    var cap = new Promise(function (r) { setTimeout(r, 900); });
+    return Promise.race([all, cap]).then(function () {
+      anims.forEach(function (an) { try { an.finish(); } catch (e) {} });
+    });
+  }
+
+  function openDetail(i) {
+    if (busy) return;
+    var card = cards[i];
+    openCard = card;
+    fill(card);
+    var img = card.querySelector('img');
+    detail.classList.toggle('no-img', !img);
+    if (img) {
+      dImg.src = img.currentSrc || img.src;
+      dImg.alt = img.alt || cardTitle(card);
+      dImg.style.aspectRatio = img.naturalWidth && img.naturalHeight ? img.naturalWidth + ' / ' + img.naturalHeight : '16 / 9';
+      dImg.classList.toggle('contain', img.classList.contains('contain'));
+    }
+    detail.showModal();
+    detail.scrollTop = 0;
+    root.classList.add('modal-open');
+    if (reduce) return;
+    busy = true;
+    var anims = [];
+    if (img) {
+      var a = img.getBoundingClientRect(), b = dImg.getBoundingClientRect();
+      img.style.visibility = 'hidden';
+      anims.push(dImg.animate([{ transform: rectTransform(a, b), borderRadius: '6px' }, { transform: 'none' }],
+        { duration: 560, easing: SPRING }));
+    }
+    anims.push(detail.animate([{ backgroundColor: 'transparent', borderColor: 'transparent', boxShadow: 'none' }, {}],
+      { duration: 380, easing: 'ease-out' }));
+    anims.push(detail.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, pseudoElement: '::backdrop' }));
+    anims.push(dBody.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 460, delay: 140, easing: SPRING, fill: 'backwards' }));
+    settle(anims).then(function () { busy = false; });
+  }
+
+  function closeDetail() {
+    if (busy || !detail.open) return;
+    var img = openCard && openCard.querySelector('img');
+    function done() {
+      detail.close();
+      root.classList.remove('modal-open');
+      if (img) img.style.visibility = '';
+      busy = false;
+    }
+    if (reduce) { done(); return; }
+    busy = true;
+    var anims = [];
+    var a = img && img.getBoundingClientRect();
+    if (a && a.bottom > 0 && a.top < innerHeight) {
+      var b = dImg.getBoundingClientRect();
+      anims.push(dImg.animate([{ transform: 'none' }, { transform: rectTransform(a, b), borderRadius: '6px' }],
+        { duration: 420, easing: SPRING, fill: 'forwards' }));
+    } else {
+      anims.push(detail.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.97)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }));
+    }
+    anims.push(dBody.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(10px)' }], { duration: 160, fill: 'forwards' }));
+    anims.push(detail.animate([{}, { backgroundColor: 'transparent', borderColor: 'transparent', boxShadow: 'none' }],
+      { duration: 300, delay: 60, fill: 'forwards' }));
+    anims.push(detail.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, pseudoElement: '::backdrop', fill: 'forwards' }));
+    settle(anims).then(function () {
+      done();
+      anims.forEach(function (an) { an.cancel(); });
+    });
+  }
+  detail.querySelector('[data-detail-close]').addEventListener('click', closeDetail);
+  detail.addEventListener('click', function (e) { if (e.target === detail) closeDetail(); });
+  detail.addEventListener('cancel', function (e) { e.preventDefault(); closeDetail(); });
+
+  /* ---------- Command menu (Ctrl+K, Cmd+K or /) ---------- */
+  var cmdk = document.getElementById('cmdk');
+  var cInput = document.getElementById('cmdk-input');
+  var cList = document.getElementById('cmdk-list');
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  document.querySelector('.cmdk-key').textContent = isMac ? '⌘K' : 'Ctrl K';
+
+  function go(id) { return function () { document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }; }
+  function visit(url) { return function () { window.open(url, '_blank', 'noopener'); }; }
+  var commands = [
+    { g: 'Sections', icon: 'hash', label: 'Record match', run: go('match'), k: 'scoreboard 323' },
+    { g: 'Sections', icon: 'hash', label: 'Selected work', run: go('work'), k: 'projects' },
+    { g: 'Sections', icon: 'hash', label: 'About', run: go('about'), k: 'toolbox record skills' },
+    { g: 'Sections', icon: 'hash', label: 'Contact', run: go('contact'), k: 'email socials' },
+    { g: 'Projects', icon: 'book', label: 'FTC DECODE robot build log', run: function () { document.getElementById('log-ftc').showModal(); }, k: 'robot first tech challenge' }
+  ];
+  cards.forEach(function (card, i) {
+    commands.push({ g: 'Projects', icon: 'expand', label: cardTitle(card), k: card.textContent,
+      run: function () {
+        card.scrollIntoView({ block: 'center', behavior: 'auto' });
+        requestAnimationFrame(function () { openDetail(i); });
+      } });
+  });
+  commands.push(
+    { g: 'Actions', icon: 'copy', label: 'Copy email address', run: function () { copy.click(); }, k: 'mail contact' },
+    { g: 'Actions', icon: 'mail', label: 'Write me an email', run: function () { location.href = 'mailto:' + copy.dataset.email; }, k: 'contact' },
+    { g: 'Actions', icon: 'moon', label: function () { return currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'; }, run: function () { themeBtn.click(); }, k: 'theme dark light' },
+    { g: 'Links', icon: 'play', label: 'Watch the record match', run: visit('https://www.youtube.com/watch?v=2yqwUCPhk14'), k: 'youtube video' },
+    { g: 'Links', icon: 'github', label: 'GitHub', run: visit('https://github.com/lptoggled'), k: 'code' },
+    { g: 'Links', icon: 'github', label: 'Robot code on GitHub', run: visit('https://github.com/LPtoggled/FTC-19498-DECODE'), k: 'ftc java' },
+    { g: 'Links', icon: 'linkedin', label: 'LinkedIn', run: visit('https://www.linkedin.com/in/jerry-wong-251589347/'), k: 'resume' },
+    { g: 'Links', icon: 'out', label: 'Open WeekFare', run: visit('https://weekfare.vercel.app/'), k: 'meal planner app' },
+    { g: 'Links', icon: 'pad', label: 'itch.io games', run: visit('https://lptoggled.itch.io/'), k: 'unity game jam' },
+    { g: 'Links', icon: 'discord', label: 'Discord', run: visit('https://discord.com/users/lptoggled'), k: 'chat' }
+  );
+
+  var shown = [], active = 0;
+  function labelOf(c) { return typeof c.label === 'function' ? c.label() : c.label; }
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function score(c, q) {
+    if (!q) return 1;
+    var label = labelOf(c).toLowerCase(), hay = (label + ' ' + c.g + ' ' + (c.k || '')).toLowerCase();
+    if (label.indexOf(q) === 0) return 4;
+    if (label.indexOf(q) > -1) return 3;
+    if (q.split(/\s+/).every(function (w) { return hay.indexOf(w) > -1; })) return 2;
+    var j = 0;
+    for (var n = 0; n < label.length && j < q.length; n++) if (label[n] === q[j]) j++;
+    return j === q.length ? 1 : 0;
+  }
+  function renderList() {
+    var q = cInput.value.trim().toLowerCase();
+    shown = commands.map(function (c, i) { return { c: c, s: score(c, q), i: i }; })
+      .filter(function (x) { return x.s > 0; })
+      .sort(function (a, b) { return q ? b.s - a.s || a.i - b.i : a.i - b.i; })
+      .map(function (x) { return x.c; });
+    var html = '', last = null;
+    shown.forEach(function (c, i) {
+      if (!q && c.g !== last) { html += '<li class="cmdk-group" role="presentation">' + c.g + '</li>'; last = c.g; }
+      html += '<li class="cmdk-item" role="option" id="cmdk-' + i + '" data-i="' + i + '">' + icon(c.icon) +
+        '<span>' + esc(labelOf(c)) + '</span>' + (q ? '<small>' + c.g + '</small>' : '') + '</li>';
+    });
+    if (!shown.length) html = '<li class="cmdk-empty" role="presentation">Nothing matches “' + esc(q) + '”. Try a project name, “email” or “theme”.</li>';
+    cList.innerHTML = html;
+    setActive(0);
+  }
+  function setActive(i) {
+    if (!shown.length) { cInput.removeAttribute('aria-activedescendant'); return; }
+    active = (i + shown.length) % shown.length;
+    cList.querySelectorAll('.cmdk-item').forEach(function (el) {
+      var on = +el.dataset.i === active;
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) el.scrollIntoView({ block: 'nearest' });
+    });
+    cInput.setAttribute('aria-activedescendant', 'cmdk-' + active);
+  }
+  function runCmd(i) {
+    var c = shown[i];
+    if (!c) return;
+    cmdk.close();
+    root.classList.remove('modal-open');
+    c.run();
+  }
+  function openCmdk() {
+    if (cmdk.open) return;
+    if (detail.open) {
+      detail.close();
+      if (openCard && openCard.querySelector('img')) openCard.querySelector('img').style.visibility = '';
+    }
+    cInput.value = '';
+    renderList();
+    cmdk.showModal();
+    root.classList.add('modal-open');
+    cInput.focus();
+  }
+  function closeCmdk() {
+    if (!cmdk.open) return;
+    function done() { cmdk.classList.remove('closing'); cmdk.close(); root.classList.remove('modal-open'); }
+    if (reduce) { done(); return; }
+    cmdk.classList.add('closing');
+    setTimeout(done, 150);
+  }
+  cInput.addEventListener('input', renderList);
+  cInput.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); runCmd(active); }
+  });
+  cList.addEventListener('mousemove', function (e) {
+    var li = e.target.closest('.cmdk-item');
+    if (li && +li.dataset.i !== active) setActive(+li.dataset.i);
+  });
+  cList.addEventListener('click', function (e) {
+    var li = e.target.closest('.cmdk-item');
+    if (li) runCmd(+li.dataset.i);
+  });
+  cmdk.addEventListener('click', function (e) { if (e.target === cmdk) closeCmdk(); });
+  cmdk.addEventListener('cancel', function (e) { e.preventDefault(); closeCmdk(); });
+  document.getElementById('cmdk-open').addEventListener('click', openCmdk);
+  document.addEventListener('keydown', function (e) {
+    var el = document.activeElement;
+    var typing = el && (/INPUT|TEXTAREA|SELECT/.test(el.tagName) || el.isContentEditable);
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      if (cmdk.open) closeCmdk(); else openCmdk();
+    } else if (e.key === '/' && !typing && !cmdk.open) {
+      e.preventDefault();
+      openCmdk();
+    }
+  });
 })();
