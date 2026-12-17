@@ -12,11 +12,32 @@
     themeBtn.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   }
   labelTheme();
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function syncMeta() { themeMeta.setAttribute('content', currentTheme() === 'dark' ? '#0F1216' : '#E6E9ED'); }
+  syncMeta();
   themeBtn.addEventListener('click', function () {
     var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    labelTheme();
+    function apply() {
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      labelTheme();
+      syncMeta();
+    }
+    if (reduce) { apply(); return; }
+    if (document.startViewTransition) {
+      // Grow the new theme out of the toggle as a circle
+      var r = themeBtn.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var radius = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+      root.style.setProperty('--tx', cx + 'px');
+      root.style.setProperty('--ty', cy + 'px');
+      root.style.setProperty('--tr', radius + 'px');
+      document.startViewTransition(apply);
+    } else {
+      root.classList.add('theme-fade');
+      apply();
+      setTimeout(function () { root.classList.remove('theme-fade'); }, 500);
+    }
   });
 
   /* Header border once scrolled */
@@ -24,6 +45,89 @@
   function onScroll() { top.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* Autonomous path in the left margin: the robot follows your scroll position */
+  var auto = document.querySelector('.auto');
+  var autoPath = document.getElementById('auto-path');
+  var autoDone = document.getElementById('auto-done');
+  var autoBot = document.getElementById('auto-bot');
+  var stopLinks = Array.prototype.slice.call(document.querySelectorAll('.auto-stops a'));
+  var autoLen = autoPath.getTotalLength();
+  autoDone.style.strokeDasharray = autoLen;
+  var stops = [];
+
+  function scrollMax() { return Math.max(1, document.documentElement.scrollHeight - innerHeight); }
+  function layoutStops() {
+    if (!auto.offsetParent && getComputedStyle(auto).display === 'none') return;
+    var max = scrollMax(), h = auto.clientHeight;
+    stops = stopLinks.map(function (a) {
+      var el = a.dataset.stop === 'top' ? null : document.getElementById(a.dataset.stop);
+      var f = el ? Math.min(1, (el.getBoundingClientRect().top + scrollY - 80) / max) : 0;
+      var p = autoPath.getPointAtLength(f * autoLen);
+      var li = a.parentNode;
+      li.style.top = (p.y / 600 * h) + 'px';
+      li.style.left = (p.x - 7) + 'px';
+      return { a: a, f: f };
+    });
+    updateAuto();
+  }
+  function updateAuto() {
+    if (!stops.length) return;
+    var f = Math.min(1, scrollY / scrollMax());
+    var s = f * autoLen, h = auto.clientHeight, k = h / 600;
+    var p = autoPath.getPointAtLength(s);
+    var a = autoPath.getPointAtLength(Math.max(0, s - 2));
+    var b = autoPath.getPointAtLength(Math.min(autoLen, s + 2));
+    var ang = Math.atan2(b.x - a.x, -((b.y - a.y) * k)) * 180 / Math.PI;
+    autoBot.style.transform = 'translate(' + p.x + 'px,' + (p.y * k) + 'px) rotate(' + ang + 'deg)';
+    autoDone.style.strokeDashoffset = autoLen - s;
+    var current = 0;
+    stops.forEach(function (st, i) { if (f + 0.002 >= st.f) current = i; });
+    stops.forEach(function (st, i) {
+      st.a.classList.toggle('passed', i <= current);
+      st.a.classList.toggle('on', i === current);
+    });
+  }
+  window.addEventListener('scroll', updateAuto, { passive: true });
+  window.addEventListener('resize', layoutStops);
+  window.addEventListener('load', layoutStops);
+  layoutStops();
+
+  /* Scoreboard numbers count up the first time they come into view */
+  var counters = document.querySelectorAll('[data-count]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    counters.forEach(function (el) { el.textContent = '0'; });
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      var t0 = null;
+      function tick(t) {
+        if (t0 === null) t0 = t;
+        var u = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - u, 4);
+        counters.forEach(function (el) { el.textContent = Math.round(+el.dataset.count * e); });
+        if (u < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(document.querySelector('.board'));
+  }
+
+  /* Copy email */
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    navigator.clipboard.writeText(copy.dataset.email).then(function () {
+      copy.textContent = 'Copied';
+      copy.setAttribute('data-done', '');
+      setTimeout(function () { copy.textContent = 'Copy email'; copy.removeAttribute('data-done'); }, 2000);
+    }, function () { location.href = 'mailto:' + copy.dataset.email; });
+  });
+
+  /* Local time in Waterloo */
+  var clock = document.getElementById('clock');
+  var fmt = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Toronto' });
+  function tickClock() { clock.textContent = fmt.format(new Date()); }
+  tickClock();
+  setInterval(tickClock, 30000);
 
   /* Robot version switcher */
   var versions = {
@@ -122,8 +226,46 @@
     var pt = svg.createSVGPoint();
     pt.x = e.clientX; pt.y = e.clientY;
     var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    svg.focus({ preventScroll: true });
     driveTo(p.x, p.y);
   });
+
+  /* Teleop: focus the field and drive with WASD or the arrow keys */
+  var keys = {}, teleop = null, trace = [];
+  var KEYMAP = { w: 'f', arrowup: 'f', s: 'b', arrowdown: 'b', a: 'l', arrowleft: 'l', d: 'r', arrowright: 'r' };
+  function drive() {
+    var v = (keys.f ? 4 : 0) - (keys.b ? 3 : 0);
+    var w = (keys.r ? 3.5 : 0) - (keys.l ? 3.5 : 0);
+    if (!v && !w) { teleop = null; return; }
+    pose.h += w;
+    var hr = pose.h * Math.PI / 180;
+    pose.x = Math.max(30, Math.min(570, pose.x + Math.sin(hr) * v));
+    pose.y = Math.max(30, Math.min(570, pose.y - Math.cos(hr) * v));
+    trace.push(pose.x.toFixed(1) + ' ' + pose.y.toFixed(1));
+    if (trace.length > 240) trace.shift();
+    trail.setAttribute('d', 'M' + trace.join(' L'));
+    render();
+    teleop = requestAnimationFrame(drive);
+  }
+  svg.addEventListener('keydown', function (e) {
+    var k = KEYMAP[e.key.toLowerCase()];
+    if (!k) return;
+    e.preventDefault();
+    if (anim) { cancelAnimationFrame(anim); anim = null; }
+    if (!teleop) {
+      trail.style.strokeDasharray = 'none';
+      trail.style.strokeDashoffset = 0;
+      target.setAttribute('cx', -50);
+      trace = [pose.x.toFixed(1) + ' ' + pose.y.toFixed(1)];
+    }
+    keys[k] = true;
+    if (!teleop) teleop = requestAnimationFrame(drive);
+  });
+  svg.addEventListener('keyup', function (e) {
+    var k = KEYMAP[e.key.toLowerCase()];
+    if (k) keys[k] = false;
+  });
+  svg.addEventListener('blur', function () { keys = {}; });
 
   render();
   // Opening autonomous: drive out, then line up on the blue goal

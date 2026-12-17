@@ -33,11 +33,26 @@
   </nav>
 </header>
 
+<nav class="auto" aria-label="Section path">
+  <svg class="auto-svg" viewBox="0 0 60 600" preserveAspectRatio="none" aria-hidden="true">
+    <path id="auto-path" class="auto-path" d="M30 8 C 8 90, 52 170, 30 250 S 8 410, 30 470 S 52 560, 30 592"/>
+    <path id="auto-done" class="auto-done" d="M30 8 C 8 90, 52 170, 30 250 S 8 410, 30 470 S 52 560, 30 592"/>
+  </svg>
+  <span id="auto-bot" class="auto-bot" aria-hidden="true"></span>
+  <ol class="auto-stops">
+    <li><a href="#top" data-stop="top"><span>Start</span></a></li>
+    <li><a href="#match" data-stop="match"><span>Match</span></a></li>
+    <li><a href="#work" data-stop="work"><span>Work</span></a></li>
+    <li><a href="#about" data-stop="about"><span>About</span></a></li>
+    <li><a href="#contact" data-stop="contact"><span>Contact</span></a></li>
+  </ol>
+</nav>
+
 <main id="top">
 
   <section class="hero">
     <div class="hero-text">
-      <h1>Jerry<br>Wong</h1>
+      <h1 class="name"><span>Jerry</span><span>Wong</span></h1>
       <p class="lede">I build robots and the software that drives them.</p>
       <p class="hero-sub">Math co-op student at the University of Waterloo. Software and engineering lead of FTC&nbsp;19498, which set the Canadian scoring record in the DECODE season.</p>
       <div class="actions">
@@ -47,7 +62,7 @@
     </div>
 
     <figure class="field-wrap">
-      <svg id="field" class="field" viewBox="0 0 600 600" role="img" aria-label="Top-down view of an FTC field. A robot drives an autonomous path; click the field to send it somewhere new.">
+      <svg id="field" class="field" tabindex="0" viewBox="0 0 600 600" role="img" aria-label="Top-down view of an FTC field. A robot drives an autonomous path; click the field to send it somewhere new.">
         <defs>
           <pattern id="tile" width="100" height="100" patternUnits="userSpaceOnUse">
             <rect width="100" height="100" class="tile"/>
@@ -72,9 +87,30 @@
           <div><dt>y</dt><dd id="ry">0.0 in</dd></div>
           <div><dt>heading</dt><dd id="rh">0°</dd></div>
         </dl>
-        <p class="hint">Click the field to drive the robot there.</p>
+        <p class="hint">Click the field to send the robot there, or click it once and drive with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.</p>
       </figcaption>
     </figure>
+  </section>
+
+  <section id="match" class="match" aria-labelledby="match-h">
+    <h2 id="match-h" class="visually-hidden">The record match</h2>
+    <div class="board">
+      <div class="board-score">
+        <p class="board-team">FTC 19498</p>
+        <p class="board-num" data-count="323">323</p>
+        <p class="board-cap">points in one match, the Canadian record for the DECODE season</p>
+      </div>
+      <dl class="board-stats">
+        <div><dt>Penalties</dt><dd data-count="0">0</dd></div>
+        <div><dt>Solo points in official matches</dt><dd><span data-count="150">150</span>+</dd></div>
+        <div><dt>Autonomous consistency</dt><dd><span data-count="92">92</span>%</dd></div>
+        <div><dt>Ontario Provincial Championship</dt><dd>Won</dd></div>
+      </dl>
+      <a class="board-link" href="https://www.youtube.com/watch?v=2yqwUCPhk14" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Watch the match
+      </a>
+    </div>
   </section>
 
   <section id="work" class="work">
@@ -143,6 +179,7 @@
         <div>
           <h3><a href="https://lptoggled.itch.io/drift-away-or-dont" target="_blank" rel="noopener">Drift Apart (Or Don't)</a></h3>
           <p>A two-player co-op space game built in 72 hours at the UWaterloo Game Jam with a team of four. Tether physics, oxygen and fuel as resources, one shared keyboard. Unity and C#.</p>
+          <ul class="chips"><li>Unity</li><li>C#</li><li>72-hour jam</li></ul>
         </div>
       </li>
       <li>
@@ -150,6 +187,7 @@
         <div>
           <h3>ARISE FLL simulator</h3>
           <p>A solo Unity project for FIRST LEGO League teams: build a robot from virtual parts, program it and run autonomous routines on a virtual field before touching hardware.</p>
+          <ul class="chips"><li>Unity</li><li>C#</li><li>Solo</li></ul>
         </div>
       </li>
       <li>
@@ -157,6 +195,7 @@
         <div>
           <h3>Open-source parametric FTC CAD</h3>
           <p>Configurable Onshape parts that every FTC team ends up remodelling each season: team number plates, battery stations and driver station setups. Free for any team.</p>
+          <ul class="chips"><li>Onshape</li><li>Configurable parts</li></ul>
         </div>
       </li>
       <li>
@@ -164,6 +203,7 @@
         <div>
           <h3>RC race car</h3>
           <p>Custom suspension, Ackermann steering geometry, a differential and aero bodywork, built for handling rather than straight-line speed.</p>
+          <ul class="chips"><li>Suspension</li><li>Steering geometry</li></ul>
         </div>
       </li>
       <li>
@@ -171,18 +211,21 @@
         <div>
           <h3>Wireless micro:bit car</h3>
           <p>Two micro:bits talking over radio, one as the controller and one on a 3D-printed chassis I designed.</p>
+          <ul class="chips"><li>micro:bit radio</li><li>3D printing</li></ul>
         </div>
       </li>
       <li class="no-img">
         <div>
           <h3>Treasury yield curve backtester</h3>
           <p>Nelson-Siegel curve fits on 16 years of daily US Treasury yields, used to test 2s10s steepener and flattener signals around FOMC decisions. Python, pandas, SciPy, statsmodels.</p>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>SciPy</li></ul>
         </div>
       </li>
       <li class="no-img">
         <div>
           <h3>5-DOF autonomous arm <span class="tag">In progress</span></h3>
           <p>A vision-guided pick-and-place arm on hobby servos. Reach, repeatability and cycle time are still being measured.</p>
+          <ul class="chips"><li>Computer vision</li><li>Servos</li></ul>
         </div>
       </li>
     </ul>
@@ -198,6 +241,13 @@
       <p>I study math at the University of Waterloo, class of 2031, on co-op. I spent high school writing robot code, designing parts in Onshape and leading a team of 13, and I now mentor three FTC teams.</p>
       <p>Robotics taught me what I like most: software that has to work on real hardware, on a clock, with people depending on it. I'm looking for co-op roles in software, robotics and quantitative work.</p>
 
+      <h3 class="list-h">Toolbox</h3>
+      <div class="toolbox">
+        <div><h4>Robot software</h4><p>Java, Android Studio, Road Runner, OpenCV, Limelight, PID and odometry</p></div>
+        <div><h4>Web and data</h4><p>JavaScript, Supabase and Postgres, Vercel, Python, pandas, SciPy</p></div>
+        <div><h4>Design and build</h4><p>Onshape, FEA, CNC routing, 3D printing, laser cutting, Unity</p></div>
+      </div>
+
       <h3 class="list-h">Record</h3>
       <ol class="record">
         <li><span>2026</span>Robotics software mentor for FTC teams 19498, 19532 and 25049. All three qualified for provincials.</li>
@@ -211,7 +261,11 @@
 
   <section id="contact" class="contact">
     <h2 class="section-h">Get in touch</h2>
-    <a class="mail" href="mailto:j444wong@gmail.com">j444wong@gmail.com</a>
+    <p class="contact-lede">I'm looking for co-op roles in software, robotics and quantitative work. The fastest way to reach me is email.</p>
+    <div class="mail-row">
+      <a class="mail" href="mailto:j444wong@gmail.com">j444wong@gmail.com</a>
+      <button class="btn copy" id="copy" type="button" data-email="j444wong@gmail.com">Copy email</button>
+    </div>
     <ul class="socials">
       <li><a href="https://www.linkedin.com/in/jerry-wong-251589347/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/lptoggled" target="_blank" rel="noopener">GitHub</a></li>
@@ -221,7 +275,7 @@
   </section>
 </main>
 
-<footer class="foot">© 2026 Jerry Wong</footer>
+<footer class="foot"><span>© 2026 Jerry Wong</span><span>It is <time id="clock">--:--</time> in Waterloo.</span></footer>
 
 <dialog id="log-ftc" class="log" aria-labelledby="log-title">
   <form method="dialog"><button class="close" aria-label="Close build log">×</button></form>
