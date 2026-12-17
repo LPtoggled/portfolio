@@ -1,230 +1,135 @@
-document.addEventListener("DOMContentLoaded", function() {
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. SCROLL ANIMATIONS — with direction-aware enter animation
-    // REPLACE from "let lastScrollY..." down to the lastScrollY scroll listener
+  /* Theme toggle */
+  var themeBtn = document.getElementById('theme');
+  function currentTheme() {
+    if (root.dataset.theme) return root.dataset.theme;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function labelTheme() {
+    themeBtn.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  labelTheme();
+  themeBtn.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    labelTheme();
+  });
 
-    let scrollDirection = 'down';
-    let lastScrollY = window.scrollY;
+  /* Header border once scrolled */
+  var top = document.querySelector('.top');
+  function onScroll() { top.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-    window.addEventListener('scroll', () => {
-        scrollDirection = window.scrollY > lastScrollY ? 'down' : 'up';
-        lastScrollY = window.scrollY;
-    }, { passive: true });
-
-    // REPLACE from "let scrollDirection..." down to the forEach observe line
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.remove('from-above');
-                entry.target.classList.add('visible');
-            } else {
-                entry.target.classList.remove('visible');
-                // Use the element's position relative to viewport to determine direction
-                // If element is ABOVE the viewport center, it exited upward → next enter is from above
-                const rect = entry.boundingClientRect;
-                if (rect.top < 0) {
-                    // Element is above viewport — scrolling back down will bring it in from above
-                    entry.target.classList.add('from-above');
-                } else {
-                    // Element is below viewport — normal scroll down entrance
-                    entry.target.classList.remove('from-above');
-                }
-            }
-        });
-    }, { threshold: 0 });
-
-    document.querySelectorAll('.fade-in, .slide-in-left').forEach(el => observer.observe(el));
-    window.addEventListener('scroll', () => { lastScrollY = window.scrollY; }, { passive: true });
-
-    // 2. NAVBAR + PARALLAX
-    const nav = document.querySelector('nav');
-    const themeToggle = document.getElementById('theme-toggle');
-    const root = document.documentElement;
-    const storedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    // Make light mode the default on first visit; respect saved selection if present
-    const initialTheme = storedTheme || 'light';
-
-    function applyTheme(name) {
-        root.setAttribute('data-theme', name);
-        if (!themeToggle) return;
-        themeToggle.innerHTML = name === 'dark'
-            ? '<i class="fa-solid fa-sun"></i>'
-            : '<i class="fa-solid fa-moon"></i>';
-        themeToggle.setAttribute('aria-label', name === 'dark' ? 'Enable light mode' : 'Enable dark mode');
-        themeToggle.title = name === 'dark' ? 'Enable light mode' : 'Enable dark mode';
-    }
-
-    function updateNavAppearance(scrollY = window.scrollY) {
-        const progress = Math.min(scrollY / 300, 1);
-        const bgOpacity = (0.4 + progress * 0.5).toFixed(3);
-        const padV = (1.2 - progress * 0.4).toFixed(3);
-        const navBaseRgb = getComputedStyle(document.documentElement).getPropertyValue('--nav-base-rgb').trim() || '10, 10, 10';
-
-        nav.style.background = `rgba(${navBaseRgb}, ${bgOpacity})`;
-        nav.style.padding = `${padV}rem 5%`;
-
-        if (progress > 0.3) {
-            const borderOpacity = ((progress - 0.3) * 0.5).toFixed(3);
-            nav.style.borderBottom = `1px solid rgba(174, 150, 212, ${borderOpacity})`;
-        } else {
-            nav.style.borderBottom = `1px solid rgba(174, 150, 212, 0)`;
-        }
-    }
-
-    applyTheme(initialTheme);
-    updateNavAppearance();
-
-    if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-            const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            applyTheme(nextTheme);
-            localStorage.setItem('theme', nextTheme);
-            updateNavAppearance();
-        });
-    }
-
-    window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-
-        // Dot parallax
-        document.documentElement.style.backgroundPositionY = `${scrollY * 0.3}px`;
-        updateNavAppearance(scrollY);
-
-        // Hero content fade on scroll
-        const heroHeight = document.querySelector('.hero').offsetHeight;
-        const heroProgress = Math.min(scrollY / (heroHeight * 0.5), 1);
-        const heroContent = document.querySelector('.hero-content');
-        heroContent.style.opacity = 1 - heroProgress;
-        heroContent.style.transform = `translateY(${heroProgress * -40}px)`;
-    }, { passive: true });
-
-    // 3. PARTICLES
-    const canvas = document.getElementById('hero-canvas');
-    const ctx = canvas.getContext('2d');
-    const heroSection = document.querySelector('.hero');
-    let particlesArray;
-    let mouse = { x: undefined, y: undefined, radius: 180 };
-
-    heroSection.addEventListener('mousemove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = (e.clientX - rect.left) * (canvas.width / rect.width);
-        mouse.y = (e.clientY - rect.top) * (canvas.height / rect.height);
+  /* Robot version switcher */
+  var versions = {
+    v1: { src: 'image/ftc-v1.webp', alt: "FTC 19498's DECODE robot, version 1", w: 1600, h: 900 },
+    v2: { src: 'image/ftc-v2.webp', alt: "FTC 19498's DECODE competition robot, version 2", w: 1600, h: 878 }
+  };
+  var ftcImg = document.getElementById('ftc-img');
+  document.querySelectorAll('.versions button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = versions[btn.dataset.v];
+      ftcImg.src = v.src; ftcImg.alt = v.alt; ftcImg.width = v.w; ftcImg.height = v.h;
+      document.querySelectorAll('.versions button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
     });
-    heroSection.addEventListener('mouseleave', () => {
-        mouse.x = undefined;
-        mouse.y = undefined;
+  });
+  new Image().src = versions.v1.src;
+
+  /* Build log dialog */
+  document.querySelectorAll('[data-open]').forEach(function (btn) {
+    var dlg = document.getElementById(btn.dataset.open);
+    btn.addEventListener('click', function () { dlg.showModal(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  });
+
+  /* Field: drive the robot along a smooth path to wherever you click */
+  var svg = document.getElementById('field');
+  var robot = document.getElementById('robot');
+  var trail = document.getElementById('trail');
+  var target = document.getElementById('target');
+  var rx = document.getElementById('rx'), ry = document.getElementById('ry'), rh = document.getElementById('rh');
+
+  var IN_PER_UNIT = 144 / 600; // 12 ft field drawn 600 units wide
+  var pose = { x: 90, y: 510, h: 0 }; // h in degrees, 0 = facing the far wall
+  var anim = null;
+
+  function render() {
+    robot.setAttribute('transform', 'translate(' + pose.x.toFixed(1) + ' ' + pose.y.toFixed(1) + ') rotate(' + pose.h.toFixed(1) + ')');
+    rx.textContent = ((pose.x - 300) * IN_PER_UNIT).toFixed(1) + ' in';
+    ry.textContent = ((300 - pose.y) * IN_PER_UNIT).toFixed(1) + ' in';
+    var deg = ((pose.h % 360) + 360) % 360;
+    rh.textContent = Math.round(deg) + '°';
+  }
+
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function driveTo(tx, ty, done) {
+    if (anim) cancelAnimationFrame(anim);
+    tx = Math.max(40, Math.min(560, tx));
+    ty = Math.max(40, Math.min(560, ty));
+    var dx = tx - pose.x, dy = ty - pose.y;
+    var dist = Math.hypot(dx, dy);
+    if (dist < 4) { if (done) done(); return; }
+
+    var hr = pose.h * Math.PI / 180;
+    var k = Math.min(dist * 0.3, 90);
+    var c1x = pose.x + Math.sin(hr) * k, c1y = pose.y - Math.cos(hr) * k;
+    var c2x = tx - dx / dist * dist * 0.25, c2y = ty - dy / dist * dist * 0.25;
+    trail.setAttribute('d', 'M' + pose.x + ' ' + pose.y + ' C' + c1x + ' ' + c1y + ' ' + c2x + ' ' + c2y + ' ' + tx + ' ' + ty);
+    target.setAttribute('cx', tx); target.setAttribute('cy', ty);
+
+    var len = trail.getTotalLength();
+    trail.style.strokeDasharray = len;
+
+    function headingAt(s) {
+      var a = trail.getPointAtLength(Math.max(0, s - 1));
+      var b = trail.getPointAtLength(Math.min(len, s + 1));
+      return Math.atan2(b.x - a.x, -(b.y - a.y)) * 180 / Math.PI;
+    }
+    function place(s) {
+      var p = trail.getPointAtLength(s);
+      var h = headingAt(s);
+      // keep heading continuous so the readout never jumps by 360
+      while (h - pose.h > 180) h -= 360;
+      while (h - pose.h < -180) h += 360;
+      pose.x = p.x; pose.y = p.y; pose.h = h;
+      trail.style.strokeDashoffset = len - s;
+      render();
+    }
+
+    if (reduce) { place(len); if (done) done(); return; }
+
+    var duration = Math.min(1700, 500 + dist * 2.2);
+    var start = null;
+    function step(t) {
+      if (start === null) start = t;
+      var u = Math.min(1, (t - start) / duration);
+      place(ease(u) * len);
+      if (u < 1) anim = requestAnimationFrame(step);
+      else { anim = null; if (done) done(); }
+    }
+    anim = requestAnimationFrame(step);
+  }
+
+  svg.addEventListener('click', function (e) {
+    var pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    driveTo(p.x, p.y);
+  });
+
+  render();
+  // Opening autonomous: drive out, then line up on the blue goal
+  setTimeout(function () {
+    driveTo(330, 330, function () {
+      setTimeout(function () { driveTo(160, 190); }, reduce ? 0 : 350);
     });
-
-    function resizeCanvas() {
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
-        if (particlesArray) initParticles();
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    class Particle {
-        constructor(x, y, dx, dy, size, color) {
-            this.x = x; this.y = y;
-            this.directionX = dx; this.directionY = dy;
-            this.size = size; this.color = color;
-        }
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = this.color;
-            ctx.fill();
-        }
-        update() {
-            if (this.x > canvas.width || this.x < 0) this.directionX *= -1;
-            if (this.y > canvas.height || this.y < 0) this.directionY *= -1;
-            this.x += this.directionX;
-            this.y += this.directionY;
-            this.draw();
-        }
-    }
-
-    function initParticles() {
-        particlesArray = [];
-        const count = (canvas.width * canvas.height) / 9000;
-        for (let i = 0; i < count; i++) {
-            const size = Math.random() * 2 + 1;
-            particlesArray.push(new Particle(
-                Math.random() * (canvas.width - size * 4) + size * 2,
-                Math.random() * (canvas.height - size * 4) + size * 2,
-                Math.random() * 0.5 - 0.25,
-                Math.random() * 0.5 - 0.25,
-                size,
-                `rgba(174, 150, 212, ${Math.random() * 0.65 + 0.15})`
-            ));
-        }
-    }
-
-    function connectParticles() {
-        const threshold = (canvas.width / 7) * (canvas.height / 7);
-        for (let a = 0; a < particlesArray.length; a++) {
-            for (let b = a + 1; b < particlesArray.length; b++) {
-                const dx = particlesArray[a].x - particlesArray[b].x;
-                const dy = particlesArray[a].y - particlesArray[b].y;
-                const dist = dx * dx + dy * dy;
-                if (dist < threshold) {
-                    ctx.strokeStyle = `rgba(174, 150, 212, ${0.6 - dist / 40000})`;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                    ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-                    ctx.stroke();
-                }
-            }
-            if (mouse.x !== undefined) {
-                const dx = mouse.x - particlesArray[a].x;
-                const dy = mouse.y - particlesArray[a].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < mouse.radius) {
-                    ctx.strokeStyle = `rgba(174, 150, 212, ${0.8 - dist / mouse.radius})`;
-                    ctx.lineWidth = 1.5;
-                    ctx.beginPath();
-                    ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-                    ctx.lineTo(mouse.x, mouse.y);
-                    ctx.stroke();
-                }
-            }
-        }
-    }
-
-    function animate() {
-        requestAnimationFrame(animate);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particlesArray.forEach(p => p.update());
-        connectParticles();
-    }
-
-    initParticles();
-    animate();
-});
-
-// 4. MODALS
-function openModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.style.display = "block";
-        setTimeout(() => modal.classList.add('show'), 10);
-    }
-}
-
-function closeModal(modalId) {
-    const modal = document.getElementById(modalId);
-    if (modal) {
-        modal.classList.remove('show');
-        setTimeout(() => modal.style.display = "none", 300);
-    }
-}
-
-window.onclick = (e) => {
-    if (e.target.classList.contains('modal')) {
-        e.target.classList.remove('show');
-        setTimeout(() => e.target.style.display = "none", 300);
-    }
-};
+  }, reduce ? 0 : 500);
+})();

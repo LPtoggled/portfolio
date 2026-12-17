@@ -1,445 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jerry's Engineering Portfolio</title>
-    <link rel="icon" type="image/png" href="image/logo.jpg">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jerry Wong: robotics and software</title>
+<meta name="description" content="Jerry Wong, math co-op student at the University of Waterloo. Software and engineering lead of FTC 19498, Canadian scoring record holders. Robotics, controls and full-stack projects.">
+<meta property="og:title" content="Jerry Wong: robotics and software">
+<meta property="og:description" content="Math co-op student at the University of Waterloo. I build robots and the software that drives them.">
+<meta property="og:image" content="https://lptoggled.github.io/portfolio/image/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E6E9ED">
+<link rel="icon" type="image/png" href="image/favicon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">
-            <div>Jerry's <span>Engineering Portfolio</span></div>
-        </div>
-        <div class="nav-actions">
-            <ul class="nav-links">
-                <li><a href="#about">About Me</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-                <li><a href="mailto:j444wong@gmail.com" class="contact-link">Contact</a></li>
-            </ul>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Enable dark mode" title="Toggle light/dark mode">
-                <i class="fa-solid fa-moon"></i>
-            </button>
-        </div>
-    </nav>
+<a class="skip" href="#work">Skip to projects</a>
 
-    <header id="home" class="hero">
-        <canvas id="hero-canvas"></canvas>
-        
-        <div class="hero-content fade-in">
-            <h1>Hello, I'm <span class="highlight">Jerry Wong</span></h1>
-            <p>I'm a passionate engineer with experience in robotics, mechanical design, and automation.</p>
-            <p class="sub-text">Alumni of FTC 19498 and Dr. Norman Bethune C.I.</p>
-            <a href="#projects" class="btn">View My Work</a>
-        </div>
-    </header>
+<header class="top">
+  <a class="mark" href="#top" aria-label="Jerry Wong, back to top">JW<span>19498</span></a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7v10a5 5 0 0 0 0-10z" class="fill"/></svg>
+    </button>
+  </nav>
+</header>
 
-    <section id="about" class="container section">
-        <h2 class="section-title slide-in-left">About Me</h2>
-        <div class="about-grid fade-in">
-            <div class="about-text">
-                <p>I have led a team of 13 to the FIRST Championship and currently study AMath at University of Waterloo</p>
-            </div>
-            <div class="about-image-container">
-                <img src="image/profile-pic.jpg" alt="Jerry working on a robot" class="responsive-img">
-            </div>
-        </div>
-    </section>
+<main id="top">
 
-    <section id="projects" class="container section bg-darker">
-        <h2 class="section-title fade-in">My Projects</h2>
-        
-        <div class="grid">
-            
-            <div class="card fade-in project-card" onclick="openModal('modal-ftc')">
-                <div class="project-image-container"><img src="image/robot v2.png" alt="FTC Decode Robot" class="responsive-img"></div>
-                <div class="card-content">
-                    <h3>FTC Decode Robot</h3>
-                    <span class="btn-text">View Details &rarr;</span>
-                </div>
-            </div>
-
-            <div class="card fade-in project-card" onclick="openModal('modal-swerve')">
-                <div class="project-image-container"><img src="image/swerve.png" alt="Swerve" class="responsive-img"></div>
-                <div class="card-content">
-                    <h3>Co-axial Swerve Drive</h3>
-                    <span class="btn-text">View Details &rarr;</span>
-                </div>
-            </div>
-
-            <div class="card fade-in project-card" onclick="openModal('modal-5dof')">
-                <div class="project-image-container"><img src="placeholder.jpg" alt="5 DOF Autonomous Arm" class="responsive-img"></div>
-                <div class="card-content">
-                    <h3>5 DOF Autonomous Arm</h3>
-                    <span class="btn-text">View Details &rarr;</span>
-                </div>
-            </div>
-
-            <div class="card fade-in project-card" onclick="openModal('modal-weekfare')">
-                <div class="project-image-container"><img src="image/weekfare.jpg" alt="Weekfare" class="responsive-img"></div>
-                <div class="card-content">
-                    <h3>Weekfare</h3>
-                    <span class="btn-text">View Details &rarr;</span>
-                </div>
-            </div>
-
-            <div class="card fade-in project-card" onclick="openModal('modal-driftapart')">
-                <div class="project-image-container"><img src="image/drift-apart.png" alt="Drift Apart (or Don't)" class="responsive-img"></div>
-                <div class="card-content">
-                    <h3>Drift Apart (or Don't)</h3>
-                    <span class="btn-text">View Details &rarr;</span>
-                </div>
-            </div>
-
-            <div class="card fade-in project-card" onclick="openModal('modal-racecar')">
-                <div class="project-image-container"><img src="image/f1.png" alt="RC Race Car" class="responsive-img"></div>
-                <div class="card-content">
-                    <h3>RC Race Car</h3>
-                    <span class="btn-text">View Details &rarr;</span>
-                </div>
-            </div>
-
-            <div class="card fade-in project-card" onclick="openModal('modal-arise')">
-                <div class="project-image-container"><img src="image/arise.jpg" alt="ARISE Simulator" class="responsive-img"></div>
-                <div class="card-content">
-                    <h3>ARISE FLL Simulator</h3>
-                    <span class="btn-text">View Details &rarr;</span>
-                </div>
-            </div>
-
-            <div class="card fade-in project-card" onclick="openModal('modal-cad')">
-                <div class="project-image-container"><img src="image/onshape.jpg" alt="CAD Library" class="responsive-img"></div>
-                <div class="card-content">
-                    <h3>Open-Source Configurable FTC CAD</h3>
-                    <span class="btn-text">View Details &rarr;</span>
-                </div>
-            </div>
-
-            <div class="card fade-in project-card" onclick="openModal('modal-microbit')">
-                <div class="project-image-container"><img src="image/microbit.jpg" alt="micro:bit car" class="responsive-img"></div>
-                <div class="card-content">
-                    <h3>RC micro:bit car</h3>
-                    <span class="btn-text">View Details &rarr;</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <div id="modal-ftc" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-            <span class="close-btn" onclick="closeModal('modal-ftc')">&times;</span>
-            <h2>FTC Decode Robot</h2>
-            <p class="modal-meta">Team 19498 · Mechanical Design Lead / Software Lead / Systems Engineer · Sept 2025 – Apr 2026</p>
-            <div class="iter-tabs">
-                <button type="button" class="iter-tab" data-iter="v0">V0</button>
-                <button type="button" class="iter-tab" data-iter="v1">V1</button>
-                <button type="button" class="iter-tab active" data-iter="v2">V2</button>
-            </div>
-            </div>
-            <div class="modal-body">
-            <div class="modal-layout">
-                <div class="modal-media">
-                    <img id="ftc-iter-img" src="image/robot v2.png" alt="FTC Decode Robot V2" class="responsive-img">
-                </div>
-                <div class="modal-text">
-                    <div class="iter-panel" id="iter-v0">
-                        <h3>V0 — Prototype</h3>
-                        <p>Initial proof of concept focusing on basic chassis mechanics and layout.</p>
-                    </div>
-                    <div class="iter-panel" id="iter-v1">
-                        <h3>V1 — First Competition Build</h3>
-                        <p>Evolved the V0 prototype into a first complete, competition-ready robot.</p>
-                    </div>
-                    <div class="iter-panel active" id="iter-v2">
-                        <h3>V2 — Competition Robot</h3>
-                        <p>Set the <a href="https://www.youtube.com/watch?v=2yqwUCPhk14"><span class="highlight">Canadian scoring record</span></a> for the Decode season.</p>
-                        <h2>Technical Stack & Tooling</h2>
-                        <ul>
-                            <li><strong>CAD & Simulation:</strong> Onshape, Custom Assembly Configurator, Finite Element Analysis (FEA) for pocketed plates.</li>
-                            <li><strong>Manufacturing:</strong> CNC Routing (0.25" Polycarbonate, 4mm 6061 Aluminum), 3D Printing (Markforged Onyx / PETG), Laser Cutting.</li>
-                            <li><strong>Control & Navigation:</strong> Java, Android Studio, Road Runner (Motion Profiling), OpenCV (Pipeline Tuning), Three-Wheel Localized Odometry, PID control loops.</li>
-                            <li><strong>Hardware Ecosystem:</strong> goBILDA 5203 Series Yellow Jacket Motors, Rev Robotics Control Hub, 24mm Viper Slide Kits.</li>
-                        </ul>
-
-                        <h2>Core Subsystems</h2>
-
-                        <h3>1. Drivetrain & Localization</h3>
-                        <ul>
-                            <li>Designed a <span class="highlight">4-motor Mecanum drivetrain</span> geared at <span class="highlight">19.2:1 (312 RPM)</span>, balancing maximum sprint speed with high pushing torque.</li>
-                            <li>Fabricated a custom spring-loaded suspension rig for <span class="highlight">three-wheel dead-wheel odometry pods</span>, maintaining constant floor contact.</li>
-                            <li><strong>Result:</strong> Achieved a repeatable tracking error of <span class="highlight">under 0.5 inches</span> across a 30-second autonomous pathing routine.</li>
-                        </ul>
-
-                        <h3>2. Rigging & Multi-Stage Lift System</h3>
-                        <ul>
-                            <li>Engineered a <span class="highlight">continuous-backstring rigging system</span> using 4-stage heavy-duty linear slides driven by a 435 RPM motor with a custom-turned winch drum.</li>
-                            <li>Utilized <span class="highlight">FEA testing</span> to pocket the aluminum side plates, reducing structural weight by <span class="highlight">18%</span> without sacrificing torsional rigidity.</li>
-                            <li><strong>Result:</strong> Reduced full-extension vertical travel time to <span class="highlight">0.9 seconds</span>, increasing scoring capacity during the End Game period.</li>
-                        </ul>
-
-                        <h3>3. Active Intake & Smart Grabber</h3>
-                        <ul>
-                            <li>Prototyped a <span class="highlight">compliant-wheel intake</span> using 35A durometer TPU rollers to handle variations in game element alignment.</li>
-                            <li>Integrated a <span class="highlight">Rev Color Sensor V2</span> inside the bucket structure to automate intake motor shutoff immediately upon element collection.</li>
-                            <li><strong>Result:</strong> Eliminated driver reaction lag, reducing element collection time to an average of <span class="highlight">0.4 seconds per pickup</span>.</li>
-                        </ul>
-
-                        <h2>Performance</h2>
-                        <table class="spec-table">
-                            <tr><th>Autonomous consistency</th><td>92% (target 85%)</td></tr>
-                            <tr><th>Robot weight</th><td>36.5 lbs (target &lt; 42)</td></tr>
-                            <tr><th>Cycle speed</th><td>11.2 sec (target 15)</td></tr>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </div>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Jerry<br>Wong</h1>
+      <p class="lede">I build robots and the software that drives them.</p>
+      <p class="hero-sub">Math co-op student at the University of Waterloo. Software and engineering lead of FTC&nbsp;19498, which set the Canadian scoring record in the DECODE season.</p>
+      <div class="actions">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn" href="mailto:j444wong@gmail.com">Email me</a>
+      </div>
     </div>
 
-    <div id="modal-swerve" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-            <span class="close-btn" onclick="closeModal('modal-swerve')">&times;</span>
-            <h2>Co-axial Swerve Drive</h2>
-            </div>
-            <div class="modal-body">
-            <div class="modal-layout">
-                <div class="modal-media">
-                    <img src="image/swerve.png" alt="Co-axial swerve drive module" class="responsive-img">
-                </div>
-                <div class="modal-text">
-                    <p class="modal-meta">Summer 2025 · Mechanical design + programming</p>
-                    <p>An FTC-legal swerve module — drive and steering share one axis, so each wheel rotates a full 360&deg;. I designed the module in CAD (Fusion 360 / Onshape) and wrote the control code in Java.</p>
-                    <p>An absolute encoder on the steering axis means the robot always knows its wheel orientation on boot — no homing routine. Steering runs on PID loops tuned against encoder feedback.</p>
-                    <table class="spec-table">
-                        <tr><th>Steering latency</th><td>0.1 s</td></tr>
-                        <tr><th>Top speed</th><td>3.5 m/s</td></tr>
-                        <tr><th>Motors</th><td>goBILDA</td></tr>
-                        <tr><th>Control hub</th><td>REV Control Hub</td></tr>
-                    </table>
-                </div>
-            </div>
-            </div>
+    <figure class="field-wrap">
+      <svg id="field" class="field" viewBox="0 0 600 600" role="img" aria-label="Top-down view of an FTC field. A robot drives an autonomous path; click the field to send it somewhere new.">
+        <defs>
+          <pattern id="tile" width="100" height="100" patternUnits="userSpaceOnUse">
+            <rect width="100" height="100" class="tile"/>
+            <path d="M0 0H100V100" class="seam"/>
+          </pattern>
+        </defs>
+        <rect width="600" height="600" fill="url(#tile)"/>
+        <rect x="1" y="1" width="598" height="598" class="wall"/>
+        <path d="M0 0H150L0 150Z" class="goal blue"/>
+        <path d="M600 0H450L600 150Z" class="goal red"/>
+        <path id="trail" class="trail" d=""/>
+        <circle id="target" class="target" r="9" cx="-50" cy="-50"/>
+        <g id="robot" class="robot">
+          <rect x="-27" y="-27" width="54" height="54" rx="5"/>
+          <path d="M0 -27 L9 -15 H-9Z" class="nose"/>
+          <text y="7" text-anchor="middle">19498</text>
+        </g>
+      </svg>
+      <figcaption>
+        <dl class="readout" aria-live="off">
+          <div><dt>x</dt><dd id="rx">0.0 in</dd></div>
+          <div><dt>y</dt><dd id="ry">0.0 in</dd></div>
+          <div><dt>heading</dt><dd id="rh">0°</dd></div>
+        </dl>
+        <p class="hint">Click the field to drive the robot there.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="work" class="work">
+    <h2 class="section-h">Selected work</h2>
+
+    <article class="feature">
+      <div class="feature-media">
+        <img id="ftc-img" src="image/ftc-v2.webp" width="1600" height="878" alt="FTC 19498's DECODE competition robot, version 2" fetchpriority="high">
+        <div class="versions" role="group" aria-label="Robot version">
+          <button type="button" data-v="v1" aria-pressed="false">V1</button>
+          <button type="button" data-v="v2" aria-pressed="true">V2</button>
         </div>
+      </div>
+      <div class="feature-body">
+        <h3>FTC DECODE robot</h3>
+        <p class="role">Team 19498, software and engineering lead, Sept 2025 to Apr 2026</p>
+        <p>Our team of 13 set the Canadian scoring record for the DECODE season, 323 points with zero penalties, and won the Ontario Provincial Championship.</p>
+        <ul class="points">
+          <li>Real-time AprilTag localization in Java with OpenCV and a Limelight 3A, accurate to within 3 inches on the field.</li>
+          <li>Odometry-based autonomous paths and shoot-on-the-move kinematics, scoring 150+ solo points in official matches.</li>
+          <li>Ran the team's software process: specs, Git branching, code reviews and hardware testing.</li>
+        </ul>
+        <table class="specs">
+          <tr><th scope="row">Autonomous consistency</th><td>92%</td></tr>
+          <tr><th scope="row">Cycle time</th><td>11.2 s</td></tr>
+          <tr><th scope="row">Robot weight</th><td>36.5 lb</td></tr>
+        </table>
+        <div class="links">
+          <button class="btn" type="button" data-open="log-ftc">Read the build log</button>
+          <a class="btn" href="https://www.youtube.com/watch?v=2yqwUCPhk14" target="_blank" rel="noopener">Watch the record match</a>
+          <a class="btn" href="https://github.com/LPtoggled/FTC-19498-DECODE" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="pair">
+      <article class="project">
+        <img src="image/swerve.webp" width="1400" height="788" alt="Render of the coaxial swerve drive module" loading="lazy">
+        <h3>Coaxial swerve drive</h3>
+        <p class="role">Mechanical design and control code, summer 2025</p>
+        <p>An FTC-legal swerve module where drive and steering share one axis, so each wheel turns a full 360°. An absolute encoder on the steering axis means the robot knows its wheel angles at boot with no homing routine.</p>
+        <p>The steering controller uses inverse kinematics, shortest-path angle wrapping, cosine compensation and tuned PID loops running at 50&nbsp;Hz.</p>
+        <table class="specs">
+          <tr><th scope="row">Steering response</th><td>0.1 s</td></tr>
+          <tr><th scope="row">Top speed</th><td>3.5 m/s</td></tr>
+          <tr><th scope="row">Hardware</th><td>goBILDA motors, REV Control Hub</td></tr>
+        </table>
+      </article>
+
+      <article class="project">
+        <img src="image/weekfare.webp" width="900" height="900" alt="WeekFare logo" loading="lazy" class="contain">
+        <h3>WeekFare</h3>
+        <p class="role">Full-stack web app, JavaScript, Supabase, Vercel</p>
+        <p>A meal planner with a 5,000+ recipe library, typo-tolerant ingredient search, drag-and-drop weekly planning and a grocery list that rescales with servings. Used by 40+ students.</p>
+        <p>Normalized Postgres schema in Supabase with row-level security and auth. Phone-first, with a cook mode that has step timers.</p>
+        <div class="links">
+          <a class="btn" href="https://weekfare.vercel.app/" target="_blank" rel="noopener">Open WeekFare</a>
+        </div>
+      </article>
     </div>
 
-    <div id="modal-5dof" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-            <span class="close-btn" onclick="closeModal('modal-5dof')">&times;</span>
-            <h2>5 DOF Autonomous Arm</h2>
-            </div>
-            <div class="modal-body">
-            <div class="modal-layout">
-                <div class="modal-media">
-                    <img src="placeholder.jpg" alt="5 DOF autonomous arm" class="responsive-img">
-                </div>
-                <div class="modal-text">
-                    <p class="modal-meta">Standard hobbyist servos</p>
-                    <p>A 5 degree-of-freedom arm that does pick-and-place on its own, using vision to find objects.</p>
-                    <p>Still characterizing it — reach, repeatability, and cycle time numbers coming.</p>
-                </div>
-            </div>
-            </div>
+    <h2 class="section-h small">More builds</h2>
+    <ul class="builds">
+      <li>
+        <img src="image/drift-apart.webp" width="630" height="500" alt="" loading="lazy">
+        <div>
+          <h3><a href="https://lptoggled.itch.io/drift-away-or-dont" target="_blank" rel="noopener">Drift Apart (Or Don't)</a></h3>
+          <p>A two-player co-op space game built in 72 hours at the UWaterloo Game Jam with a team of four. Tether physics, oxygen and fuel as resources, one shared keyboard. Unity and C#.</p>
         </div>
+      </li>
+      <li>
+        <img src="image/arise.webp" width="600" height="600" alt="" loading="lazy">
+        <div>
+          <h3>ARISE FLL simulator</h3>
+          <p>A solo Unity project for FIRST LEGO League teams: build a robot from virtual parts, program it and run autonomous routines on a virtual field before touching hardware.</p>
+        </div>
+      </li>
+      <li>
+        <img src="image/onshape.webp" width="600" height="600" alt="" loading="lazy">
+        <div>
+          <h3>Open-source parametric FTC CAD</h3>
+          <p>Configurable Onshape parts that every FTC team ends up remodelling each season: team number plates, battery stations and driver station setups. Free for any team.</p>
+        </div>
+      </li>
+      <li>
+        <img src="image/rc-car.webp" width="1000" height="562" alt="" loading="lazy">
+        <div>
+          <h3>RC race car</h3>
+          <p>Custom suspension, Ackermann steering geometry, a differential and aero bodywork, built for handling rather than straight-line speed.</p>
+        </div>
+      </li>
+      <li>
+        <img src="image/microbit.webp" width="800" height="450" alt="" loading="lazy">
+        <div>
+          <h3>Wireless micro:bit car</h3>
+          <p>Two micro:bits talking over radio, one as the controller and one on a 3D-printed chassis I designed.</p>
+        </div>
+      </li>
+      <li class="no-img">
+        <div>
+          <h3>Treasury yield curve backtester</h3>
+          <p>Nelson-Siegel curve fits on 16 years of daily US Treasury yields, used to test 2s10s steepener and flattener signals around FOMC decisions. Python, pandas, SciPy, statsmodels.</p>
+        </div>
+      </li>
+      <li class="no-img">
+        <div>
+          <h3>5-DOF autonomous arm <span class="tag">In progress</span></h3>
+          <p>A vision-guided pick-and-place arm on hobby servos. Reach, repeatability and cycle time are still being measured.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="about" class="about">
+    <figure class="about-photo">
+      <img src="image/team-provincials.webp" width="1600" height="1200" alt="FTC team 19498 celebrating at the Ontario Provincial Championship" loading="lazy">
+      <figcaption>Team 19498 at the Ontario Provincial Championship.</figcaption>
+    </figure>
+    <div class="about-text">
+      <h2 class="section-h">About</h2>
+      <p>I study math at the University of Waterloo, class of 2031, on co-op. I spent high school writing robot code, designing parts in Onshape and leading a team of 13, and I now mentor three FTC teams.</p>
+      <p>Robotics taught me what I like most: software that has to work on real hardware, on a clock, with people depending on it. I'm looking for co-op roles in software, robotics and quantitative work.</p>
+
+      <h3 class="list-h">Record</h3>
+      <ol class="record">
+        <li><span>2026</span>Robotics software mentor for FTC teams 19498, 19532 and 25049. All three qualified for provincials.</li>
+        <li><span>2026</span>FIRST Technical Advisor at the Fall Fiesta scrimmage, fixing live software and network faults for 29 teams.</li>
+        <li><span>2026</span>AIME qualifier, Euclid and CSMC honour roll. Traquair Scholarship, University of Waterloo.</li>
+        <li><span>2025–26</span>Canadian FTC scoring record and Ontario Provincial Champions. Won the Waterloo and Central Toronto qualifiers.</li>
+        <li><span>2021–26</span>Founded and captained the πoneers math team across 20+ competitions.</li>
+      </ol>
     </div>
+  </section>
 
-    <div id="modal-weekfare" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-            <span class="close-btn" onclick="closeModal('modal-weekfare')">&times;</span>
-            <h2>Weekfare</h2>
-            </div>
-            <div class="modal-body">
-            <div class="modal-layout">
-                <div class="modal-media">
-                    <img src="image/weekfare.jpg" alt="Weekfare" class="responsive-img">
-                </div>
-                <div class="modal-text">
-                    <p class="modal-meta">HTML/CSS/JS · Supabase (Postgres + Auth) · Deployed on Vercel</p>
-                    <p>A recipe library with 5,000+ recipes, a weekly meal planner, and an auto-generated grocery list. Typo-tolerant, ingredient-aware search; drag-and-drop meal planning; a consolidated shopping list that rescales with servings.</p>
-                    <p>Also has a cook mode with step timers and a favourites system with live counts — phone-first design throughout.</p>
-                    <p><a href="https://weekfare.vercel.app/index.html" target="_blank">Visit the live site &rarr;</a></p>
-                </div>
-            </div>
-            </div>
-        </div>
-    </div>
+  <section id="contact" class="contact">
+    <h2 class="section-h">Get in touch</h2>
+    <a class="mail" href="mailto:j444wong@gmail.com">j444wong@gmail.com</a>
+    <ul class="socials">
+      <li><a href="https://www.linkedin.com/in/jerry-wong-251589347/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/lptoggled" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://lptoggled.itch.io/" target="_blank" rel="noopener">itch.io</a></li>
+      <li><a href="https://discord.com/users/lptoggled" target="_blank" rel="noopener">Discord</a></li>
+    </ul>
+  </section>
+</main>
 
-    <div id="modal-driftapart" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-            <span class="close-btn" onclick="closeModal('modal-driftapart')">&times;</span>
-            <h2>Drift Apart (or Don't)</h2>
-            </div>
-            <div class="modal-body">
-            <div class="modal-layout">
-                <div class="modal-media">
-                    <img src="image/drift-apart.png" alt="Drift Apart (or Don't)" class="responsive-img">
-                </div>
-                <div class="modal-text">
-                    <p class="modal-meta">UWaterloo Game Jam · Fall 2026 · Unity · 2-player co-op</p>
-                    <p>You and a friend are ejected into space, tied together by a rope — get back to your spaceship. Both players share one keyboard (WASD + arrow keys), navigating asteroids and puzzles while collecting O2 and fuel tanks to stay alive.</p>
-                    <p>If the rope snaps, jet back toward each other before you drift apart for good.</p>
-                    <p><a href="https://lptoggled.itch.io/drift-away-or-dont" target="_blank">Play it on itch.io &rarr;</a></p>
-                </div>
-            </div>
-            </div>
-        </div>
-    </div>
+<footer class="foot">© 2026 Jerry Wong</footer>
 
-    <div id="modal-racecar" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-            <span class="close-btn" onclick="closeModal('modal-racecar')">&times;</span>
-            <h2>RC Race Car</h2>
-            </div>
-            <div class="modal-body">
-            <div class="modal-layout">
-                <div class="modal-media">
-                    <img src="image/f1.png" alt="RC race car" class="responsive-img">
-                </div>
-                <div class="modal-text">
-                    <p class="modal-meta">Chassis tuning · Motor control</p>
-                    <p>Custom suspension, Ackermann steering geometry, a differential, and aero bodywork — built for handling, not just straight-line speed.</p>
-                    <p>Theoretical top speed: 15 mph.</p>
-                </div>
-            </div>
-            </div>
-        </div>
-    </div>
+<dialog id="log-ftc" class="log" aria-labelledby="log-title">
+  <form method="dialog"><button class="close" aria-label="Close build log">×</button></form>
+  <h2 id="log-title">DECODE robot build log</h2>
+  <p class="role">Team 19498, Sept 2025 to Apr 2026</p>
 
-    <div id="modal-arise" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-            <span class="close-btn" onclick="closeModal('modal-arise')">&times;</span>
-            <h2>ARISE FLL Simulator</h2>
-            </div>
-            <div class="modal-body">
-            <div class="modal-layout">
-                <div class="modal-media">
-                    <img src="image/arise.jpg" alt="ARISE FLL Simulator" class="responsive-img">
-                </div>
-                <div class="modal-text">
-                    <p class="modal-meta">Solo project · Unity (C#)</p>
-                    <p>A simulator for FLL teams. Build a robot from virtual parts, write code for it, and run autonomous routines on a virtual field — all before touching physical hardware.</p>
-                    <p>Handy for testing strategies and iterating on autonomous programs without needing the robot in front of you.</p>
-                </div>
-            </div>
-            </div>
-        </div>
-    </div>
+  <h3>Iterations</h3>
+  <p><strong>V0, prototype.</strong> Proof of concept for chassis mechanics and layout.</p>
+  <p><strong>V1, first competition build.</strong> The prototype turned into a complete, competition-ready robot.</p>
+  <p><strong>V2, competition robot.</strong> Set the Canadian scoring record for the season.</p>
 
-    <div id="modal-cad" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-            <span class="close-btn" onclick="closeModal('modal-cad')">&times;</span>
-            <h2>Open-Source Parametric FTC CAD</h2>
-            </div>
-            <div class="modal-body">
-            <div class="modal-layout">
-                <div class="modal-media">
-                    <img src="image/onshape.jpg" alt="Parametric CAD library" class="responsive-img">
-                </div>
-                <div class="modal-text">
-                    <p class="modal-meta">Onshape configurations · Open source</p>
-                    <p>A parametric CAD library for the parts every FTC team ends up remodeling from scratch each season. Tweak a few parameters and get what you need:</p>
-                    <ul>
-                        <li>Team number plates</li>
-                        <li>Battery stations</li>
-                        <li>Driver station setups</li>
-                    </ul>
-                    <p>Free for any team to use and adapt.</p>
-                </div>
-            </div>
-            </div>
-        </div>
-    </div>
+  <h3>Tools</h3>
+  <ul>
+    <li><strong>CAD and simulation:</strong> Onshape, a custom assembly configurator, FEA for pocketed plates.</li>
+    <li><strong>Manufacturing:</strong> CNC routing (0.25" polycarbonate, 4 mm 6061 aluminum), 3D printing (Markforged Onyx, PETG), laser cutting.</li>
+    <li><strong>Control and navigation:</strong> Java, Android Studio, Road Runner motion profiling, OpenCV, three-wheel odometry, PID.</li>
+    <li><strong>Hardware:</strong> goBILDA 5203 Yellow Jacket motors, REV Control Hub, 24 mm Viper slides.</li>
+  </ul>
 
-    <div id="modal-microbit" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-            <span class="close-btn" onclick="closeModal('modal-microbit')">&times;</span>
-            <h2>Wireless micro:bit Car</h2>
-            </div>
-            <div class="modal-body">
-            <div class="modal-layout">
-                <div class="modal-media">
-                    <img src="image/microbit.jpg" alt="micro:bit car" class="responsive-img">
-                </div>
-                <div class="modal-text">
-                    <p class="modal-meta">2&times; micro:bit · 3D-printed chassis</p>
-                    <p>Two micro:bits talking over radio — one as the controller, one on the car. Self-designed 3D-printed chassis with basic DC motors.</p>
-                    <p>A simple platform for messing around with wireless control.</p>
-                </div>
-            </div>
-            </div>
-        </div>
-    </div>
+  <h3>Drivetrain and localization</h3>
+  <ul>
+    <li>4-motor mecanum drivetrain geared 19.2:1 (312 RPM), balancing sprint speed with pushing torque.</li>
+    <li>Spring-loaded suspension for three dead-wheel odometry pods so they keep constant floor contact.</li>
+    <li>Tracking error under 0.5 inches across a 30-second autonomous routine.</li>
+  </ul>
 
-    <section id="achievements" class="container section">
-        <h2 class="section-title slide-in-left">Achievements</h2>
-        <div class="achievement-container fade-in">
-            <div class="achievement-content">
-                <ul class="achievement-list">
-                    <li>🏆 2025 FTC Ontario Championship Winner + Canada Record Holder</li>
-                    <li>🥇 2025 FTC Waterloo + Central Toronto Qualifier Winner</li>
-                    <li>📐 2024 AIME Qualifier, CSMC/Euclid Honour Roll</li>
-                </ul>
-            </div>
-            
-            <div class="achievement-image">
-                <img src="image/provs.jpg" alt="FTC Championship Trophy" class="responsive-img shadow-effect">
-            </div>
-        </div>
-    </section>
+  <h3>Lift</h3>
+  <ul>
+    <li>Continuous-backstring rigging on 4-stage linear slides, driven by a 435 RPM motor with a custom-turned winch drum.</li>
+    <li>FEA-guided pocketing cut side-plate weight by 18% without losing torsional rigidity.</li>
+    <li>Full-extension travel in 0.9 seconds.</li>
+  </ul>
 
-    <footer id="contact">
-        <div class="footer-content fade-in">
-            <h2>Let's Connect</h2>
-            <p>Email: <a href="mailto:j444wong@gmail.com" class="footer-email">j444wong@gmail.com</a></p>
-            <div class="socials">
-                <a href="https://www.linkedin.com/in/jerry-wong-251589347/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/lptoggled" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="mailto:j444wong@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                <a href="https://discord.com/users/lptoggled" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
-            </div>
-            <p class="copyright">&copy; 2026 Jerry Wong. All rights reserved.</p>
-        </div>
-    </footer>
+  <h3>Intake</h3>
+  <ul>
+    <li>Compliant-wheel intake with 35A TPU rollers to handle misaligned game elements.</li>
+    <li>A REV Color Sensor V2 shuts the intake off the moment an element is collected.</li>
+    <li>Average collection time of 0.4 seconds per pickup.</li>
+  </ul>
 
-    <script src="script.js"></script>
-    <script>
-    // FTC iteration tabs: switch panel + image together
-    (function () {
-        var iterImages = {
-            v0: { src: 'placeholder.jpg',       alt: 'FTC Decode Robot V0 prototype' },
-            v1: { src: 'image/robot v1.png',   alt: 'FTC Decode Robot V1' },
-            v2: { src: 'image/robot v2.png',   alt: 'FTC Decode Robot V2' }
-        };
-        document.querySelectorAll('.iter-tab').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var modal = btn.closest('.modal-content');
-                modal.querySelectorAll('.iter-tab').forEach(function (b) { b.classList.remove('active'); });
-                modal.querySelectorAll('.iter-panel').forEach(function (p) { p.classList.remove('active'); });
-                btn.classList.add('active');
-                modal.querySelector('#iter-' + btn.dataset.iter).classList.add('active');
-                var img = modal.querySelector('.modal-media img');
-                var data = iterImages[btn.dataset.iter];
-                if (img && data) { img.src = data.src; img.alt = data.alt; }
-            });
-        });
-    })();
-    </script>
+  <h3>Performance against targets</h3>
+  <table class="specs">
+    <tr><th scope="row">Autonomous consistency</th><td>92% (target 85%)</td></tr>
+    <tr><th scope="row">Robot weight</th><td>36.5 lb (target under 42)</td></tr>
+    <tr><th scope="row">Cycle time</th><td>11.2 s (target 15)</td></tr>
+  </table>
+</dialog>
+
+<script src="script.js"></script>
 </body>
 </html>
