@@ -32,7 +32,10 @@
       root.style.setProperty('--tx', cx + 'px');
       root.style.setProperty('--ty', cy + 'px');
       root.style.setProperty('--tr', radius + 'px');
-      document.startViewTransition(apply);
+      root.classList.add('vt-theme');
+      var vt = document.startViewTransition(apply);
+      function clear() { root.classList.remove('vt-theme'); }
+      vt.finished.then(clear, clear);
     } else {
       root.classList.add('theme-fade');
       apply();
@@ -301,7 +304,6 @@
     });
   }, reduce ? 0 : 500);
   /* ---------- Project pages that grow out of their cards ---------- */
-  var SPRING = 'cubic-bezier(0.32, 0.72, 0, 1)';
   function icon(name) { return '<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
   var detail = document.getElementById('detail');
   var dImg = detail.querySelector('.detail-img');
@@ -346,79 +348,95 @@
     });
   }
 
-  function rectTransform(from, to) {
-    return 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + (from.width / to.width) + ',' + (from.height / to.height) + ')';
-  }
-  // Resolve when the animations finish, or after a cap so a stalled tab can't lock the dialog
-  function settle(anims) {
-    var all = Promise.all(anims.map(function (an) { return an.finished.catch(function () {}); }));
-    var cap = new Promise(function (r) { setTimeout(r, 900); });
-    return Promise.race([all, cap]).then(function () {
-      anims.forEach(function (an) { try { an.finish(); } catch (e) {} });
-    });
+  // The card's photo morphs into the panel with a View Transition, which the browser
+  // draws above everything, so nothing clips or stretches mid-flight.
+  function morph(update, after, fallback) {
+    if (reduce || !document.startViewTransition) {
+      update();
+      if (!reduce && fallback) fallback();
+      if (after) after();
+      return;
+    }
+    busy = true;
+    root.classList.add('vt-detail');
+    var ended = false;
+    function finish() {
+      if (ended) return;
+      ended = true;
+      clearTimeout(cap);
+      root.classList.remove('vt-detail');
+      busy = false;
+      if (after) after();
+    }
+    var cap = setTimeout(finish, 1500);
+    var vt = document.startViewTransition(update);
+    vt.finished.then(finish, finish);
   }
 
   function openDetail(i) {
-    if (busy) return;
-    var card = cards[i];
+    if (busy || detail.open) return;
+    var card = cards[i], img = card.querySelector('img');
     openCard = card;
     fill(card);
-    var img = card.querySelector('img');
     detail.classList.toggle('no-img', !img);
     if (img) {
       dImg.src = img.currentSrc || img.src;
       dImg.alt = img.alt || cardTitle(card);
       dImg.style.aspectRatio = img.naturalWidth && img.naturalHeight ? img.naturalWidth + ' / ' + img.naturalHeight : '16 / 9';
       dImg.classList.toggle('contain', img.classList.contains('contain'));
+      img.style.viewTransitionName = 'proj-img';
     }
-    detail.showModal();
-    detail.scrollTop = 0;
-    root.classList.add('modal-open');
-    if (reduce) return;
-    busy = true;
-    var anims = [];
-    if (img) {
-      var a = img.getBoundingClientRect(), b = dImg.getBoundingClientRect();
-      img.style.visibility = 'hidden';
-      anims.push(dImg.animate([{ transform: rectTransform(a, b), borderRadius: '6px' }, { transform: 'none' }],
-        { duration: 560, easing: SPRING }));
-    }
-    anims.push(detail.animate([{ backgroundColor: 'transparent', borderColor: 'transparent', boxShadow: 'none' }, {}],
-      { duration: 380, easing: 'ease-out' }));
-    anims.push(detail.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, pseudoElement: '::backdrop' }));
-    anims.push(dBody.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 460, delay: 140, easing: SPRING, fill: 'backwards' }));
-    settle(anims).then(function () { busy = false; });
+    morph(function () {
+      if (img) {
+        img.style.viewTransitionName = '';
+        img.style.visibility = 'hidden';
+        dImg.style.viewTransitionName = 'proj-img';
+      }
+      detail.style.viewTransitionName = 'proj-panel';
+      detail.showModal();
+      detail.scrollTop = 0;
+      root.classList.add('modal-open');
+    }, function () {
+      dImg.style.viewTransitionName = '';
+      detail.style.viewTransitionName = '';
+    }, function () {
+      detail.animate([{ opacity: 0, transform: 'translateY(24px) scale(0.97)' }, { opacity: 1, transform: 'none' }],
+        { duration: 420, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+      detail.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, pseudoElement: '::backdrop' });
+    });
   }
 
   function closeDetail() {
     if (busy || !detail.open) return;
     var img = openCard && openCard.querySelector('img');
-    function done() {
+    function shut() {
+      dImg.style.viewTransitionName = '';
+      detail.style.viewTransitionName = '';
       detail.close();
       root.classList.remove('modal-open');
-      if (img) img.style.visibility = '';
-      busy = false;
+      if (img) {
+        img.style.visibility = '';
+        img.style.viewTransitionName = 'proj-img';
+      }
     }
-    if (reduce) { done(); return; }
-    busy = true;
-    var anims = [];
-    var a = img && img.getBoundingClientRect();
-    if (a && a.bottom > 0 && a.top < innerHeight) {
-      var b = dImg.getBoundingClientRect();
-      anims.push(dImg.animate([{ transform: 'none' }, { transform: rectTransform(a, b), borderRadius: '6px' }],
-        { duration: 420, easing: SPRING, fill: 'forwards' }));
-    } else {
-      anims.push(detail.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.97)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }));
+    if (!reduce && !document.startViewTransition) {
+      // Fallback: shrink and fade, then close
+      busy = true;
+      var an = detail.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(12px) scale(0.98)' }],
+        { duration: 200, easing: 'ease-in', fill: 'forwards' });
+      detail.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, pseudoElement: '::backdrop', fill: 'forwards' });
+      setTimeout(function () {
+        shut();
+        if (img) img.style.viewTransitionName = '';
+        detail.getAnimations({ subtree: true }).forEach(function (x) { x.cancel(); });
+        an.cancel();
+        busy = false;
+      }, 210);
+      return;
     }
-    anims.push(dBody.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(10px)' }], { duration: 160, fill: 'forwards' }));
-    anims.push(detail.animate([{}, { backgroundColor: 'transparent', borderColor: 'transparent', boxShadow: 'none' }],
-      { duration: 300, delay: 60, fill: 'forwards' }));
-    anims.push(detail.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, pseudoElement: '::backdrop', fill: 'forwards' }));
-    settle(anims).then(function () {
-      done();
-      anims.forEach(function (an) { an.cancel(); });
-    });
+    if (img) dImg.style.viewTransitionName = 'proj-img';
+    detail.style.viewTransitionName = 'proj-panel';
+    morph(shut, function () { if (img) img.style.viewTransitionName = ''; });
   }
   detail.querySelector('[data-detail-close]').addEventListener('click', closeDetail);
   detail.addEventListener('click', function (e) { if (e.target === detail) closeDetail(); });
