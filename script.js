@@ -88,9 +88,23 @@
       st.a.classList.toggle('on', i === current);
     });
   }
-  window.addEventListener('scroll', updateAuto, { passive: true });
+  var autoQueued = false;
+  window.addEventListener('scroll', function () {
+    if (autoQueued) return;
+    autoQueued = true;
+    requestAnimationFrame(function () { autoQueued = false; updateAuto(); });
+  }, { passive: true });
   window.addEventListener('resize', layoutStops);
   window.addEventListener('load', layoutStops);
+  // Lazy images change the page height after load, which moves the section stops
+  if ('ResizeObserver' in window) {
+    var layoutQueued = false;
+    new ResizeObserver(function () {
+      if (layoutQueued) return;
+      layoutQueued = true;
+      requestAnimationFrame(function () { layoutQueued = false; layoutStops(); });
+    }).observe(document.body);
+  }
   layoutStops();
 
   /* Scoreboard numbers count up the first time they come into view */
@@ -429,7 +443,7 @@
   cards.forEach(function (card, i) {
     commands.push({ g: 'Projects', icon: 'expand', label: cardTitle(card), k: card.textContent,
       run: function () {
-        card.scrollIntoView({ block: 'center', behavior: 'auto' });
+        card.scrollIntoView({ block: 'center', behavior: 'instant' });
         requestAnimationFrame(function () { openDetail(i); });
       } });
   });
