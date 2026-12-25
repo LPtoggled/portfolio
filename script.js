@@ -44,73 +44,16 @@
     }
   });
 
-  /* Header border once scrolled */
-  var top = document.querySelector('.top');
-  function onScroll() { top.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* Section navigation with scroll progress */
-  var auto = document.querySelector('.auto');
-  var autoPath = document.getElementById('auto-path');
-  var autoDone = document.getElementById('auto-done');
-  var progressDot = document.getElementById('progress-dot');
-  var stopLinks = Array.prototype.slice.call(document.querySelectorAll('.auto-stops a'));
-  var autoLen = autoPath.getTotalLength();
-  autoDone.style.strokeDasharray = autoLen;
-  var stops = [];
-  var autoSvg = document.querySelector('.auto-svg');
-  // The path is drawn 60 units wide; the compact layout squeezes it horizontally
-  function autoKx() { return (autoSvg.clientWidth || 60) / 60; }
-
-  function scrollMax() { return Math.max(1, document.documentElement.scrollHeight - innerHeight); }
-  function layoutStops() {
-    if (!auto.offsetParent && getComputedStyle(auto).display === 'none') return;
-    var max = scrollMax(), h = auto.clientHeight;
-    stops = stopLinks.map(function (a) {
-      var el = a.dataset.stop === 'top' ? null : document.getElementById(a.dataset.stop);
-      var f = el ? Math.min(1, (el.getBoundingClientRect().top + scrollY - 80) / max) : 0;
-      var p = autoPath.getPointAtLength(f * autoLen);
-      var li = a.parentNode;
-      li.style.top = (p.y / 600 * h) + 'px';
-      li.style.left = (p.x * autoKx() - 7) + 'px';
-      return { a: a, f: f };
-    });
-    updateAuto();
+  // Progress is part of the header rule. Re-measure after section heights change.
+  const header = document.querySelector('.top');
+  function progress() {
+    const range = root.scrollHeight - innerHeight;
+    header.style.setProperty('--read', range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0);
   }
-  function updateAuto() {
-    if (!stops.length) return;
-    var f = Math.min(1, scrollY / scrollMax());
-    var s = f * autoLen, h = auto.clientHeight, k = h / 600;
-    var p = autoPath.getPointAtLength(s);
-    var kx = autoKx();
-    progressDot.style.transform = 'translate(' + (p.x * kx) + 'px,' + (p.y * k) + 'px)';
-    autoDone.style.strokeDashoffset = autoLen - s;
-    var current = 0;
-    stops.forEach(function (st, i) { if (f + 0.002 >= st.f) current = i; });
-    stops.forEach(function (st, i) {
-      st.a.classList.toggle('passed', i <= current);
-      st.a.classList.toggle('on', i === current);
-    });
-  }
-  var autoQueued = false;
-  window.addEventListener('scroll', function () {
-    if (autoQueued) return;
-    autoQueued = true;
-    requestAnimationFrame(function () { autoQueued = false; updateAuto(); });
-  }, { passive: true });
-  window.addEventListener('resize', layoutStops);
-  window.addEventListener('load', layoutStops);
-  // Lazy images change the page height after load, which moves the section stops
-  if ('ResizeObserver' in window) {
-    var layoutQueued = false;
-    new ResizeObserver(function () {
-      if (layoutQueued) return;
-      layoutQueued = true;
-      requestAnimationFrame(function () { layoutQueued = false; layoutStops(); });
-    }).observe(document.body);
-  }
-  layoutStops();
+  window.addEventListener('scroll', progress, { passive: true });
+  window.addEventListener('resize', progress);
+  if ('ResizeObserver' in window) new ResizeObserver(progress).observe(document.body);
+  progress();
 
   /* Copy email */
   var copy = document.getElementById('copy');

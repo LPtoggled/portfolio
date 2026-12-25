@@ -50,8 +50,8 @@
 <link rel="icon" type="image/png" href="image/favicon.png">
 <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script defer src="knot.js?v=12"></script>
-<link rel="stylesheet" href="styles.css?v=12">
+<script defer src="plotter.js?v=13"></script>
+<link rel="stylesheet" href="styles.css?v=13">
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -97,21 +97,6 @@
   </nav>
 </header>
 
-<nav class="auto" aria-label="Section path">
-  <svg class="auto-svg" viewBox="0 0 60 600" preserveAspectRatio="none" aria-hidden="true">
-    <path id="auto-path" class="auto-path" d="M30 8 C 8 90, 52 170, 30 250 S 8 410, 30 470 S 52 560, 30 592"/>
-    <path id="auto-done" class="auto-done" d="M30 8 C 8 90, 52 170, 30 250 S 8 410, 30 470 S 52 560, 30 592"/>
-  </svg>
-  <span id="progress-dot" class="progress-dot" aria-hidden="true"></span>
-  <ol class="auto-stops">
-    <li><a href="#top" data-stop="top"><span>Start</span></a></li>
-    <li><a href="#work" data-stop="work"><span>Work</span></a></li>
-    <li><a href="#match" data-stop="match"><span>Robot</span></a></li>
-    <li><a href="#about" data-stop="about"><span>About</span></a></li>
-    <li><a href="#contact" data-stop="contact"><span>Contact</span></a></li>
-  </ol>
-</nav>
-
 <main id="top">
 
   <section class="hero">
@@ -126,21 +111,97 @@
         <a class="profile" target="_blank" rel="noopener" aria-label="X (Twitter)" href="https://x.com/j444wong"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-twitter"/></svg></a>
       </div>
     </div>
-    <figure class="knot">
-      <div class="model">
-        <img src="image/trefoil.webp" width="1200" height="960" alt="A violet trefoil knot, a single closed curve with three crossings">
-        <canvas role="img" aria-label="Interactive trefoil knot. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
-      </div>
+    <figure class="plotter">
+      <svg class="drawing" viewBox="0 0 680 510" tabindex="0" role="group" aria-label="Two-motor pen plotter drawing JW. Drag to sketch, or use arrow keys to move the pen and Space to toggle ink.">
+        <defs>
+          <pattern id="dots" width="16" height="16" x="4" y="0" patternUnits="userSpaceOnUse">
+            <circle cx="8" cy="8" r="1.05" fill="currentColor" opacity=".23"/>
+          </pattern>
+          <linearGradient id="metal" x2="0.82" y2="1">
+            <stop stop-color="#fff"/><stop offset=".32" stop-color="#c4c3ce"/>
+            <stop offset=".6" stop-color="#fafafa"/><stop offset="1" stop-color="#9697a1"/>
+          </linearGradient>
+          <linearGradient id="barrel">
+            <stop stop-color="#2d136d"/><stop offset=".18" stop-color="#7431f7"/>
+            <stop offset=".31" stop-color="#a685ff"/><stop offset=".48" stop-color="#783cff"/>
+            <stop offset=".85" stop-color="#4922b6"/><stop offset="1" stop-color="#301470"/>
+          </linearGradient>
+          <linearGradient id="alloy">
+            <stop stop-color="#767580"/><stop offset=".24" stop-color="#fdfdfd"/>
+            <stop offset=".62" stop-color="#bcbcca"/><stop offset=".83" stop-color="#868691"/><stop offset="1" stop-color="#d6d5d9"/>
+          </linearGradient>
+          <linearGradient id="graphite" x2=".35" y2="1">
+            <stop stop-color="#575560"/><stop offset=".26" stop-color="#35343e"/><stop offset="1" stop-color="#191820"/>
+          </linearGradient>
+          <g id="screw">
+            <circle r="4.5" fill="#16151b" stroke="#858392" stroke-width=".65"/>
+            <circle r="3.3" fill="url(#metal)"/><path d="M-2 0h4" stroke="#383640" stroke-width="1.2" transform="rotate(-38)"/>
+          </g>
+          <g id="mount" stroke="#17151e" stroke-linejoin="round">
+            <path d="M-38 -28l10 -10h56l10 10v57l-10 10h-56l-10 -10Z" fill="#15151c" transform="translate(0 4)"/>
+            <path d="M-38 -28l10 -10h56l10 10v56l-10 10h-56l-10 -10Z" fill="url(#graphite)" stroke-width="1.4"/>
+            <path d="M-37 -28l10 -9h54l10 9" fill="none" stroke="#858492"/>
+            <use href="#screw" x="-28" y="-28"/><use href="#screw" x="28" y="-28"/>
+            <use href="#screw" x="-28" y="28"/><use href="#screw" x="28" y="28"/>
+            <circle r="30" fill="#13121a" stroke="#605d68"/>
+            <circle r="25" fill="#7234ec"/><circle r="22.5" fill="none" stroke="#c6aeff"/>
+          </g>
+          <g id="spool">
+            <circle r="21" fill="url(#metal)" stroke="#1e1c27" stroke-width="1.3"/>
+            <circle r="17" fill="none" stroke="#777582" stroke-width=".7"/>
+            <circle r="14" fill="none" stroke="#413e4c" stroke-dasharray="1.2 2.47" stroke-width="3.5"/>
+            <circle r="9.5" fill="#25232e"/><circle r="6" fill="url(#metal)"/>
+            <path d="M-3 -1.7L0 -3.5 3 -1.7V1.7L0 3.5 -3 1.7Z" fill="#211f2b"/>
+            <path d="M0 -21v9" stroke="#6725ea" stroke-width="3.6"/>
+          </g>
+          <g id="pen" stroke="#1b1923" stroke-width="1.2">
+            <path d="M-38 -62L-15 -19Q0 -11 15 -19L38 -62Z" fill="url(#graphite)"/>
+            <rect x="-12" y="-99" width="24" height="72" rx="5" fill="url(#barrel)"/>
+            <rect x="-12" y="-92" width="24" height="4" rx="1" fill="url(#alloy)"/>
+            <path d="M-9 -31H9L5 -12 0 -1 -5 -12Z" fill="url(#alloy)"/>
+            <path d="M-3 -9H3L0 0Z" fill="#7135eb" stroke="#52209c"/>
+            <rect x="-39" y="-70" width="78" height="24" rx="12" fill="url(#metal)"/>
+            <use href="#screw" x="-29" y="-58"/><use href="#screw" x="29" y="-58"/>
+            <rect x="-17" y="-73" width="34" height="32" rx="5" fill="url(#graphite)"/>
+            <rect x="-12" y="-66" width="24" height="18" rx="2" fill="#181620" stroke="#63616e"/>
+            <path d="M-8 -57h16" stroke="#b599ff" stroke-width="3"/>
+            <rect x="-12" y="-41" width="24" height="12" rx="2" fill="url(#barrel)"/>
+            <path d="M-9 -26H9M-8 -22H8M-7 -18H7" stroke-width="1"/>
+          </g>
+        </defs>
+        <rect x="20" y="16" width="640" height="112" fill="url(#dots)" opacity=".38"/>
+        <rect x="20" y="128" width="640" height="368" fill="url(#dots)"/>
+        <path d="M20 37V16H41M639 16H660V37M660 475V496H639M41 496H20V475" fill="none" stroke="currentColor" opacity=".45"/>
+        <g class="ink" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <g class="initials">
+            <path id="autograph" d="M113 251 C46 255 143 163 248 155 C333 149 302 225 248 315 C191 410 111 475 90 419 C65 350 298 308 368 190 C401 134 350 186 322 256 C263 406 326 379 425 220 Q428 215 426 222 C405 270 364 402 438 328 C492 273 536 148 504 172 C470 198 474 326 560 209"/>
+            <use href="#autograph" x="-3" y="1"/><use href="#autograph" x="3" y="-1"/>
+            <use href="#autograph" x="6" y="-2"/><use href="#autograph" x="9" y="-3" stroke-width="3"/>
+          </g>
+          <g class="sketch"></g>
+        </g>
+        <g class="hardware">
+          <use href="#mount" x="74" y="70"/><use href="#mount" x="606" y="70"/>
+          <g stroke="var(--ink)" stroke-width="2.2">
+            <line id="left-cord" x1="74" y1="70" x2="531" y2="151"/>
+            <line id="right-cord" x1="606" y1="70" x2="589" y2="151"/>
+          </g>
+          <g transform="translate(74 70)"><use href="#spool" id="left-hub"/></g>
+          <g transform="translate(606 70)"><use href="#spool" id="right-hub"/></g>
+          <use href="#pen" id="carriage" transform="translate(560 209)"/>
+        </g>
+        <rect class="draw-area" x="20" y="128" width="640" height="368" fill="transparent"/>
+      </svg>
       <figcaption>
-        <span>Trefoil knot</span>
-        <span class="guide">Drag<span> to rotate</span></span>
-        <button type="button" class="spin" aria-label="Animate rotation" title="Animate rotation">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path class="start" d="M5 2.5 17 10 5 17.5Z"/><path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/>
-          </svg>
+        <span class="tip">Drag to draw</span>
+        <button type="button" class="replay" aria-label="Replay JW">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 3v6h6"/></svg>Replay
         </button>
-        <button type="button" class="reset" aria-label="Reset orientation" title="Reset orientation">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 3v6h6"/></svg>
+        <button type="button" class="undo" aria-label="Undo stroke" title="Undo stroke" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M4 11h11a6 6 0 0 1 6 6v2"/></svg>
+        </button>
+        <button type="button" class="clear" aria-label="Clear drawing" title="Clear drawing">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>
         </button>
       </figcaption>
     </figure>
@@ -404,6 +465,6 @@
   <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to choose</span></p>
 </dialog>
 
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>
