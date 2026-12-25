@@ -13,7 +13,7 @@
   }
   labelTheme();
   var themeMeta = document.querySelector('meta[name="theme-color"]');
-  function syncMeta() { themeMeta.setAttribute('content', currentTheme() === 'dark' ? '#191a19' : '#f8f7f2'); }
+  function syncMeta() { themeMeta.setAttribute('content', currentTheme() === 'dark' ? '#17151d' : '#f9f8fc'); }
   syncMeta();
   themeBtn.addEventListener('click', function () {
     if (root.classList.contains('vt-theme')) return;
@@ -50,11 +50,11 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* Autonomous path in the left margin: the robot follows your scroll position */
+  /* Section navigation with scroll progress */
   var auto = document.querySelector('.auto');
   var autoPath = document.getElementById('auto-path');
   var autoDone = document.getElementById('auto-done');
-  var autoBot = document.getElementById('auto-bot');
+  var progressDot = document.getElementById('progress-dot');
   var stopLinks = Array.prototype.slice.call(document.querySelectorAll('.auto-stops a'));
   var autoLen = autoPath.getTotalLength();
   autoDone.style.strokeDasharray = autoLen;
@@ -83,11 +83,8 @@
     var f = Math.min(1, scrollY / scrollMax());
     var s = f * autoLen, h = auto.clientHeight, k = h / 600;
     var p = autoPath.getPointAtLength(s);
-    var a = autoPath.getPointAtLength(Math.max(0, s - 2));
-    var b = autoPath.getPointAtLength(Math.min(autoLen, s + 2));
     var kx = autoKx();
-    var ang = Math.atan2((b.x - a.x) * kx, -((b.y - a.y) * k)) * 180 / Math.PI;
-    autoBot.style.transform = 'translate(' + (p.x * kx) + 'px,' + (p.y * k) + 'px) rotate(' + ang + 'deg)';
+    progressDot.style.transform = 'translate(' + (p.x * kx) + 'px,' + (p.y * k) + 'px)';
     autoDone.style.strokeDashoffset = autoLen - s;
     var current = 0;
     stops.forEach(function (st, i) { if (f + 0.002 >= st.f) current = i; });
@@ -166,189 +163,6 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });
     dlg.querySelector('[data-close]').addEventListener('click', shut);
     dlg.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });
-  });
-
-  /* Field: drive the robot along a smooth path to wherever you click */
-  var svg = document.getElementById('field');
-  var robot = document.getElementById('robot');
-  var trail = document.getElementById('trail');
-  var target = document.getElementById('target');
-  var rx = document.getElementById('rx'), ry = document.getElementById('ry'), rh = document.getElementById('rh');
-
-  var IN_PER_UNIT = 144 / 660;
-  var home = { x: 333, y: 349, h: 225 };
-  var pose = Object.assign({}, home);
-  var bearing = document.getElementById('bearing');
-  function driving() { svg.classList.add('driving'); }
-  var anim = null;
-
-  function render() {
-    robot.setAttribute('transform', 'translate(' + pose.x + ' ' + pose.y + ')');
-    bearing.setAttribute('transform', 'rotate(' + pose.h + ')');
-    rx.textContent = ((pose.x - home.x) * IN_PER_UNIT).toFixed(1) + ' in';
-    ry.textContent = ((home.y - pose.y) * IN_PER_UNIT).toFixed(1) + ' in';
-    var deg = ((pose.h % 360) + 360) % 360;
-    rh.textContent = Math.round(deg) % 360 + '°';
-  }
-
-  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-
-  function driveTo(tx, ty, done) {
-    driving();
-    if (anim) cancelAnimationFrame(anim);
-    tx = Math.max(75, Math.min(580, tx));
-    ty = Math.max(96, Math.min(462, ty));
-    var dx = tx - pose.x, dy = ty - pose.y;
-    var dist = Math.hypot(dx, dy);
-    if (dist < 4) { anim = null; if (done) done(); return; }
-
-    var hr = pose.h * Math.PI / 180;
-    var k = Math.min(dist * 0.3, 90);
-    var c1x = pose.x + Math.sin(hr) * k, c1y = pose.y - Math.cos(hr) * k;
-    var c2x = tx - dx / dist * dist * 0.25, c2y = ty - dy / dist * dist * 0.25;
-    trail.setAttribute('d', 'M' + pose.x + ' ' + pose.y + ' C' + c1x + ' ' + c1y + ' ' + c2x + ' ' + c2y + ' ' + tx + ' ' + ty);
-    target.setAttribute('cx', tx); target.setAttribute('cy', ty);
-
-    var len = trail.getTotalLength();
-    trail.style.strokeDasharray = len;
-
-    function headingAt(s) {
-      var a = trail.getPointAtLength(Math.max(0, s - 1));
-      var b = trail.getPointAtLength(Math.min(len, s + 1));
-      return Math.atan2(b.x - a.x, -(b.y - a.y)) * 180 / Math.PI;
-    }
-    function place(s) {
-      var p = trail.getPointAtLength(s);
-      var h = headingAt(s);
-      // keep heading continuous so the readout never jumps by 360
-      while (h - pose.h > 180) h -= 360;
-      while (h - pose.h < -180) h += 360;
-      pose.x = p.x; pose.y = p.y; pose.h = h;
-      trail.style.strokeDashoffset = len - s;
-      render();
-    }
-
-    if (reduce) { place(len); if (done) done(); return; }
-
-    var duration = Math.min(1700, 500 + dist * 2.2);
-    var start = null;
-    function step(t) {
-      if (start === null) start = t;
-      var u = Math.min(1, (t - start) / duration);
-      place(ease(u) * len);
-      if (u < 1) anim = requestAnimationFrame(step);
-      else { anim = null; if (done) done(); }
-    }
-    anim = requestAnimationFrame(step);
-  }
-
-  svg.addEventListener('click', function (e) {
-    var pt = svg.createSVGPoint();
-    pt.x = e.clientX; pt.y = e.clientY;
-    var p = pt.matrixTransform(svg.getScreenCTM().inverse());
-    svg.focus({ preventScroll: true });
-    if (teleop) cancelAnimationFrame(teleop);
-    teleop = null;
-    keys = {};
-    driveTo(p.x, p.y);
-  });
-
-  /* Teleop: focus the field and drive with WASD or the arrow keys */
-  var keys = {}, teleop = null, trace = [], joy = { v: 0, w: 0 };
-  var KEYMAP = { w: 'f', arrowup: 'f', s: 'b', arrowdown: 'b', a: 'l', arrowleft: 'l', d: 'r', arrowright: 'r' };
-  var previous;
-  function drive(now) {
-    var dt = previous ? Math.min(2, (now - previous) * .06) : 1;
-    previous = now;
-    var v = (keys.f ? 4 : 0) - (keys.b ? 3 : 0) + joy.v * 4;
-    var w = (keys.r ? 3.5 : 0) - (keys.l ? 3.5 : 0) + joy.w * 3.5;
-    if (!v && !w) { teleop = null; return; }
-    pose.h += w * dt;
-    v *= dt;
-    var hr = pose.h * Math.PI / 180;
-    pose.x = Math.max(75, Math.min(580, pose.x + Math.sin(hr) * v));
-    pose.y = Math.max(96, Math.min(462, pose.y - Math.cos(hr) * v));
-    trace.push(pose.x.toFixed(1) + ' ' + pose.y.toFixed(1));
-    if (trace.length > 240) trace.shift();
-    trail.setAttribute('d', 'M' + trace.join(' L'));
-    render();
-    teleop = requestAnimationFrame(drive);
-  }
-  svg.addEventListener('keydown', function (e) {
-    var k = KEYMAP[e.key.toLowerCase()];
-    if (!k) return;
-    e.preventDefault();
-    keys[k] = true;
-    startTeleop();
-  });
-  function startTeleop() {
-    driving();
-    if (anim) { cancelAnimationFrame(anim); anim = null; }
-    if (teleop) return;
-    previous = 0;
-    trail.style.strokeDasharray = 'none';
-    trail.style.strokeDashoffset = 0;
-    target.setAttribute('cx', -50);
-    trace = [pose.x.toFixed(1) + ' ' + pose.y.toFixed(1)];
-    teleop = requestAnimationFrame(drive);
-  }
-
-  /* Touch joystick: push up to drive forward, sideways to turn */
-  var joyEl = document.getElementById('joy');
-  var knob = joyEl.querySelector('.joy-knob');
-  var joyId = null, R = 34;
-  function joyMove(e) {
-    var r = joyEl.getBoundingClientRect();
-    var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-    var d = Math.hypot(dx, dy);
-    if (d > R) { dx = dx / d * R; dy = dy / d * R; }
-    knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-    joy.v = -dy / R;
-    joy.w = dx / R;
-    if (Math.abs(joy.v) < 0.12) joy.v = 0;
-    if (Math.abs(joy.w) < 0.12) joy.w = 0;
-    if (joy.v || joy.w) startTeleop();
-  }
-  joyEl.addEventListener('pointerdown', function (e) {
-    if (joyId !== null) return;
-    joyId = e.pointerId;
-    joyEl.setPointerCapture(joyId);
-    joyEl.classList.add('active');
-    joyMove(e);
-  });
-  joyEl.addEventListener('pointermove', function (e) { if (e.pointerId === joyId) joyMove(e); });
-  function joyEnd(e) {
-    if (e.pointerId !== joyId) return;
-    joyId = null;
-    joy.v = joy.w = 0;
-    joyEl.classList.remove('active');
-    knob.style.transform = '';
-  }
-  joyEl.addEventListener('lostpointercapture', joyEnd);
-  joyEl.addEventListener('pointerup', joyEnd);
-  joyEl.addEventListener('pointercancel', joyEnd);
-  svg.addEventListener('keyup', function (e) {
-    var k = KEYMAP[e.key.toLowerCase()];
-    if (k) keys[k] = false;
-  });
-  svg.addEventListener('blur', function () { keys = {}; });
-
-  render();
-  document.querySelector('.reset').addEventListener('click', function () {
-    cancelAnimationFrame(anim);
-    cancelAnimationFrame(teleop);
-    anim = teleop = null;
-    keys = {};
-    if (joyId !== null) joyEnd({pointerId: joyId});
-    pose = Object.assign({}, home);
-    svg.classList.remove('driving');
-    trail.setAttribute('d', '');
-    target.setAttribute('cx', -50);
-    render();
-  });
-  window.addEventListener('blur', function () {
-    keys = {};
-    if (joyId !== null) joyEnd({pointerId: joyId});
   });
 
   /* ---------- Project pages that grow out of their cards ---------- */
