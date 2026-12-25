@@ -44,16 +44,76 @@
     }
   });
 
-  // Progress is part of the header rule. Re-measure after section heights change.
-  const header = document.querySelector('.top');
-  function progress() {
-    const range = root.scrollHeight - innerHeight;
-    header.style.setProperty('--read', range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0);
+  // Both strokes, the moving dot and the section links use the same path
+  // length in rendered pixels. No viewBox or non-scaling dash conversion.
+  const sidebar = document.querySelector('.auto');
+  const track = document.getElementById('auto-path');
+  const progressPath = document.getElementById('auto-done');
+  const dot = document.getElementById('progress-dot');
+  const links = [...sidebar.querySelectorAll('[data-stop]')];
+  let stops = [], length = 0, maxScroll = 0, queued = false;
+
+  function layoutStops() {
+    const {width, height} = sidebar.getBoundingClientRect();
+    if (!width || !height) {
+      stops = [];
+      return;
+    }
+    const x = width / 2;
+    const y = t => 8 + (height - 16) * t;
+    const curve = [
+      'M', x, 8,
+      'C', 5, y(.14), width - 5, y(.28), x, y(.42),
+      'S', 5, y(.69), x, y(.79),
+      'S', width - 5, y(.94), x, height - 8
+    ].join(' ');
+    track.setAttribute('d', curve);
+    progressPath.setAttribute('d', curve);
+    length = track.getTotalLength();
+    progressPath.style.strokeDasharray = length + ' ' + length;
+    maxScroll = Math.max(1, root.scrollHeight - innerHeight);
+    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    stops = links.map(link => {
+      const section = document.getElementById(link.dataset.stop);
+      const start = section.getBoundingClientRect().top + scrollY - padding;
+      const fraction = Math.max(0, Math.min(1, start / maxScroll));
+      const distance = length * fraction;
+      const point = track.getPointAtLength(distance);
+      link.parentElement.style.left = point.x + 'px';
+      link.parentElement.style.top = point.y + 'px';
+      return {link, distance};
+    });
+    updateProgress();
   }
-  window.addEventListener('scroll', progress, { passive: true });
-  window.addEventListener('resize', progress);
-  if ('ResizeObserver' in window) new ResizeObserver(progress).observe(document.body);
-  progress();
+
+  function updateProgress() {
+    queued = false;
+    if (!stops.length) return;
+    const distance = length * Math.max(0, Math.min(1, scrollY / maxScroll));
+    const point = track.getPointAtLength(distance);
+    dot.setAttribute('cx', point.x);
+    dot.setAttribute('cy', point.y);
+    progressPath.style.strokeDashoffset = length - distance;
+    let current = 0;
+    stops.forEach(({distance: stop}, i) => {
+      if (distance + .5 >= stop) current = i;
+    });
+    stops.forEach(({link, distance: stop}, i) => {
+      link.classList.toggle('passed', i <= current);
+      link.classList.toggle('coincident', Math.abs(distance - stop) < 6);
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', () => {
+    if (queued || !stops.length) return;
+    queued = true;
+    requestAnimationFrame(updateProgress);
+  }, {passive:true});
+  window.addEventListener('resize', layoutStops);
+  window.addEventListener('load', layoutStops);
+  if ('ResizeObserver' in window) new ResizeObserver(layoutStops).observe(document.body);
+  layoutStops();
 
   /* Copy email */
   var copy = document.getElementById('copy');
