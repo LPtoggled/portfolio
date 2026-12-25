@@ -100,7 +100,7 @@
     });
     stops.forEach(({link, distance: stop}, i) => {
       link.classList.toggle('passed', i <= current);
-      link.classList.toggle('coincident', Math.abs(distance - stop) < 6);
+      link.classList.toggle('coincident', Math.abs(distance - stop) < 14);
       if (i === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
@@ -139,14 +139,16 @@
     v2: { src: 'image/ftc-v2.webp', alt: "FTC 19498's DECODE competition robot, version 2", w: 1600, h: 878 }
   };
   var ftcImg = document.getElementById('ftc-img');
+  let swapTimer;
   document.querySelectorAll('.versions button').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var v = versions[btn.dataset.v];
       if (btn.parentNode.dataset.v === btn.dataset.v) return;
       btn.parentNode.dataset.v = btn.dataset.v;
-      function swap() { ftcImg.src = v.src; ftcImg.alt = v.alt; ftcImg.width = v.w; ftcImg.height = v.h; ftcImg.classList.remove('swap'); }
+      clearTimeout(swapTimer);
+      function swap() { ftcImg.src = v.src; ftcImg.alt = v.alt; ftcImg.width = v.w; ftcImg.height = v.h; ftcImg.classList.remove('swap'); ftcImg.dispatchEvent(new Event('versionchange')); }
       if (reduce) swap();
-      else { ftcImg.classList.add('swap'); setTimeout(swap, 220); }
+      else { ftcImg.classList.add('swap'); swapTimer = setTimeout(swap, 180); }
       document.querySelectorAll('.versions button').forEach(function (b) {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
@@ -193,7 +195,7 @@
     var host = card.querySelector('.project-text') || (card.matches('.project') ? card : card.querySelector('div'));
     (host.querySelector('.links') || host).appendChild(btn);
     var img = card.querySelector('img');
-    if (img) {
+    if (img && !img.closest("[hidden]")) {
       img.classList.add('zoomable');
       img.addEventListener('click', function () { openDetail(i); });
     }
@@ -201,6 +203,8 @@
 
   function fill(card) {
     dBody.innerHTML = '';
+    var next = cards[(cards.indexOf(card) + 1) % cards.length];
+    document.getElementById('next-project').textContent = 'Next project · ' + cardTitle(next) + ' →';
     var src = card.querySelector('.project-text') || (card.matches('.project') ? card : card.querySelector('div'));
     Array.prototype.forEach.call(src.children, function (el) {
       if (el.matches('img, .more, .browser')) return;
@@ -242,19 +246,25 @@
   }
 
   var closeQueued = false;
-  function openDetail(i) {
-    if (busy || detail.open) return;
-    var card = cards[i], img = card.querySelector('img');
+  function setProject(card) {
     openCard = card;
     fill(card);
+    var img = card.querySelector('img');
     detail.classList.toggle('no-img', !img);
-    if (img) {
-      dImg.src = img.currentSrc || img.src;
-      dImg.alt = img.alt || cardTitle(card);
-      dImg.style.aspectRatio = img.naturalWidth && img.naturalHeight ? img.naturalWidth + ' / ' + img.naturalHeight : '16 / 9';
-      dImg.classList.toggle('contain', img.classList.contains('contain'));
-      img.style.viewTransitionName = 'proj-img';
-    }
+    if (!img) return null;
+    dImg.src = img.currentSrc || img.src;
+    dImg.alt = img.alt || cardTitle(card);
+    dImg.style.aspectRatio = img.getAttribute('width') + ' / ' + img.getAttribute('height');
+    dImg.classList.toggle('contain', img.classList.contains('contain'));
+    // Only morph a visible thumbnail. Demos keep their full screenshots in reserve.
+    var rect = img.getBoundingClientRect();
+    return rect.height && rect.bottom > 0 && rect.top < innerHeight ? img : null;
+  }
+
+  function openDetail(i) {
+    if (busy || detail.open) return;
+    var img = setProject(cards[i]);
+    if (img) img.style.viewTransitionName = 'proj-img';
     morph(function () {
       if (img) {
         img.style.viewTransitionName = '';
@@ -279,6 +289,7 @@
     if (!detail.open) return;
     if (busy) { closeQueued = true; return; }
     var img = openCard && openCard.querySelector('img');
+    if (img && img.style.visibility !== 'hidden') img = null;
     function shut() {
       dImg.style.viewTransitionName = '';
       detail.style.viewTransitionName = '';
@@ -308,6 +319,22 @@
     detail.style.viewTransitionName = 'proj-panel';
     morph(shut, function () { if (img) img.style.viewTransitionName = ''; });
   }
+  document.getElementById('next-project').addEventListener('click', function () {
+    if (busy || !openCard) return;
+    var index = (cards.indexOf(openCard) + 1) % cards.length;
+    var previous = openCard.querySelector('img');
+    if (previous) previous.style.visibility = '';
+    var img = setProject(cards[index]);
+    if (img) img.style.visibility = 'hidden';
+    detail.scrollTop = 0;
+    detail.querySelector('[data-detail-close]').focus({preventScroll:true});
+    if (!reduce) {
+      [dBody, dImg].forEach(function(el) {
+        el.animate([{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'none'}],
+          {duration:280, easing:'cubic-bezier(.25,1,.35,1)'});
+      });
+    }
+  });
   detail.querySelector('[data-detail-close]').addEventListener('click', closeDetail);
   detail.addEventListener('click', function (e) { if (e.target === detail) closeDetail(); });
   detail.addEventListener('cancel', function (e) { e.preventDefault(); closeDetail(); });
@@ -322,6 +349,11 @@
   function go(id) { return function () { document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }; }
   function visit(url) { return function () { window.open(url, '_blank', 'noopener'); }; }
   var commands = [
+    { g: 'Demos', icon: 'play', label: 'Drive the swerve chassis', run: go('swerve'), k: 'wheels steering demo motors' },
+    { g: 'Demos', icon: 'play', label: 'Solve the Saitu puzzle', run: go('saitu'), k: 'slope math game' },
+    { g: 'Demos', icon: 'play', label: 'Plan dinners in WeekFare', run: go('weekfare'), k: 'recipes' },
+    { g: 'Demos', icon: 'play', label: 'Explore Treasury yields', run: go('treasury'), k: 'chart rates' },
+    { g: 'Demos', icon: 'play', label: 'Sketch a Lissajous curve', run: function(){document.querySelector('[data-sketch]').click();}, k: 'lab' },
     { g: 'Sections', icon: 'hash', label: 'FTC DECODE', run: go('match'), k: 'FTC 323' },
     { g: 'Sections', icon: 'hash', label: 'Selected work', run: go('work'), k: 'projects' },
     { g: 'Sections', icon: 'hash', label: 'About', run: go('about'), k: 'toolbox record skills' },
@@ -400,6 +432,8 @@
   function openCmdk() {
     if (cmdk.open) return;
     if (busy) return;
+    var sketch = document.getElementById('sketch');
+    if (sketch.open) sketch.close();
     var log = document.getElementById('log-ftc');
     if (log.open) log.close();
     if (detail.open) {
