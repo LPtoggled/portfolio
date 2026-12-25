@@ -16,6 +16,7 @@
 <meta property="og:image:alt" content="Jerry Wong, robotics and software">
 <meta property="profile:first_name" content="Jerry">
 <meta property="profile:last_name" content="Wong">
+<meta name="twitter:creator" content="@j444wong">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jerry Wong: robotics and software">
 <meta name="twitter:description" content="Math co-op student at the University of Waterloo. I build robots and the software that drives them.">
@@ -39,16 +40,18 @@
     "sameAs": [
       "https://www.linkedin.com/in/jerry-wong-251589347/",
       "https://github.com/lptoggled",
+      "https://x.com/j444wong",
       "https://lptoggled.itch.io/"
     ]
   }
 }
 </script>
-<meta name="theme-color" content="#E6E9ED">
+<meta name="theme-color" content="#f8f7f2">
 <link rel="icon" type="image/png" href="image/favicon.png">
 <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="preload" as="image" href="image/rover.svg">
+<link rel="stylesheet" href="styles.css?v=11">
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -65,7 +68,7 @@
   <symbol id="i-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6l-.7 6.9A3 3 0 0 0 5 19c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3.5l-.7-6.9a4 4 0 0 0-4-3.6z"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
-  <symbol id="i-discord" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.175 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419z"/></symbol>
+  <symbol id="i-twitter" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.4 8.5L23.3 22h-6.8l-5.3-6.9L5.1 22H2l7.8-8.9L1.4 2h7l4.8 6.3zm-1.2 18h1.9L7.4 3.9h-2z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -78,7 +81,7 @@
 <a class="skip" href="#work">Skip to projects</a>
 
 <header class="top">
-  <a class="mark" href="#top" aria-label="Jerry Wong, back to top">JW</a>
+  <a class="mark" href="#top" aria-label="Jerry Wong, back to top"><svg viewBox="0 0 74 32" width="64" height="32" aria-hidden="true"><path fill="currentColor" d="M12 1h10v19Q22 31 10 31H0v-8h8q4 0 4-4zM23 1h10l4 17 5-17h8l5 17 4-17h10l-9 30H50L46 16 42 31H32Z"/></svg></a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="#about">About</a>
@@ -88,8 +91,6 @@
       <span class="cmdk-btn-t">Search</span>
       <kbd class="cmdk-key">Ctrl K</kbd>
     </button>
-    <a class="hdr-ic" href="https://github.com/lptoggled" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg></a>
-    <a class="hdr-ic" href="https://www.linkedin.com/in/jerry-wong-251589347/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
     <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
       <svg class="ic sun" width="18" height="18" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic moon" width="18" height="18" aria-hidden="true"><use href="#i-moon"/></svg>
     </button>
@@ -104,8 +105,8 @@
   <span id="auto-bot" class="auto-bot" aria-hidden="true"></span>
   <ol class="auto-stops">
     <li><a href="#top" data-stop="top"><span>Start</span></a></li>
-    <li><a href="#match" data-stop="match"><span>Match</span></a></li>
     <li><a href="#work" data-stop="work"><span>Work</span></a></li>
+    <li><a href="#match" data-stop="match"><span>Robot</span></a></li>
     <li><a href="#about" data-stop="about"><span>About</span></a></li>
     <li><a href="#contact" data-stop="contact"><span>Contact</span></a></li>
   </ol>
@@ -115,74 +116,87 @@
 
   <section class="hero">
     <div class="hero-text">
-      <h1 class="name"><span>Jerry</span><span>Wong</span></h1>
-      <p class="lede">I build robots and the software that drives them.</p>
-      <p class="hero-sub">Math co-op student at the University of Waterloo. Software and engineering lead of FTC&nbsp;19498, which set the Canadian scoring record in the DECODE season.</p>
-      <p class="status"><span class="status-dot" aria-hidden="true"></span>Available for a Summer 2027 co-op, May to August</p>
+      <p class="status">Available for Summer 2027 co-op</p>
+      <h1 class="name">Jerry <br>Wong<span>.</span></h1>
+      <p class="lede">I build robots and the software that drives them. I’m a math student at the University of Waterloo.</p>
       <div class="actions">
-        <a class="btn solid" href="#work"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-down"/></svg>See my work</a>
-        <a class="btn" href="mailto:j444wong@gmail.com"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
+        <a class="btn solid" href="#work">See my work <svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-down"/></svg></a>
+        <a class="profile" target="_blank" rel="noopener" aria-label="LinkedIn" href="https://www.linkedin.com/in/jerry-wong-251589347/"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+        <a class="profile" target="_blank" rel="noopener" aria-label="GitHub" href="https://github.com/lptoggled"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg></a>
+        <a class="profile" target="_blank" rel="noopener" aria-label="X (Twitter)" href="https://x.com/j444wong"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-twitter"/></svg></a>
       </div>
     </div>
-
     <figure class="field-wrap">
-      <svg id="field" class="field" tabindex="0" viewBox="0 0 600 600" role="img" aria-label="Top-down view of an FTC field. A robot drives an autonomous path; click the field to send it somewhere new.">
+      <svg id="field" class="field" tabindex="0" viewBox="0 0 660 514" role="group" aria-label="Drive the illustrated robot. Choose a destination or use WASD or arrow keys.">
         <defs>
-          <pattern id="tile" width="100" height="100" patternUnits="userSpaceOnUse">
-            <rect width="100" height="100" class="tile"/>
-            <path d="M0 0H100V100" class="seam"/>
+          <pattern id="grid" width="92" height="46" patternUnits="userSpaceOnUse">
+            <path d="M0 0L92 46M0 46L92 0" fill="none" stroke="currentColor" stroke-width="0.75"/>
           </pattern>
+          <pattern id="cross" width="184" height="92" patternUnits="userSpaceOnUse">
+            <path d="M86 46h12m-6-6v12" stroke="currentColor" stroke-width="1.5"/>
+          </pattern>
+          <radialGradient id="edge"><stop offset=".6" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+          <mask id="fade"><ellipse cx="330" cy="264" rx="353" ry="256" fill="url(#edge)"/></mask>
+          <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#171713" stroke-width="2"/></pattern>
         </defs>
-        <rect width="600" height="600" fill="url(#tile)"/>
-        <rect x="1" y="1" width="598" height="598" class="wall"/>
-        <path d="M0 0H150L0 150Z" class="goal blue"/>
-        <path d="M600 0H450L600 150Z" class="goal red"/>
+        <g mask="url(#fade)">
+          <rect width="660" height="514" fill="url(#grid)" opacity=".24"/>
+          <rect width="660" height="514" fill="url(#cross)" opacity=".65"/>
+        </g>
+        <g id="course" fill="none" stroke="var(--accent)" stroke-width="2.7">
+          <path d="M53 299l102 51q32 16 -2 33l-17 9q-30 15 4 32l47 23q36 18 74 -1l337 -169" stroke-dasharray="8 6"/>
+          <circle cx="53" cy="299" r="6" fill="var(--accent)"/>
+          <circle cx="598" cy="277" r="10"/><circle cx="598" cy="277" r="3" fill="var(--accent)"/>
+        </g>
         <path id="trail" class="trail" d=""/>
         <circle id="target" class="target" r="9" cx="-50" cy="-50"/>
-        <g id="robot" class="robot">
-          <rect x="-27" y="-27" width="54" height="54" rx="5"/>
-          <path d="M0 -27 L9 -15 H-9Z" class="nose"/>
-          <text y="7" text-anchor="middle">19498</text>
+        <g id="robot" transform="translate(333 349)">
+          <g class="machine">
+          <path d="M-210 14L-12 -85 236 26 30 126Z" opacity=".26" fill="url(#shade)"/>
+          <image x="-235" y="-304" width="480" height="408" href="image/rover.svg"/>
+          </g>
+          <path id="bearing" d="M-8 -87L0 -104 8 -87Z" fill="var(--accent)"/>
         </g>
       </svg>
       <figcaption>
+        <div class="hint">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 2l14 7-6 1.5L8 17z"/></svg>
+          <span class="hint-key" title="Click the field, then use WASD or the arrow keys">Click to drive</span><span class="keys">WASD to steer</span><span class="hint-touch">Tap to drive</span>
+        </div>
         <dl class="readout" aria-live="off">
-          <div><dt>x</dt><dd id="rx">0.0 in</dd></div>
-          <div><dt>y</dt><dd id="ry">0.0 in</dd></div>
-          <div><dt>heading</dt><dd id="rh">0°</dd></div>
+          <div><dt>X</dt><dd id="rx">0.0 in</dd></div>
+          <div><dt>Y</dt><dd id="ry">0.0 in</dd></div>
+          <div><dt>HDG</dt><dd id="rh">0°</dd></div>
         </dl>
-        <p class="hint hint-key">Click the field to send the robot there, or click it once and drive with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.</p>
-        <p class="hint hint-touch">Tap the field to send the robot there, or drive it with the joystick.</p>
+        <button type="button" class="reset" aria-label="Reset robot" title="Reset robot">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 3v6h6"/></svg>
+        </button>
         <div class="joy" id="joy" aria-hidden="true"><span class="joy-knob"></span></div>
       </figcaption>
     </figure>
   </section>
 
-  <section id="match" class="match" aria-labelledby="match-h">
-    <h2 id="match-h" class="visually-hidden">The record match</h2>
-    <div class="board">
-      <div class="board-score">
-        <p class="board-team">FTC 19498</p>
-        <p class="board-num" data-count="323">323</p>
-        <p class="board-cap">non-penalty points in one match, the Canadian record for the DECODE season</p>
-      </div>
-      <dl class="board-stats">
-        <div><dt>Students on the team</dt><dd data-count="13">13</dd></div>
-        <div><dt>Solo points in official matches</dt><dd><span data-count="150">150</span>+</dd></div>
-        <div><dt>Autonomous consistency</dt><dd><span data-count="92">92</span>%</dd></div>
-        <div><dt>Ontario Provincial Championship</dt><dd>Won</dd></div>
-      </dl>
-      <a class="board-link" href="https://www.youtube.com/watch?v=2yqwUCPhk14" target="_blank" rel="noopener">
-        <span class="play"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg></span>
-        Watch the match
-      </a>
-    </div>
-  </section>
-
   <section id="work" class="work">
     <h2 class="section-h">Selected work</h2>
+    <article class="project saitu" id="saitu">
+      <div class="browser">
+        <img src="image/saitu-map.png" width="1180" height="800" alt="Saitu maps the separate AMC 10 and AMC 12 routes through AIME, alongside the Canadian and other national routes." decoding="async">
+      </div>
+      <div class="project-text">
+        <p class="role">Web application <span>In development</span></p>
+        <h3>Saitu <span lang="zh-Hans">赛途</span></h3>
+        <p>Saitu helps Chinese-speaking students figure out which contest to enter next. Its interactive map traces each step from a first competition to national team selection.</p>
+        <p class="extra">On the math map, both AMC 10 and AMC 12 lead to AIME. The paths then split toward USAJMO and USAMO. Select a stop to check the organizer’s rules or mark your own progress.</p>
+        <p>Students can browse 544 competitions across 14 categories, follow 30 qualification routes and check admissions data for 298 universities.</p>
+        <p class="extra">The public preview includes the map and past paper links. The practice bank and scoring tools aren’t available in this preview.</p>
+        <p class="stack">JavaScript · Supabase · Python · Netlify</p>
+        <div class="links">
+          <a class="btn" href="https://math-path-saitu-live.netlify.app/#map" target="_blank" rel="noopener">Explore the map <svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </div>
+    </article>
 
-    <article class="feature">
+    <article id="match" class="feature">
       <div class="feature-media">
         <img id="ftc-img" src="image/ftc-v2.webp" width="1600" height="878" alt="FTC 19498's DECODE competition robot, version 2" loading="lazy" decoding="async">
         <div class="versions" role="group" aria-label="Robot version" data-v="v2">
@@ -191,68 +205,50 @@
         </div>
       </div>
       <div class="feature-body">
-        <h3>FTC DECODE robot</h3>
-        <p class="role">Team 19498, software and engineering lead, Sept 2025 to Apr 2026</p>
-        <p>Our team of 13 set the Canadian scoring record for the DECODE season, with 323 non-penalty points in a single match, and won the Ontario Provincial Championship.</p>
-        <ul class="points">
-          <li>Real-time AprilTag localization in Java with OpenCV and a Limelight 3A, accurate to within 3 inches on the field.</li>
-          <li>Odometry-based autonomous paths and shoot-on-the-move kinematics, scoring 150+ solo points in official matches.</li>
-          <li>Ran the team's software process: specs, Git branching, code reviews and hardware testing.</li>
-        </ul>
+        <p class="role">Robotics <span>2025–26</span></p>
+        <h3>FTC DECODE</h3>
+        <p>I led software and engineering for FTC Team 19498. Our 13-person team won the Ontario Provincial Championship and set the Canadian season record with 323 non-penalty points in one match.</p>
+        <p>We used AprilTags and odometry to track our position while moving, so we could shoot without stopping to line up.</p>
         <table class="specs">
           <tr><th scope="row">Autonomous consistency</th><td>92%</td></tr>
           <tr><th scope="row">Cycle time</th><td>11.2 s</td></tr>
           <tr><th scope="row">Robot weight</th><td>19.5 lb</td></tr>
         </table>
         <div class="links">
-          <button class="btn" type="button" data-open="log-ftc"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-book"/></svg>Read the build log</button>
-          <a class="btn" href="https://www.youtube.com/watch?v=2yqwUCPhk14" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg>Watch the record match</a>
-          <a class="btn" href="https://github.com/LPtoggled/FTC-19498-DECODE" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg>Code on GitHub</a>
+          <button class="btn" type="button" data-open="log-ftc"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-book"/></svg>Build log</button>
+          <a class="btn" href="https://www.youtube.com/watch?v=2yqwUCPhk14" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg>Record match</a>
+          <a class="btn" href="https://github.com/LPtoggled/FTC-19498-DECODE" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg>Code</a>
         </div>
       </div>
     </article>
 
-    <div class="pair trio">
+    <div class="pair">
       <article class="project">
         <img src="image/swerve.webp" width="1400" height="788" alt="Render of the coaxial swerve drive module" loading="lazy" decoding="async">
         <h3>Coaxial swerve drive</h3>
         <p class="role">Mechanical design and C++ control code, summer 2025</p>
-        <p>An FTC-legal swerve module where drive and steering share one axis, so each wheel turns a full 360°. An absolute encoder on the steering axis means the robot knows its wheel angles at boot with no homing routine.</p>
+        <p>Each wheel can turn a full 360°. An absolute encoder reads its steering angle at startup, so the robot can drive immediately without a homing routine.</p>
         <p>The steering controller uses inverse kinematics, shortest-path angle wrapping, cosine compensation and tuned PID loops running at 50&nbsp;Hz.</p>
         <table class="specs">
           <tr><th scope="row">Steering response</th><td>0.1 s</td></tr>
           <tr><th scope="row">Top speed</th><td>3.5 m/s</td></tr>
           <tr><th scope="row">Hardware</th><td>goBILDA motors, REV Control Hub</td></tr>
         </table>
-        <p class="outcome">Held stable step-response tracking in a 20&nbsp;ms control loop through rapid direction reversals and load changes.</p>
+        <p class="outcome">The steering stayed stable through abrupt reversals and load changes, with a correction every 20&nbsp;ms.</p>
       </article>
 
       <article class="project">
         <img src="image/weekfare.webp" width="900" height="900" alt="WeekFare logo" loading="lazy" decoding="async" class="contain">
         <h3>WeekFare</h3>
         <p class="role">Full-stack web app, JavaScript, Supabase, Vercel</p>
-        <p>A meal planner with a 5,000+ recipe library, typo-tolerant ingredient search, drag-and-drop weekly planning and a grocery list that rescales with servings. Used by 40+ students.</p>
-        <p>Normalized Postgres schema in Supabase with row-level security, auth and REST APIs. Phone-first, with a cook mode that has step timers.</p>
+        <p>A meal planner with a 5,000+ recipe library, typo-tolerant ingredient search, drag-and-drop weekly planning and a grocery list that rescales with servings.</p>
+        <p>I built the planner on Postgres and Supabase, with row-level security and REST APIs. A mobile cooking view keeps a timer for each step.</p>
         <p class="outcome">40+ students use it to plan their week, with grocery lists syncing in under 120&nbsp;ms.</p>
         <div class="links">
           <a class="btn" href="https://weekfare.vercel.app/" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg>Open WeekFare</a>
         </div>
       </article>
 
-      <article class="project">
-        <div class="browser">
-          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>math-path-saitu-live.netlify.app</span></div>
-          <img src="image/saitu.webp" width="1280" height="720" alt="Saitu's dashboard: 544 competitions, 14 categories, 30 qualification routes and 298 universities, with upcoming contests listed" loading="lazy" decoding="async">
-        </div>
-        <h3>Saitu competition map <span class="tag">In development</span></h3>
-        <p class="role">Web app, JavaScript, Supabase, Python build pipeline, Netlify</p>
-        <p>A Chinese-language guide for students planning academic competitions: 544 competitions in 14 categories, 30 qualification routes you unlock step by step, and admissions data for 298 universities with a source for every figure.</p>
-        <p>An adaptive level test estimates where a student stands, and the planner builds three competition plans from their goals.</p>
-        <p class="outcome">Already live to try while in development; the question bank and university data are still growing.</p>
-        <div class="links">
-          <a class="btn" href="https://math-path-saitu-live.netlify.app/" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg>Open Saitu</a>
-        </div>
-      </article>
     </div>
 
     <h2 class="section-h small">More builds</h2>
@@ -261,8 +257,8 @@
         <img src="image/drift-apart.webp" width="630" height="500" alt="" loading="lazy" decoding="async">
         <div>
           <h3><a href="https://lptoggled.itch.io/drift-away-or-dont" target="_blank" rel="noopener">Drift Apart (Or Don't)</a></h3>
-          <p>A two-player co-op space game built in 72 hours at the UWaterloo Game Jam with a team of four. Tether physics, oxygen and fuel as resources, one shared keyboard. Unity and C#.</p>
-          <p class="outcome">Shipped a complete, playable game inside the 72 hours, published on itch.io.</p>
+          <p>Two players share a keyboard, a tether and a limited supply of oxygen and fuel. Four of us built this game in Unity and C# at the UWaterloo Game Jam.</p>
+          <p class="outcome">We published the game on itch.io within the 72-hour jam.</p>
           <ul class="chips"><li>Unity</li><li>C#</li><li>72-hour jam</li></ul>
         </div>
       </li>
@@ -280,26 +276,41 @@
         <div>
           <h3>Open-source parametric FTC CAD</h3>
           <p>Configurable Onshape parts that every FTC team ends up remodelling each season: team number plates, battery stations and driver station setups.</p>
-          <p class="outcome">Free for any team to configure in minutes instead of remodelling from scratch each season.</p>
+          <p class="outcome">Any team can adapt the parts in Onshape for free.</p>
           <ul class="chips"><li>Onshape</li><li>Configurable parts</li></ul>
         </div>
       </li>
       <li class="no-img">
+        <svg class="study" viewBox="0 0 144 103" aria-hidden="true">
+          <path d="M18 18v66h109M18 62h109M18 40h109M45 18v66m27-66v66m27-66v66" stroke="currentColor" stroke-opacity=".18"/>
+          <path d="M18 75Q29 28 59 30T126 50M18 38Q58 54 126 23" stroke="currentColor" stroke-width="2"/>
+          <path d="M18 63C39 65 56 33 126 30" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="72" cy="39" r="4" fill="var(--accent)"/>
+        </svg>
         <div>
           <h3>Treasury yield curve backtester</h3>
-          <p>Nelson-Siegel curve fits on daily US Treasury yields from 2 to 30 years, over 4,000+ trading days from 2010 to 2026, used to test 2s10s steepener and flattener signals around FOMC decisions.</p>
+          <p>Nelson-Siegel curve fits on daily US Treasury yields from 2 to 30 years, across more than 4,000 trading days from 2010 to 2026. I tested 2s10s steepener and flattener signals around FOMC decisions.</p>
           <p class="outcome">The mean-reversion strategy reached a 1.45 Sharpe ratio with an 8.2% maximum drawdown across rate cycles.</p>
           <ul class="chips"><li>Python</li><li>pandas</li><li>SciPy</li><li>statsmodels</li><li>FRED API</li></ul>
         </div>
       </li>
       <li class="no-img">
+        <svg class="study" viewBox="0 0 144 103" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M23 85h53M28 85l5-10h32l6 10M42 75V62L67 20 106 41 101 50 71 36 55 63V75Z" fill="var(--accent)"/>
+            <path d="M104 43v14l-8 6 4 9m4-15 8 6-4 9M49 61l21-33 33 17"/>
+            <g fill="var(--bg)"><circle cx="49" cy="61" r="9"/><circle cx="70" cy="28" r="10"/><circle cx="104" cy="45" r="6"/></g>
+          </g>
+          <path d="M99 77h10v9H99Z" fill="currentColor"/>
+        </svg>
         <div>
           <h3>5-DOF autonomous arm <span class="tag">In progress</span></h3>
           <p>A vision-guided pick-and-place arm on hobby servos. Reach, repeatability and cycle time are still being measured.</p>
           <ul class="chips"><li>Computer vision</li><li>Servos</li></ul>
         </div>
       </li>
-      <li class="no-img earlier">
+      <li class="earlier">
+        <img src="image/rc-car.webp" width="1000" height="562" loading="lazy" alt="RC race car">
         <div>
           <h3>Earlier builds</h3>
           <p>An RC race car with custom suspension, Ackermann steering, a differential and aero bodywork, tuned for handling. A wireless micro:bit car, with one board as the radio controller and one on a 3D-printed chassis I designed.</p>
@@ -315,11 +326,11 @@
     </figure>
     <div class="about-text">
       <h2 class="section-h">About</h2>
-      <p>I'm in Honours Mathematics at the University of Waterloo, co-op sequence 3, graduating in 2031. I spent high school writing robot code, designing parts in Onshape and leading a team of 13, and I now mentor three FTC teams.</p>
-      <p>Robotics taught me what I like most: software that has to work on real hardware, on a clock, with people depending on it. I'm looking for a Summer 2027 co-op in software, robotics or quantitative work.</p>
+      <p>I study Honours Mathematics at the University of Waterloo. I’m in co-op sequence 3 and expect to graduate in 2031.</p>
+      <p>In high school, I split my time between writing robot code, designing parts in Onshape and leading a team of 13. Now I mentor three FTC teams, helping students debug sensors and work together in Git.</p>
       <p class="muted-line">Coursework so far: Designing Functional Programs (CS 135), Advanced Algebra (MATH 145), Honours Calculus (MATH 137).</p>
 
-      <h3 class="list-h">Toolbox</h3>
+      <details><summary>Tools &amp; languages</summary>
       <div class="toolbox">
         <div><h4>Languages</h4><p>Python, C++, Java, C#, SQL, JavaScript, TypeScript, HTML and CSS, Racket</p></div>
         <div><h4>Robotics and controls</h4><p>OpenCV, Limelight, Road Runner, PID, odometry, real-time control loops</p></div>
@@ -327,7 +338,8 @@
         <div><h4>Tools and making</h4><p>Git, Linux, CI/CD, Vercel, Unity, Onshape, FEA, CNC routing, 3D printing</p></div>
       </div>
 
-      <h3 class="list-h">Record</h3>
+      </details>
+      <details><summary>Experience &amp; awards</summary>
       <ol class="record">
         <li><span>2026</span>Robotics software mentor for FTC teams 19498, 19532 and 25049, teaching 15+ students Java architecture, sensor debugging and Git. All three qualified for provincials.</li>
         <li><span>2026</span>FIRST Technical Advisor at the Fall Fiesta scrimmage, fixing live software, network and hardware faults for 29 teams under the match clock.</li>
@@ -335,13 +347,13 @@
         <li><span>2026</span>Traquair Scholarship ($50,000) and Math Faculty Entrance Scholarship ($18,000). AIME qualifier, Euclid and CSMC honour roll.</li>
         <li><span>2025–26</span>Canadian FTC scoring record and Ontario Provincial Champions. Won the Waterloo and Central Toronto qualifiers.</li>
         <li><span>2021–26</span>Founded and captained the πoneers math team across 20+ competitions.</li>
-      </ol>
+      </ol></details>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <h2 class="section-h">Get in touch</h2>
-    <p class="contact-lede">I'm looking for a Summer 2027 co-op, May to August, in software, robotics or quantitative work. The fastest way to reach me is email.</p>
+    <p class="contact-lede">I’m looking for a co-op in software, robotics or quantitative work from May to August 2027.</p>
     <div class="mail-row">
       <a class="mail" href="mailto:j444wong@gmail.com">j444wong@gmail.com</a>
       <button class="btn copy" id="copy" type="button" data-email="j444wong@gmail.com"><span class="copy-ic"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span><span class="copy-t">Copy email</span></button>
@@ -350,18 +362,19 @@
       <li><a href="https://www.linkedin.com/in/jerry-wong-251589347/" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a></li>
       <li><a href="https://github.com/lptoggled" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></li>
       <li><a href="https://lptoggled.itch.io/" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-pad"/></svg><span>itch.io</span></a></li>
-      <li><a href="https://discord.com/users/lptoggled" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg><span>Discord</span></a></li>
+      <li><a href="https://x.com/j444wong" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-twitter"/></svg><span>X (Twitter)</span></a></li>
     </ul>
   </section>
 </main>
 
-<footer class="foot"><span>© 2026 Jerry Wong</span><span>It is <time id="clock">--:--</time> in Waterloo.</span></footer>
+<footer class="foot"><span>© 2026 Jerry Wong</span><span><time id="clock">--:--</time> · Waterloo, ON</span></footer>
 
 <dialog id="log-ftc" class="log" aria-labelledby="log-title">
   <button class="close" type="button" data-close aria-label="Close build log"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button>
   <h2 id="log-title">DECODE robot build log</h2>
   <p class="role">Team 19498, Sept 2025 to Apr 2026</p>
 
+  <p>We scored 150+ solo points in official matches. The Java vision pipeline used OpenCV and a Limelight 3A to localize the robot within three inches. I managed software specs, code reviews and hardware testing.</p>
   <h3>Iterations</h3>
   <p><strong>V0, prototype.</strong> Proof of concept for chassis mechanics and layout.</p>
   <p><strong>V1, first competition build.</strong> The prototype turned into a complete, competition-ready robot.</p>
@@ -413,7 +426,7 @@
 <dialog id="cmdk" class="cmdk" aria-label="Command menu">
   <div class="cmdk-field">
     <svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg>
-    <input id="cmdk-input" type="text" placeholder="Jump to a project, copy my email, switch theme…" autocomplete="off" spellcheck="false"
+    <input id="cmdk-input" aria-label="Search projects and commands" type="text" placeholder="Jump to a project, copy my email, switch theme…" autocomplete="off" spellcheck="false"
       role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list">
     <kbd>Esc</kbd>
   </div>
@@ -421,6 +434,6 @@
   <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to choose</span></p>
 </dialog>
 
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>

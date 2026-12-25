@@ -13,9 +13,10 @@
   }
   labelTheme();
   var themeMeta = document.querySelector('meta[name="theme-color"]');
-  function syncMeta() { themeMeta.setAttribute('content', currentTheme() === 'dark' ? '#0F1216' : '#E6E9ED'); }
+  function syncMeta() { themeMeta.setAttribute('content', currentTheme() === 'dark' ? '#191a19' : '#f8f7f2'); }
   syncMeta();
   themeBtn.addEventListener('click', function () {
+    if (root.classList.contains('vt-theme')) return;
     var next = currentTheme() === 'dark' ? 'light' : 'dark';
     function apply() {
       root.dataset.theme = next;
@@ -114,25 +115,6 @@
   }
   layoutStops();
 
-  /* Scoreboard numbers count up the first time they come into view */
-  var counters = document.querySelectorAll('[data-count]');
-  if (!reduce && 'IntersectionObserver' in window) {
-    counters.forEach(function (el) { el.textContent = '0'; });
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries.some(function (e) { return e.isIntersecting; })) return;
-      io.disconnect();
-      var t0 = null;
-      function tick(t) {
-        if (t0 === null) t0 = t;
-        var u = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - u, 4);
-        counters.forEach(function (el) { el.textContent = Math.round(+el.dataset.count * e); });
-        if (u < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
-    io.observe(document.querySelector('.board'));
-  }
-
   /* Copy email */
   var copy = document.getElementById('copy');
   copy.addEventListener('click', function () {
@@ -193,27 +175,32 @@
   var target = document.getElementById('target');
   var rx = document.getElementById('rx'), ry = document.getElementById('ry'), rh = document.getElementById('rh');
 
-  var IN_PER_UNIT = 144 / 600; // 12 ft field drawn 600 units wide
-  var pose = { x: 90, y: 510, h: 0 }; // h in degrees, 0 = facing the far wall
+  var IN_PER_UNIT = 144 / 660;
+  var home = { x: 333, y: 349, h: 225 };
+  var pose = Object.assign({}, home);
+  var bearing = document.getElementById('bearing');
+  function driving() { svg.classList.add('driving'); }
   var anim = null;
 
   function render() {
-    robot.setAttribute('transform', 'translate(' + pose.x.toFixed(1) + ' ' + pose.y.toFixed(1) + ') rotate(' + pose.h.toFixed(1) + ')');
-    rx.textContent = ((pose.x - 300) * IN_PER_UNIT).toFixed(1) + ' in';
-    ry.textContent = ((300 - pose.y) * IN_PER_UNIT).toFixed(1) + ' in';
+    robot.setAttribute('transform', 'translate(' + pose.x + ' ' + pose.y + ')');
+    bearing.setAttribute('transform', 'rotate(' + pose.h + ')');
+    rx.textContent = ((pose.x - home.x) * IN_PER_UNIT).toFixed(1) + ' in';
+    ry.textContent = ((home.y - pose.y) * IN_PER_UNIT).toFixed(1) + ' in';
     var deg = ((pose.h % 360) + 360) % 360;
-    rh.textContent = Math.round(deg) + '°';
+    rh.textContent = Math.round(deg) % 360 + '°';
   }
 
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   function driveTo(tx, ty, done) {
+    driving();
     if (anim) cancelAnimationFrame(anim);
-    tx = Math.max(40, Math.min(560, tx));
-    ty = Math.max(40, Math.min(560, ty));
+    tx = Math.max(75, Math.min(580, tx));
+    ty = Math.max(96, Math.min(462, ty));
     var dx = tx - pose.x, dy = ty - pose.y;
     var dist = Math.hypot(dx, dy);
-    if (dist < 4) { if (done) done(); return; }
+    if (dist < 4) { anim = null; if (done) done(); return; }
 
     var hr = pose.h * Math.PI / 180;
     var k = Math.min(dist * 0.3, 90);
@@ -260,20 +247,27 @@
     pt.x = e.clientX; pt.y = e.clientY;
     var p = pt.matrixTransform(svg.getScreenCTM().inverse());
     svg.focus({ preventScroll: true });
+    if (teleop) cancelAnimationFrame(teleop);
+    teleop = null;
+    keys = {};
     driveTo(p.x, p.y);
   });
 
   /* Teleop: focus the field and drive with WASD or the arrow keys */
   var keys = {}, teleop = null, trace = [], joy = { v: 0, w: 0 };
   var KEYMAP = { w: 'f', arrowup: 'f', s: 'b', arrowdown: 'b', a: 'l', arrowleft: 'l', d: 'r', arrowright: 'r' };
-  function drive() {
+  var previous;
+  function drive(now) {
+    var dt = previous ? Math.min(2, (now - previous) * .06) : 1;
+    previous = now;
     var v = (keys.f ? 4 : 0) - (keys.b ? 3 : 0) + joy.v * 4;
     var w = (keys.r ? 3.5 : 0) - (keys.l ? 3.5 : 0) + joy.w * 3.5;
     if (!v && !w) { teleop = null; return; }
-    pose.h += w;
+    pose.h += w * dt;
+    v *= dt;
     var hr = pose.h * Math.PI / 180;
-    pose.x = Math.max(30, Math.min(570, pose.x + Math.sin(hr) * v));
-    pose.y = Math.max(30, Math.min(570, pose.y - Math.cos(hr) * v));
+    pose.x = Math.max(75, Math.min(580, pose.x + Math.sin(hr) * v));
+    pose.y = Math.max(96, Math.min(462, pose.y - Math.cos(hr) * v));
     trace.push(pose.x.toFixed(1) + ' ' + pose.y.toFixed(1));
     if (trace.length > 240) trace.shift();
     trail.setAttribute('d', 'M' + trace.join(' L'));
@@ -288,8 +282,10 @@
     startTeleop();
   });
   function startTeleop() {
+    driving();
     if (anim) { cancelAnimationFrame(anim); anim = null; }
     if (teleop) return;
+    previous = 0;
     trail.style.strokeDasharray = 'none';
     trail.style.strokeDashoffset = 0;
     target.setAttribute('cx', -50);
@@ -314,6 +310,7 @@
     if (joy.v || joy.w) startTeleop();
   }
   joyEl.addEventListener('pointerdown', function (e) {
+    if (joyId !== null) return;
     joyId = e.pointerId;
     joyEl.setPointerCapture(joyId);
     joyEl.classList.add('active');
@@ -327,6 +324,7 @@
     joyEl.classList.remove('active');
     knob.style.transform = '';
   }
+  joyEl.addEventListener('lostpointercapture', joyEnd);
   joyEl.addEventListener('pointerup', joyEnd);
   joyEl.addEventListener('pointercancel', joyEnd);
   svg.addEventListener('keyup', function (e) {
@@ -336,12 +334,23 @@
   svg.addEventListener('blur', function () { keys = {}; });
 
   render();
-  // Opening autonomous: drive out, then line up on the blue goal
-  setTimeout(function () {
-    driveTo(330, 330, function () {
-      setTimeout(function () { driveTo(160, 190); }, reduce ? 0 : 350);
-    });
-  }, reduce ? 0 : 500);
+  document.querySelector('.reset').addEventListener('click', function () {
+    cancelAnimationFrame(anim);
+    cancelAnimationFrame(teleop);
+    anim = teleop = null;
+    keys = {};
+    if (joyId !== null) joyEnd({pointerId: joyId});
+    pose = Object.assign({}, home);
+    svg.classList.remove('driving');
+    trail.setAttribute('d', '');
+    target.setAttribute('cx', -50);
+    render();
+  });
+  window.addEventListener('blur', function () {
+    keys = {};
+    if (joyId !== null) joyEnd({pointerId: joyId});
+  });
+
   /* ---------- Project pages that grow out of their cards ---------- */
   function icon(name) { return '<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
   var detail = document.getElementById('detail');
@@ -361,10 +370,11 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'more';
-    btn.innerHTML = icon('expand') + '<span>Open project</span>';
-    btn.setAttribute('aria-label', 'Open project: ' + title);
+    btn.innerHTML = icon('expand') + '<span>Details</span>';
+    btn.setAttribute('aria-label', 'Details for ' + title);
     btn.addEventListener('click', function () { openDetail(i); });
-    (card.matches('.project') ? card : card.querySelector('div')).appendChild(btn);
+    var host = card.querySelector('.project-text') || (card.matches('.project') ? card : card.querySelector('div'));
+    (host.querySelector('.links') || host).appendChild(btn);
     var img = card.querySelector('img');
     if (img) {
       img.classList.add('zoomable');
@@ -374,7 +384,7 @@
 
   function fill(card) {
     dBody.innerHTML = '';
-    var src = card.matches('.project') ? card : card.querySelector('div');
+    var src = card.querySelector('.project-text') || (card.matches('.project') ? card : card.querySelector('div'));
     Array.prototype.forEach.call(src.children, function (el) {
       if (el.matches('img, .more, .browser')) return;
       var copyEl = el.cloneNode(true);
@@ -383,6 +393,7 @@
         copyEl.id = 'detail-title';
         copyEl.innerHTML = el.innerHTML;
       }
+      copyEl.querySelectorAll('.more').forEach(function (btn) { btn.remove(); });
       dBody.appendChild(copyEl);
     });
   }
@@ -406,12 +417,14 @@
       root.classList.remove('vt-detail');
       busy = false;
       if (after) after();
+      if (closeQueued) { closeQueued = false; closeDetail(); }
     }
     var cap = setTimeout(finish, 1500);
     var vt = document.startViewTransition(update);
     vt.finished.then(finish, finish);
   }
 
+  var closeQueued = false;
   function openDetail(i) {
     if (busy || detail.open) return;
     var card = cards[i], img = card.querySelector('img');
@@ -446,7 +459,8 @@
   }
 
   function closeDetail() {
-    if (busy || !detail.open) return;
+    if (!detail.open) return;
+    if (busy) { closeQueued = true; return; }
     var img = openCard && openCard.querySelector('img');
     function shut() {
       dImg.style.viewTransitionName = '';
@@ -491,7 +505,7 @@
   function go(id) { return function () { document.getElementById(id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }; }
   function visit(url) { return function () { window.open(url, '_blank', 'noopener'); }; }
   var commands = [
-    { g: 'Sections', icon: 'hash', label: 'Record match', run: go('match'), k: 'scoreboard 323' },
+    { g: 'Sections', icon: 'hash', label: 'FTC DECODE', run: go('match'), k: 'FTC 323' },
     { g: 'Sections', icon: 'hash', label: 'Selected work', run: go('work'), k: 'projects' },
     { g: 'Sections', icon: 'hash', label: 'About', run: go('about'), k: 'toolbox record skills' },
     { g: 'Sections', icon: 'hash', label: 'Contact', run: go('contact'), k: 'email socials' },
@@ -513,10 +527,10 @@
     { g: 'Links', icon: 'github', label: 'Robot code on GitHub', run: visit('https://github.com/LPtoggled/FTC-19498-DECODE'), k: 'ftc java' },
     { g: 'Links', icon: 'linkedin', label: 'LinkedIn', run: visit('https://www.linkedin.com/in/jerry-wong-251589347/'), k: 'resume' },
     { g: 'Links', icon: 'out', label: 'Open WeekFare', run: visit('https://weekfare.vercel.app/'), k: 'meal planner app' },
-    { g: 'Links', icon: 'out', label: 'Open Saitu competition map', run: visit('https://math-path-saitu-live.netlify.app/'), k: 'math path competitions universities' },
+    { g: 'Links', icon: 'out', label: 'Explore Saitu competition map', run: visit('https://math-path-saitu-live.netlify.app/#map'), k: 'math path competitions universities' },
     { g: 'Links', icon: 'pad', label: 'ARISE simulator on itch.io', run: visit('https://iabai.itch.io/arise-sim'), k: 'fll lego unity' },
     { g: 'Links', icon: 'pad', label: 'itch.io games', run: visit('https://lptoggled.itch.io/'), k: 'unity game jam' },
-    { g: 'Links', icon: 'discord', label: 'Discord', run: visit('https://discord.com/users/lptoggled'), k: 'chat' }
+    { g: 'Links', icon: 'twitter', label: 'X (Twitter)', run: visit('https://x.com/j444wong'), k: 'social j444wong twitter' }
   );
 
   var shown = [], active = 0;
@@ -568,6 +582,9 @@
   }
   function openCmdk() {
     if (cmdk.open) return;
+    if (busy) return;
+    var log = document.getElementById('log-ftc');
+    if (log.open) log.close();
     if (detail.open) {
       detail.close();
       if (openCard && openCard.querySelector('img')) openCard.querySelector('img').style.visibility = '';
