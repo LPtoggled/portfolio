@@ -118,7 +118,6 @@ main,.foot,.top{width:min(100% - 2 * var(--gutter),1260px);margin-inline:auto}
 .role,.stack{color:var(--muted)}
 .role span:before{content:" / ";color:var(--accent);margin-inline:.28em}
 .saitu h3,.feature h3,.pair h3{font-size:clamp(2.25rem,3.4vw,3.55rem);margin-block:1.1rem}
-.saitu h3 span,.detail-body h2 span[lang]{font-size:.63em;letter-spacing:-.04em;font-weight:550;vertical-align:.09em}
 .project p:not(.role,.stack),.feature p:not(.role),.about-text>p,.contact-lede,.builds p{color:var(--muted);max-width:54ch;margin-top:.85rem;letter-spacing:-.012em}
 .project .extra,.pair .project>table,.pair .project>p:nth-of-type(3),.builds .outcome,.builds .chips{display:none}
 .stack{margin-top:1.42rem}

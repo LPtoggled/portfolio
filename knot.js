@@ -13,7 +13,7 @@
   uniform float aspect;
   out vec3 normal;
   out float relief;
-  out float groove;
+  out float thread;
   const float tau = 6.28318530718;
 
   vec3 curve(float t){
@@ -25,8 +25,16 @@
   vec3 orient(vec3 p){
     p.xz = turn(angle.x)*p.xz;
     p.yz = turn(angle.y)*p.yz;
-    p.xy = turn(-0.32)*p.xy;
+    p.xy = turn(-.22)*p.xy;
     return p;
+  }
+  // Sweep a softly rounded profile in a moving frame along the trefoil.
+  vec3 surface(float t, float v){
+    vec3 tangent = normalize(vec3(cos(t)+4.*cos(2.*t),-sin(t)+4.*sin(2.*t),-3.*cos(3.*t)));
+    vec3 side = normalize(cross(tangent,vec3(0.,0.,1.)));
+    vec2 offset = vec2(.70,.57)*vec2(cos(v),sin(v))*(1.+.04*cos(3.*v));
+    offset = turn(t)*offset;
+    return curve(t) + side*offset.x + cross(tangent,side)*offset.y;
   }
   void main(){
     // A single continuous triangle strip, with one revolution per pair of rings.
@@ -34,11 +42,10 @@
     float u = (floor(index/65.) + float(gl_VertexID % 2)) / 384.;
     float t = tau*u;
     float v = tau*mod(index,65.)/64.;
-    vec3 center = curve(t);
-    vec3 tangent = normalize(vec3(cos(t)+4.*cos(2.*t),-sin(t)+4.*sin(2.*t),-3.*cos(3.*t)));
-    vec3 b = normalize(cross(tangent,vec3(0.,0.,1.)));
-    vec3 n = cos(v)*b + sin(v)*cross(tangent,b);
-    vec3 p = center + 0.72*n;
+    vec3 p = surface(t,v);
+    vec3 along = surface(t+.001,v)-surface(t-.001,v);
+    vec3 across = surface(t,v+.001)-surface(t,v-.001);
+    vec3 n = normalize(cross(across,along));
     // Estimate how much of the ambient light the other strands block.
     float occlusion = 0.;
     for(int i=0;i<24;i++){
@@ -46,35 +53,44 @@
       float r = dot(d,d);
       occlusion += max(0.,dot(d,n))*inversesqrt(r)/(r+.1);
     }
-    relief = exp(-0.28*occlusion);
+    relief = exp(-.45*occlusion);
     normal = orient(n);
-    groove = u*156.;
+    thread = 28.*(v-t);
     vec3 q = orient(p);
-    gl_Position = vec4(q.x/aspect, q.y, -q.z*.68, 3.93);
+    gl_Position = vec4(q.x/aspect, q.y, -q.z*.68, 3.82);
   }`;
   const fragment = `#version 300 es
   precision highp float;
   in vec3 normal;
   in float relief;
-  in float groove;
+  in float thread;
   out vec4 color;
+  float softbox(float x, float width){
+    return exp(-x*x/(width*width));
+  }
   void main(){
     vec3 n = normalize(normal);
-    vec3 key = normalize(vec3(-.45,.78,.54));
-    float diffuse = clamp(.51+.49*dot(n,key),0.,1.);
-    float l = diffuse*relief;
-    vec3 violet = mix(vec3(.105,.024,.30),vec3(.435,.19,.94),smoothstep(.0,.52,l));
-    violet = mix(violet,vec3(.88,.81,1.),pow(l,3.));
-    float rim = pow(1.-abs(n.z),3.);
-    violet += vec3(.24,.15,.40)*rim;
-    violet += vec3(.23,.21,.28)*pow(max(0.,dot(n,normalize(key+vec3(0,0,1)))),16.)*relief;
-    // Anti-aliased etched lines across the tube.
-    float width = max(fwidth(groove),.001);
-    float d = abs(fract(groove)-.5);
-    float line = 1.-smoothstep(.068-.48*width,.068+.48*width,d);
-    line *= 1.-smoothstep(.35,1.15,width);
-    violet = mix(violet,vec3(.085,.014,.265),line*.79);
-    violet += vec3(.082,.075,.106)*sin(6.283185*groove)*(1.-smoothstep(.2,.8,width));
+    vec3 r = reflect(vec3(0.,0.,-1.),n);
+    vec3 key = normalize(vec3(-.5,.82,.49));
+    float light = smoothstep(-.61,1.,dot(n,key));
+    float rim = pow(1.-abs(n.z),2.);
+    vec3 violet = mix(vec3(.084,.012,.255),vec3(.465,.19,1.),light);
+    violet = mix(violet,vec3(.85,.81,1.),pow(light,3.)*.64);
+
+    // Broad overhead reflection and a narrower violet bounce from below.
+    float sky = dot(r,normalize(vec3(-.36,.9,.29)));
+    violet += vec3(.26,.27,.25)*smoothstep(.57,1.,sky);
+    violet += vec3(.17,.16,.20)*softbox(sky-.56,.064);
+    float bounce = dot(r,normalize(vec3(.54,-.72,-.45)));
+    violet += vec3(.28,.145,.55)*smoothstep(.6,.92,bounce);
+    violet += vec3(.34,.24,.40)*softbox(bounce-.86,.044);
+    violet += (vec3(.25,.19,.41) - vec3(.27,.31,.10)*light)*rim;
+
+    // Fade the fine fluting where it would be too narrow to resolve.
+    float fade = 1.-smoothstep(.8,3.5,fwidth(thread));
+    violet *= 1.-.35*fade*pow(.5+.5*sin(thread),5.);
+    violet += vec3(.32,.28,.3)*fade*pow(.5+.5*sin(thread-1.35),4.);
+    violet *= mix(vec3(.06,.01,.12),vec3(1.),relief);
     color = vec4(violet,1.);
   }`;
 
@@ -105,11 +121,11 @@
 
   let draw = renderer();
   if (!draw) return;
-  const home = [0.23, -0.24];
+  const home = [0.165, -0.155];
   let [yaw, pitch] = home;
   let drag = null, spinning = false, visible = true, frame = 0, lastTime = 0;
   function resize() {
-    const scale = Math.min(devicePixelRatio, 2);
+    const scale = Math.max(1.5, Math.min(devicePixelRatio, 2));
     canvas.width = Math.round(canvas.clientWidth * scale);
     canvas.height = Math.round(canvas.clientHeight * scale);
     draw();
