@@ -47,11 +47,11 @@
 }
 </script>
 <meta name="theme-color" content="#f9f8fc">
-<link rel="icon" type="image/svg+xml" href="image/jw.svg">
+<link rel="icon" type="image/png" href="image/favicon.png">
 <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script defer src="knot.js?v=16"></script>
-<link rel="stylesheet" href="styles.css?v=16">
+<script defer src="knot.js?v=15"></script>
+<link rel="stylesheet" href="styles.css?v=15">
 <script>
   try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -81,7 +81,7 @@
 <a class="skip" href="#work">Skip to projects</a>
 
 <header class="top">
-  <a class="mark" href="#top" aria-label="Jerry Wong. Back to top, or open the curve sketch at the top" title="JW · Back to top / sketch at the top"><svg viewBox="0 0 80 40" width="68" height="38" fill="none" stroke="currentColor" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24C3 38 22 40 25 25L29 6M13 6H29C37 6 33 34 41 34S49 9 54 9 55 34 62 34 70 14 75 6"/><path stroke="var(--bg)" stroke-width="11" d="M26 21 29 6"/><path stroke="var(--accent)" d="M26 21 29 6"/></svg></a>
+  <a class="mark" href="#top" aria-label="Jerry Wong, back to top"><svg viewBox="0 0 74 32" width="64" height="32" aria-hidden="true"><path fill="currentColor" d="M12 1h10v19Q22 31 10 31H0v-8h8q4 0 4-4zM23 1h10l4 17 5-17h8l5 17 4-17h10l-9 30H50L46 16 42 31H32Z"/></svg></a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="#about">About</a>
@@ -106,9 +106,7 @@
   <ol class="auto-stops">
     <li><a href="#top" data-stop="top"><span>Start</span></a></li>
     <li><a href="#work" data-stop="work"><span>Work</span></a></li>
-    <li><a href="#saitu" data-stop="saitu"><span>Saitu</span></a></li>
     <li><a href="#match" data-stop="match"><span>Robot</span></a></li>
-    <li><a href="#archive" data-stop="archive"><span>Archive</span></a></li>
     <li><a href="#about" data-stop="about"><span>About</span></a></li>
     <li><a href="#contact" data-stop="contact"><span>Contact</span></a></li>
   </ol>
@@ -120,9 +118,9 @@
     <div class="hero-text">
       <p class="status">Available for Summer 2027 co-op</p>
       <h1 class="name">Jerry <br>Wong<span>.</span></h1>
-      <p class="lede">I study math at Waterloo. I led software and engineering for a competition robot that scores on the move. Now I’m building <a href="#saitu">Saitu</a> to teach math through puzzles.</p>
+      <p class="lede">I build robots and the software that drives them. I’m a math student at the University of Waterloo.</p>
       <div class="actions">
-        <a class="btn solid" href="#swerve">Try swerve drive <svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-down"/></svg></a>
+        <a class="btn solid" href="#work">See my work <svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-down"/></svg></a>
         <a class="profile" target="_blank" rel="noopener" aria-label="LinkedIn" href="https://www.linkedin.com/in/jerry-wong-251589347/"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
         <a class="profile" target="_blank" rel="noopener" aria-label="GitHub" href="https://github.com/lptoggled"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-github"/></svg></a>
         <a class="profile" target="_blank" rel="noopener" aria-label="X (Twitter)" href="https://x.com/j444wong"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-twitter"/></svg></a>
@@ -135,7 +133,6 @@
       </div>
       <figcaption>
         <span>Trefoil knot</span>
-        <label class="knot-style"><select aria-label="Knot rendering"><option>Solid</option><option>Wireframe</option><option>Curve</option></select></label>
         <span class="guide">Drag<span> to rotate</span></span>
         <button type="button" class="spin" aria-label="Animate rotation" title="Animate rotation">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -145,134 +142,18 @@
         <button type="button" class="reset" aria-label="Reset orientation" title="Reset orientation">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 3v6h6"/></svg>
         </button>
-        <button type="button" class="equation" aria-expanded="false" aria-controls="formula" title="Show the equation" aria-label="Trefoil equation">ƒ</button>
       </figcaption>
-      <div id="formula" hidden>
-        <p>x = sin t + 2 sin(2t)<br>y = cos t − 2 cos(2t)<br>z = −sin(3t)</p>
-        <p>0 ≤ t ≤ 2π</p>
-        <button type="button" data-sketch>Sketch a curve ↗</button>
-      </div>
     </figure>
   </section>
 
   <section id="work" class="work">
     <h2 class="section-h">Selected work</h2>
-    <article class="project drive plate" id="swerve">
-      <div class="project-text">
-        <p class="role"><b>01</b> Robotics <span>Summer 2025</span></p>
-        <h3>Coaxial swerve drive</h3>
-        <p>I designed a module that lets a wheel steer and spin independently, then wrote its C++ controller. Try strafing with four of them, then add a turn and watch the inside wheels slow down.</p>
-        <p class="extra">A wheel pointing at 359° only has to turn two degrees to reach 1°. My controller wraps the angle and can reverse the motor to keep the steering move within a quarter turn.</p>
-        <p class="extra">An absolute encoder tells the controller which way the wheel faces at startup. Every 20 milliseconds, the controller checks the steering error and reduces drive power while the wheel turns into alignment.</p>
-        <table class="specs extra">
-          <tr><th scope="row">Steering response</th><td>0.1 s</td></tr>
-          <tr><th scope="row">Top speed</th><td>3.5 m/s</td></tr>
-          <tr><th scope="row">Hardware</th><td>goBILDA motors, REV Control Hub</td></tr>
-        </table>
-        <div class="links"></div>
-      </div>
-      <figure class="rig">
-        <div class="scope">
-          <svg id="chassis" viewBox="-244 -220 488 440" tabindex="0" role="group" aria-label="Swerve drive direction pad" aria-describedby="drive-guide" aria-keyshortcuts="ArrowUp ArrowLeft ArrowDown ArrowRight Space">
-            <title>Drag to steer. Arrow keys adjust velocity. Space stops.</title>
-            <defs>
-              <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
-                <circle cx="1" cy="1" r=".9" fill="#c5bfff" opacity=".32"/>
-              </pattern>
-              <pattern id="tread" width="32" height="7" patternUnits="userSpaceOnUse">
-                <path d="M0 1 16 5 32 1" stroke="#c4b8ff" opacity=".55" fill="none" stroke-width="1.4"/>
-              </pattern>
-              <linearGradient id="rubber">
-                <stop stop-color="#161328"/><stop offset=".18" stop-color="#474161"/>
-                <stop offset=".67" stop-color="#2f2a43"/><stop offset="1" stop-color="#080715"/>
-              </linearGradient>
-              <clipPath id="tire"><rect x="-16" y="-30" width="32" height="60" rx="6"/></clipPath>
-              <g id="brace" fill="#28243c" stroke="#928aaa" stroke-width="1.2" stroke-linejoin="round">
-                <path d="M-148 -98V98L-126 121 -109 101V48L-78 17V-17L-109 -48V-101L-126 -121Z"/>
-                <path d="M-132 -74V74H-123V-74Z" fill="#161423"/>
-                <path d="M-110 -27V27L-91 8V-8Z" fill="#14111e"/>
-                <circle cx="-137" cy="-85" r="2"/><circle cx="-137" cy="85" r="2"/>
-              </g>
-            </defs>
-            <rect x="-244" y="-220" width="488" height="440" fill="url(#paper)"/>
-            <g stroke="#a99bd3" stroke-dasharray="4 6" opacity=".47"><path d="M0 -202V202M-223 0H223"/></g>
-            <path id="tracks" fill="none" stroke="#b497ff" stroke-opacity=".55" stroke-width="4" stroke-dasharray="3 6" stroke-linejoin="round"/>
-            <g class="draft"><use href="#brace"/><use href="#brace" transform="rotate(90)"/><use href="#brace" transform="rotate(180)"/><use href="#brace" transform="rotate(270)"/></g>
-            <g fill="#c9bfec" font-family="monospace" text-anchor="middle" font-size="11" letter-spacing="1">
-              <text y="-187">FRONT</text><path d="M-5 -202 0 -209 5 -202" fill="none" stroke="#c9bfec" stroke-width="2"/>
-              <text x="-207" y="-122">FL</text><text x="207" y="-122">FR</text>
-              <text x="-207" y="130">RL</text><text x="207" y="130">RR</text>
-            </g>
-            <g id="modules"></g>
-            <circle r="94" fill="#201b32" stroke="#9689bf" stroke-width="1.3"/>
-            <circle r="89" fill="none" stroke="#9385c7" stroke-width="5" stroke-dasharray="1 3.66"/>
-            <circle r="42" fill="none" stroke="#5b5278" stroke-dasharray="2 5"/>
-            <path d="M0 -84V84M-84 0H84" stroke="#514867"/>
-            <path id="sweep" fill="none" stroke="#b196ff" stroke-width="4" stroke-linecap="round"/>
-            <g id="command-vector">
-              <path id="shaft" stroke="#bc9aff" stroke-width="5" fill="none"/>
-              <circle r="4" fill="#e1d5ff"/>
-              <g id="handle"><circle r="20" fill="#926bff" opacity=".28"/><circle r="11" fill="#9f75ff" stroke="#fff" stroke-width="2.5"/><circle r="3.6" fill="white"/></g>
-            </g>
-          </svg>
-          <button class="run-sim" type="button" aria-pressed="false">Run drive</button>
-          <output id="motion"></output>
-        </div>
-        <figcaption id="drive-guide">Drag the dot or use the arrow keys. Run the drive to trace each wheel’s path.</figcaption>
-      </figure>
-      <div class="instruments">
-        <div class="modes" role="group" aria-label="Drive presets">
-          <button type="button" data-drive="strafe">Strafe</button>
-          <button type="button" data-drive="spin">Spin</button>
-          <button type="button" data-drive="arc">Arc</button>
-          <button type="button" data-drive="stop">Stop</button>
-        </div>
-        <label class="slider-head" for="yaw">Turn <output id="yaw-label"></output></label>
-        <input id="yaw" type="range" min="-100" max="100" step="1">
-        <table class="wheels">
-          <caption>Simulated wheel commands</caption>
-          <thead><tr><th>Wheel</th><th>Steering</th><th>Drive</th></tr></thead>
-          <tbody></tbody>
-        </table>
-        <p class="hint">Negative speed means the wheel drives in reverse, saving a steering turn.</p>
-        <details class="derivation">
-          <summary>How the wheels steer</summary>
-          <p><i>v</i><sub>i</sub> = <i>v</i> + <i>ω</i> × <i>r</i><sub>i</sub></p>
-          <p>Start with the chassis velocity. For each wheel, add the sideways velocity from rotating about the chassis centre. The resulting arrow gives the direction and speed. If one wheel needs more than 3.5 m/s, all four slow down in proportion.</p>
-        </details>
-      </div>
-      <figure class="module-photo">
-        <img src="image/swerve.webp" width="1400" height="788" alt="CAD render of my coaxial swerve module" loading="lazy">
-        <figcaption><b>Fig. 01</b> One module in CAD. The simulation uses four in a square.</figcaption>
-      </figure>
-    </article>
-
-    <article class="project saitu plate" id="saitu">
-      <figure class="math-page">
-        <div class="puzzle">
-          <div class="question"><strong>Hit the star.</strong><button type="button" id="next-star">New puzzle ↻</button></div>
-          <svg viewBox="-180 -128 360 256" id="slope-plot" aria-hidden="true">
-            <defs>
-              <pattern id="math-paper" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#d8d3e5" stroke-width="1.3"/></pattern>
-            </defs>
-            <rect x="-180" y="-128" width="360" height="256" fill="url(#math-paper)"/>
-            <path d="M-180 0H180M0 -128V128" fill="none" stroke="#67607d" stroke-width="1.1"/>
-            <g fill="#534c6e" font-size="10" font-family="monospace"><text x="165" y="13">x</text><text x="-12" y="-114">y</text><text x="-12" y="13">0</text><text x="25" y="13">1</text><text x="-12" y="-24">1</text></g>
-            <path id="slope-line" stroke="#6435e7" stroke-width="3.2" fill="none"/>
-            <circle cy="-28" r="5" fill="#6435e7" stroke="#fff" stroke-width="2"/>
-            <g id="star"><path d="M0 -15 5 -5 16 -4 8 4 10 15 0 10 -10 15 -8 4 -16 -4 -5 -5Z" fill="#ffcd32" stroke="#1b1932" stroke-width="2.4" stroke-linejoin="round"/><path d="M-3 -1v2M3 -1v2M-2 4Q0 6 2 4" fill="none" stroke="#1b1932" stroke-width="1.7" stroke-linecap="round"/></g>
-          </svg>
-          <label for="slope" class="slider-head">Slope <output id="equation"></output></label>
-          <input id="slope" type="range" min="-2" max="2" step="0.25" value="-.25">
-          <p id="clue" aria-live="polite"></p>
-        </div>
-        <figcaption><b>Fig. 02</b> A playable version of Saitu’s slope lesson.</figcaption>
-      </figure>
-      <div class="browser" hidden>
+    <article class="project saitu" id="saitu">
+      <div class="browser">
         <img src="image/saitu-home.webp" width="1220" height="740" alt="Saitu’s home page with a skateboarding star and shortcuts to the skill tree, competitions, practice papers and dashboard." decoding="async">
       </div>
       <div class="project-text">
-        <p class="role"><b>02</b> Web application <span>In development</span></p>
+        <p class="role">Web application <span>In development</span></p>
         <h3>Saitu</h3>
         <p>I’m building Saitu to teach math through interactive puzzles. To explore slope, you tilt a line to hit a star and watch the number in front of <i>x</i> change.</p>
         <p class="extra">Slope comes up again in calculus. This time you slide a point along a curve to find where the tangent is horizontal.</p>
@@ -285,28 +166,19 @@
       </div>
     </article>
 
-    <article id="match" class="feature plate">
-      <figure class="machine">
+    <article id="match" class="feature">
       <div class="feature-media">
         <img id="ftc-img" src="image/ftc-v2.webp" width="1600" height="878" alt="FTC 19498's DECODE competition robot, version 2" loading="lazy" decoding="async">
-        <div class="pins" role="group" aria-label="Robot components">
-          <button type="button" aria-label="Vision camera" aria-pressed="true">1</button>
-          <button type="button" aria-label="Intake" aria-pressed="false">2</button>
-          <button type="button" aria-label="Drivetrain" aria-pressed="false">3</button>
-        </div>
         <div class="versions" role="group" aria-label="Robot version" data-v="v2">
           <button type="button" data-v="v1" aria-pressed="false">V1</button>
           <button type="button" data-v="v2" aria-pressed="true">V2</button>
         </div>
       </div>
-      <figcaption><b>Fig. 03</b> <span id="cad-title">Competition robot · V2</span></figcaption>
-      <div class="callout" aria-live="polite"><strong></strong><p></p></div>
-      </figure>
       <div class="feature-body">
-        <p class="role"><b>03</b> Robotics <span>2025–26</span></p>
+        <p class="role">Robotics <span>2025–26</span></p>
         <h3>FTC DECODE</h3>
         <p>I led software and engineering for FTC Team 19498. Our 13-person team won the Ontario Provincial Championship and set the Canadian season record with 323 non-penalty points in one match.</p>
-        <p>Stopping to line up a shot cost us time. We combined AprilTag sightings with wheel odometry to keep track of our position as we moved.</p>
+        <p>We used AprilTags and odometry to track our position while moving, so we could shoot without stopping to line up.</p>
         <table class="specs">
           <tr><th scope="row">Autonomous consistency</th><td>92%</td></tr>
           <tr><th scope="row">Cycle time</th><td>11.2 s</td></tr>
@@ -321,51 +193,77 @@
     </article>
 
     <div class="pair">
-      <article class="project mini" id="weekfare">
-        <figure>
-          <div class="meal specimen">
-            <header><strong>Three dinners</strong><span class="counter"><button type="button" aria-label="Fewer servings">−</button><output id="serves"></output><button type="button" aria-label="More servings">+</button></span></header>
-            <div id="menu-days"></div>
-            <div class="shopping"><strong>Shopping list</strong><p id="groceries" aria-live="polite"></p></div>
-          </div>
-          <figcaption><b>Fig. 04</b> Sample menu. Change the dinners or serving count.</figcaption>
-        </figure>
-        <img src="image/weekfare.webp" width="900" height="900" alt="WeekFare logo" class="contain" hidden>
-        <div class="project-text">
-        <p class="role"><b>04</b> Web application</p>
+      <article class="project">
+        <img src="image/swerve.webp" width="1400" height="788" alt="Render of the coaxial swerve drive module" loading="lazy" decoding="async">
+        <h3>Coaxial swerve drive</h3>
+        <p class="role">Mechanical design and C++ control code, summer 2025</p>
+        <p>Each wheel can turn a full 360°. An absolute encoder reads its steering angle at startup, so the robot can drive immediately without a homing routine.</p>
+        <p>The steering controller uses inverse kinematics, shortest-path angle wrapping, cosine compensation and tuned PID loops running at 50&nbsp;Hz.</p>
+        <table class="specs">
+          <tr><th scope="row">Steering response</th><td>0.1 s</td></tr>
+          <tr><th scope="row">Top speed</th><td>3.5 m/s</td></tr>
+          <tr><th scope="row">Hardware</th><td>goBILDA motors, REV Control Hub</td></tr>
+        </table>
+        <p class="outcome">The steering stayed stable through abrupt reversals and load changes, with a correction every 20&nbsp;ms.</p>
+      </article>
+
+      <article class="project">
+        <img src="image/weekfare.webp" width="900" height="900" alt="WeekFare logo" loading="lazy" decoding="async" class="contain">
         <h3>WeekFare</h3>
-        <p>I wanted to know what to buy when dinner for two suddenly becomes dinner for four. WeekFare turns a week of recipes into one grocery list and recalculates it as the guest count changes.</p>
-        <p class="extra">The full app supports drag-and-drop planning and typo-tolerant search across 5,000+ recipes. I built the planner on Postgres and Supabase, with row-level security and REST APIs. A mobile cooking view keeps a timer for each step.</p>
-        <p class="outcome extra">40+ students use it to plan their week, with grocery lists syncing in under 120&nbsp;ms.</p>
+        <p class="role">Full-stack web app, JavaScript, Supabase, Vercel</p>
+        <p>A meal planner with a 5,000+ recipe library, typo-tolerant ingredient search, drag-and-drop weekly planning and a grocery list that rescales with servings.</p>
+        <p>I built the planner on Postgres and Supabase, with row-level security and REST APIs. A mobile cooking view keeps a timer for each step.</p>
+        <p class="outcome">40+ students use it to plan their week, with grocery lists syncing in under 120&nbsp;ms.</p>
         <div class="links">
           <a class="btn" href="https://weekfare.vercel.app/" target="_blank" rel="noopener"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-out"/></svg>Open WeekFare</a>
         </div>
-        </div>
       </article>
-      <article class="project mini" id="treasury">
-        <figure>
-          <div class="rates specimen">
-            <header><strong>US Treasury yields</strong><output id="rate-date"></output></header>
-            <svg id="plot" viewBox="0 0 420 176" role="img" aria-label="Yield by maturity from 2 to 30 years"></svg>
-            <label class="slider-head" for="timeline">Month end <output id="spread"></output></label>
-            <input type="range" disabled min="0" max="191" value="167" id="timeline">
-            <div class="ends"><span>2010</span><span>2025</span></div>
-          </div>
-          <figcaption><b>Fig. 05</b> Monthly observations from the <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2024" target="_blank" rel="noopener">US Treasury ↗</a>.</figcaption>
-        </figure>
-        <div class="project-text">
-          <p class="role"><b>05</b> Quantitative research</p>
-          <h3>Treasury yield curve backtester</h3>
-          <p>I fitted daily Treasury yields with a Nelson–Siegel curve and tested how the gap between 2-year and 10-year rates changed around Federal Reserve decisions.</p>
-          <p class="outcome extra">I tested steepener and flattener signals across more than 4,000 trading days from 2010 to 2026. The mean-reversion strategy reached a 1.45 Sharpe ratio with an 8.2% maximum drawdown across rate cycles.</p>
-          <ul class="chips extra"><li>Python</li><li>pandas</li><li>SciPy</li><li>statsmodels</li><li>FRED API</li></ul>
-          <div class="links"></div>
-        </div>
-      </article>
+
     </div>
 
-    <h2 class="section-h small" id="lab">Currently building</h2>
-    <ul class="builds bench">
+    <h2 class="section-h small">More builds</h2>
+    <ul class="builds">
+      <li>
+        <img src="image/drift-apart.webp" width="630" height="500" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="https://lptoggled.itch.io/drift-away-or-dont" target="_blank" rel="noopener">Drift Apart (Or Don't)</a></h3>
+          <p>Two players share a keyboard, a tether and a limited supply of oxygen and fuel. Four of us built this game in Unity and C# at the UWaterloo Game Jam.</p>
+          <p class="outcome">We published the game on itch.io within the 72-hour jam.</p>
+          <ul class="chips"><li>Unity</li><li>C#</li><li>72-hour jam</li></ul>
+        </div>
+      </li>
+      <li>
+        <img src="image/arise.webp" width="600" height="600" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="https://iabai.itch.io/arise-sim" target="_blank" rel="noopener">ARISE FLL simulator</a></h3>
+          <p>A Unity simulator for FIRST LEGO League teams: build a robot from virtual parts, program it and run autonomous routines on a virtual field before touching hardware.</p>
+          <p class="outcome">Published on itch.io, so teams can practise routines before their robot is built.</p>
+          <ul class="chips"><li>Unity</li><li>C#</li><li>Simulation</li></ul>
+        </div>
+      </li>
+      <li>
+        <img src="image/onshape.webp" width="600" height="600" alt="" loading="lazy" decoding="async" class="contain">
+        <div>
+          <h3>Open-source parametric FTC CAD</h3>
+          <p>Configurable Onshape parts that every FTC team ends up remodelling each season: team number plates, battery stations and driver station setups.</p>
+          <p class="outcome">Any team can adapt the parts in Onshape for free.</p>
+          <ul class="chips"><li>Onshape</li><li>Configurable parts</li></ul>
+        </div>
+      </li>
+      <li class="no-img">
+        <svg class="study" viewBox="0 0 144 103" aria-hidden="true">
+          <path d="M18 18v66h109M18 62h109M18 40h109M45 18v66m27-66v66m27-66v66" stroke="currentColor" stroke-opacity=".18"/>
+          <path d="M18 75Q29 28 59 30T126 50M18 38Q58 54 126 23" stroke="currentColor" stroke-width="2"/>
+          <path d="M18 63C39 65 56 33 126 30" stroke="var(--accent)" stroke-width="3"/>
+          <circle cx="72" cy="39" r="4" fill="var(--accent)"/>
+        </svg>
+        <div>
+          <h3>Treasury yield curve backtester</h3>
+          <p>Nelson-Siegel curve fits on daily US Treasury yields from 2 to 30 years, across more than 4,000 trading days from 2010 to 2026. I tested 2s10s steepener and flattener signals around FOMC decisions.</p>
+          <p class="outcome">The mean-reversion strategy reached a 1.45 Sharpe ratio with an 8.2% maximum drawdown across rate cycles.</p>
+          <ul class="chips"><li>Python</li><li>pandas</li><li>SciPy</li><li>statsmodels</li><li>FRED API</li></ul>
+        </div>
+      </li>
       <li class="no-img">
         <svg class="study" viewBox="0 0 144 103" aria-hidden="true">
           <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
@@ -377,53 +275,14 @@
         </svg>
         <div>
           <h3>5-DOF autonomous arm <span class="tag">In progress</span></h3>
-          <p>How precisely can a camera and five hobby servos place an object? I’m measuring reach, repeatability and cycle time.</p>
+          <p>A vision-guided pick-and-place arm on hobby servos. Reach, repeatability and cycle time are still being measured.</p>
           <ul class="chips"><li>Computer vision</li><li>Servos</li></ul>
         </div>
       </li>
       <li class="earlier">
-        <svg class="study trace" viewBox="-75 -54 150 108" aria-hidden="true"><path stroke="var(--accent)" stroke-width="1.5"/></svg>
-        <div><h3>Curve experiments</h3><p>I’m playing with the patterns two oscillations can draw. Change their frequencies or shift one out of phase.</p><button type="button" class="more" data-sketch>Sketch ↗</button></div>
-      </li>
-    </ul>
-
-    <h2 id="archive" class="section-h small">Build archive</h2>
-    <ul class="builds">
-      <li>
-        <span class="stamp">Fall 2026</span>
-        <img src="image/drift-apart.webp" width="630" height="500" alt="" loading="lazy" decoding="async">
-        <div>
-          <h3><a href="https://lptoggled.itch.io/drift-away-or-dont" target="_blank" rel="noopener">Drift Apart (Or Don't)</a></h3>
-          <p>Two players share a keyboard, a tether and a limited supply of oxygen and fuel. Four of us built this game in Unity and C# at the UWaterloo Game Jam.</p>
-          <p class="outcome">We published the game on itch.io within the 72-hour jam.</p>
-          <ul class="chips"><li>Unity</li><li>C#</li><li>72-hour jam</li></ul>
-        </div>
-      </li>
-      <li>
-        <span class="stamp">2025</span>
-        <img src="image/arise.webp" width="600" height="600" alt="" loading="lazy" decoding="async">
-        <div>
-          <h3><a href="https://iabai.itch.io/arise-sim" target="_blank" rel="noopener">ARISE FLL simulator</a></h3>
-          <p>We built a Unity simulator so FIRST LEGO League teams could assemble a virtual robot, program it and test a routine before they had the parts.</p>
-          <p class="outcome">Published on itch.io, so teams can practise routines before their robot is built.</p>
-          <ul class="chips"><li>Unity</li><li>C#</li><li>Simulation</li></ul>
-        </div>
-      </li>
-      <li>
-        <span class="stamp">FTC</span>
-        <img src="image/onshape.webp" width="600" height="600" alt="" loading="lazy" decoding="async" class="contain">
-        <div>
-          <h3>Open-source parametric FTC CAD</h3>
-          <p>I made configurable Onshape models for the parts we kept remodelling each season, including team number plates and battery holders.</p>
-          <p class="outcome">Any team can adapt the parts in Onshape for free.</p>
-          <ul class="chips"><li>Onshape</li><li>Configurable parts</li></ul>
-        </div>
-      </li>
-      <li class="earlier">
-        <span class="stamp">Earlier</span>
         <img src="image/rc-car.webp" width="1000" height="562" loading="lazy" alt="RC race car">
         <div>
-          <h3>RC and micro:bit cars</h3>
+          <h3>Earlier builds</h3>
           <p>An RC race car with custom suspension, Ackermann steering, a differential and aero bodywork, tuned for handling. A wireless micro:bit car, with one board as the radio controller and one on a 3D-printed chassis I designed.</p>
         </div>
       </li>
@@ -433,7 +292,7 @@
   <section id="about" class="about">
     <figure class="about-photo">
       <img src="image/team-provincials.webp" width="1600" height="1200" alt="FTC team 19498 celebrating at the Ontario Provincial Championship" loading="lazy" decoding="async">
-      <figcaption><b>Fig. 06</b> Team 19498 at the Ontario Provincial Championship.</figcaption>
+      <figcaption>Team 19498 at the Ontario Provincial Championship.</figcaption>
     </figure>
     <div class="about-text">
       <h2 class="section-h">About</h2>
@@ -486,14 +345,10 @@
   <p class="role">Team 19498, Sept 2025 to Apr 2026</p>
 
   <p>We scored 150+ solo points in official matches. The Java vision pipeline used OpenCV and a Limelight 3A to localize the robot within three inches. I managed software specs, code reviews and hardware testing.</p>
-  <figure class="field-photo">
-    <img src="image/provs-trophy.webp" alt="Our competition robot, two plush mascots and the Ontario trophies" width="1400" height="904" loading="lazy">
-    <figcaption>At provincials with the robot, the trophies and both mascots.</figcaption>
-  </figure>
   <h3>Iterations</h3>
   <p><strong>V0, prototype.</strong> Proof of concept for chassis mechanics and layout.</p>
-  <p><strong>V1, first competition build.</strong> The open frame makes the front roller stack and the path into the launcher easy to see.</p>
-  <p><strong>V2, competition robot.</strong> The camera sits on the rotating launcher. The wheels can be moving one way while the launcher tracks the goal in another.</p>
+  <p><strong>V1, first competition build.</strong> The prototype turned into a complete, competition-ready robot.</p>
+  <p><strong>V2, competition robot.</strong> Set the Canadian scoring record for the season.</p>
 
   <h3>Tools</h3>
   <ul>
@@ -532,21 +387,10 @@
   </table>
 </dialog>
 
-<dialog id="sketch" class="log" aria-labelledby="sketch-title">
-  <button class="close" type="button" aria-label="Close sketch" data-close><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button>
-  <h2 id="sketch-title">Lissajous curves</h2>
-  <p>Two waves move the pen, one across the page and one up and down.</p>
-  <svg id="trace" class="trace" viewBox="-75 -54 150 108" role="img" aria-label="Plot of two sinusoidal oscillations"><path fill="none" stroke="var(--accent)" stroke-width=".68"/></svg>
-  <label class="slider-head" for="freqX">Horizontal cycles <output></output></label><input type="range" min="1" max="10" value="3" id="freqX">
-  <label class="slider-head" for="freqY">Vertical cycles <output></output></label><input type="range" min="1" max="10" value="4" id="freqY">
-  <label class="slider-head" for="phase">Phase shift <output></output></label><input type="range" min="0" max="360" value="45" id="phase">
-</dialog>
-
 <dialog id="detail" class="detail" aria-labelledby="detail-title">
   <button class="close" type="button" data-detail-close aria-label="Close project"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button>
   <img class="detail-img" alt="" width="1600" height="900">
   <div class="detail-body"></div>
-  <button id="next-project" class="btn" type="button"></button>
 </dialog>
 
 <dialog id="cmdk" class="cmdk" aria-label="Command menu">
@@ -560,8 +404,6 @@
   <p class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to choose</span></p>
 </dialog>
 
-<script src="script.js?v=16"></script>
-<script src="drive.js?v=16"></script>
-<script src="figures.js?v=16"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>
