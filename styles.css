@@ -63,7 +63,7 @@ main,.foot,.top{width:min(100% - 2 * var(--gutter),1260px);margin-inline:auto}
 .hero{display:grid;grid-template-columns:43% 57%;align-items:center;padding-block:clamp(3.5rem,5vw,5rem) clamp(4rem,6.2vw,6rem)}
 .hero-text{position:relative;z-index:1;pointer-events:none}
 .hero-text>*{pointer-events:auto}
-.status,.role,.stack,.about-photo figcaption,.foot,.knot figcaption{font: .84rem/1.4 var(--mono);letter-spacing:0}
+.status,.role,.stack,.about-photo figcaption,.foot,.shot figcaption{font: .84rem/1.4 var(--mono);letter-spacing:0}
 .status{display:flex;align-items:center;gap:10px;font-size:.85rem}
 .status:before{content:"";background:var(--accent);width:9px;height:9px;border-radius:50%;flex:none}
 .name{font-weight:745;font-size:clamp(5.8rem,10.55vw,9.85rem);letter-spacing:-.057em;line-height:.83;margin:.225em 0 .23em -.038em;font-variation-settings:"wdth" 101}
@@ -83,14 +83,15 @@ main,.foot,.top{width:min(100% - 2 * var(--gutter),1260px);margin-inline:auto}
 }
 .btn:active,.btn.solid:active,.profile:active,.theme:active,.socials a:active,.reset:active{transform:scale(.94);transition-duration:.09s}
 
-/* A transparent, orthographic model. Keep the still visible without WebGL. */
-.knot{min-width:0}
+/* The DECODE shot. Keep the still visible without WebGL. */
+.shot{min-width:0}
+.solution{font-variant-numeric:tabular-nums;white-space:nowrap}
 .model{position:relative;width:100%;aspect-ratio:5/4}
 .model img,.model canvas{position:absolute;inset:0;width:100%;height:100%}
-.model canvas,.knot button,.guide,.spin .pause,.spinning .start,.interactive .model img{display:none}
+.model canvas,.shot button,.guide,.spin .pause,.spinning .start,.interactive .model img{display:none}
 .interactive canvas{display:block;cursor:grab;touch-action:pan-y}
 .interactive canvas:active{cursor:grabbing}
-.knot figcaption{min-height:40px;display:flex;align-items:center;justify-content:center;color:var(--ink);margin-top:.65rem}
+.shot figcaption{min-height:40px;display:flex;align-items:center;justify-content:center;color:var(--ink);margin-top:.65rem}
 .interactive .guide{display:inline;color:var(--muted);margin-right:.65rem}
 .guide:before{content:"/";margin:0 .9rem;color:var(--accent)}
 .interactive button{display:grid;place-items:center;width:40px;height:40px}
@@ -413,7 +414,7 @@ img.zoomable { cursor: zoom-in; }
   .name{font-size:14vw;line-height:.87}
   .name br{display:none}
   .lede{max-width:32em}
-  .knot{width:100%;max-width:600px;margin:1rem auto 0}
+  .shot{width:100%;max-width:600px;margin:1rem auto 0}
   .saitu,.feature,.about{grid-template-columns:1fr;gap:1.7rem}
   .about-photo{position:static}
   .about-photo img{max-height:450px;width:100%;object-fit:cover}
@@ -443,8 +444,8 @@ img.zoomable { cursor: zoom-in; }
   .actions{margin-top:1.45rem;gap:6px}
   .profile{width:37px}
   .btn.solid{gap:1rem;font-size:.91rem;margin-right:.7rem;padding:.82rem 1rem}
-  .knot{margin-top:1.8rem}
-  .knot figcaption{font-size:.75rem}
+  .shot{margin-top:1.8rem}
+  .shot figcaption{font-size:.75rem}
   .guide:before{margin:0 .5rem}
   .interactive .guide{margin-right:0}
   .pair{grid-template-columns:1fr}
@@ -463,7 +464,6 @@ img.zoomable { cursor: zoom-in; }
   .feature .btn{font-size:.86rem}
 }
 @media(max-width:380px){
-  .guide span{display:none}
   .top nav{gap:.68rem}
   .top .cmdk-btn{width:20px}
   .mark svg{width:39px}
